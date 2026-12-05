@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import {
   ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Compass,
-  Globe2, MapPin, Menu, Plane, Plus, Search, ShieldCheck, Sparkles,
-  Wallet, Users, X, Clock3, Hotel, CarFront, Mountain, Palmtree, TrainFront
+  Globe2, MapPin, Menu, Search, ShieldCheck, Sparkles,
+  Wallet, Users, X, Hotel, Mountain, Palmtree, TrainFront
 } from 'lucide-react'
 
 type Lang = 'en' | 'bn' | 'hi'
