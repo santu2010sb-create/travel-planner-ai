@@ -102,6 +102,38 @@ const places = [
   { name: 'Kerala', country: 'India', image: 'photo-1602216056096-3b40cc0c9944', icon: Palmtree, tag: 'Nature & backwaters' },
 ]
 
+
+const destinationGuides: Record<string, { history: string; culture: string; food: string; attractions: string; experience: string }> = {
+  Darjeeling: {
+    history: 'A hill town shaped by Himalayan trade, tea cultivation and the Darjeeling Himalayan Railway, a UNESCO World Heritage mountain railway.',
+    culture: 'A vibrant mix of Nepali, Lepcha, Bhutia and Bengali influences, with monasteries, local festivals and tea-estate heritage.',
+    food: 'Try momos, thukpa, traditional Nepali dishes and locally grown Darjeeling tea.',
+    attractions: 'Tiger Hill, Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute and tea estates.',
+    experience: 'Ride the heritage toy train, visit a tea estate and enjoy clear-day views of Kanchenjunga.'
+  },
+  Goa: {
+    history: 'Goa has a long maritime history and a strong Portuguese colonial legacy, visible in its churches, forts and old quarters.',
+    culture: 'Konkani traditions, Indo-Portuguese architecture, music, village festivals and a lively coastal way of life.',
+    food: 'Explore Goan fish curry, xacuti, bebinca and local vegetarian Konkani cuisine.',
+    attractions: 'Old Goa churches, Fort Aguada, Panaji’s Fontainhas quarter and the beaches of North and South Goa.',
+    experience: 'Explore a heritage quarter, visit a spice plantation or enjoy a responsible guided coastal experience.'
+  },
+  Jaipur: {
+    history: 'Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur is known for its planned historic city and royal heritage.',
+    culture: 'Rajasthani crafts, block printing, blue pottery, folk music, traditional markets and palace architecture.',
+    food: 'Taste dal baati churma, ghewar, pyaaz kachori and other Rajasthani specialties.',
+    attractions: 'Amber Fort, Hawa Mahal, City Palace, Jantar Mantar and the historic bazaars.',
+    experience: 'Visit a craft workshop, explore the old city on foot and learn about traditional block printing.'
+  },
+  Kerala: {
+    history: 'Kerala’s history is connected with Indian Ocean spice trade, ancient ports and diverse religious and cultural communities.',
+    culture: 'Known for Kathakali, Theyyam, temple festivals, Ayurveda traditions, coir crafts and Malayalam literature.',
+    food: 'Try appam with stew, puttu and kadala curry, Kerala sadya and regional seafood dishes.',
+    attractions: 'Alleppey backwaters, Fort Kochi, Munnar tea country, Periyar and heritage temples.',
+    experience: 'Take a locally operated backwater cruise, visit a tea garden or attend a cultural performance.'
+  }
+}
+
 function App() {
   const [lang, setLang] = useState<Lang>('en')
   const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', days: 5, travellers: 2, budget: 30000, style: 'Balanced' })
@@ -198,6 +230,26 @@ function App() {
               </button>
             })}
           </div>
+        </section>
+
+
+        <section className="guide-section section-wrap" id="destination-guide">
+          <div className="section-heading compact">
+            <div><div className="kicker"><Compass size={14}/> DESTINATION DISCOVERY</div><h2>{lang === 'bn' ? 'গন্তব্যকে জানুন, তারপর ভ্রমণ করুন' : lang === 'hi' ? 'जगह को जानें, फिर यात्रा करें' : 'Discover the place before you go'}</h2><p>{lang === 'bn' ? 'ইতিহাস, সংস্কৃতি, স্থানীয় খাবার ও উল্লেখযোগ্য আকর্ষণ একসঙ্গে।' : lang === 'hi' ? 'इतिहास, संस्कृति, स्थानीय भोजन और प्रमुख आकर्षण एक साथ।' : 'History, culture, local food and memorable attractions in one place.'}</p></div>
+          </div>
+          {destinationGuides[trip.destination.trim()] ? <div className="guide-card">
+            <div className="guide-heading"><span className="guide-pin"><MapPin size={18}/></span><div><h3>{trip.destination}</h3><small>{lang === 'bn' ? 'নির্বাচিত গন্তব্যের পরিচিতি' : lang === 'hi' ? 'चुने गए गंतव्य का परिचय' : 'Destination overview'}</small></div></div>
+            <div className="guide-grid">
+              {([
+                [lang === 'bn' ? 'ইতিহাস' : lang === 'hi' ? 'इतिहास' : 'History', destinationGuides[trip.destination.trim()].history],
+                [lang === 'bn' ? 'সংস্কৃতি' : lang === 'hi' ? 'संस्कृति' : 'Culture', destinationGuides[trip.destination.trim()].culture],
+                [lang === 'bn' ? 'স্থানীয় খাবার' : lang === 'hi' ? 'स्थानीय भोजन' : 'Local food', destinationGuides[trip.destination.trim()].food],
+                [lang === 'bn' ? 'উল্লেখযোগ্য আকর্ষণ' : lang === 'hi' ? 'मुख्य आकर्षण' : 'Top attractions', destinationGuides[trip.destination.trim()].attractions],
+                [lang === 'bn' ? 'বিশেষ অভিজ্ঞতা' : lang === 'hi' ? 'खास अनुभव' : 'Unique experiences', destinationGuides[trip.destination.trim()].experience]
+              ] as [string, string][]).map(([heading, detail]) => <article className="guide-item" key={heading}><h4>{heading}</h4><p>{detail}</p></article>)}
+            </div>
+            <p className="guide-source">{lang === 'bn' ? 'তথ্য: প্রাথমিক গন্তব্য-পরিচিতি। ভ্রমণের আগে স্থানীয় সরকারি পর্যটন দপ্তর থেকে সময়সূচি, প্রবেশমূল্য ও বিধিনিষেধ যাচাই করুন।' : lang === 'hi' ? 'जानकारी: प्रारंभिक गंतव्य परिचय। यात्रा से पहले स्थानीय आधिकारिक पर्यटन स्रोत से समय, शुल्क और नियम जाँचें।' : 'Source note: introductory destination guide. Verify timings, entry fees and restrictions with official local tourism sources before travel.'}</p>
+          </div> : <div className="guide-empty"><Compass size={22}/><p>{lang === 'bn' ? 'আপনার দেওয়া গন্তব্যের জন্য নির্ভরযোগ্য তথ্যসূত্র যাচাই করে ইতিহাস, সংস্কৃতি, খাবার ও আকর্ষণের বিবরণ যোগ করা হবে। এই মুহূর্তে যাচাইকৃত গাইড উপলব্ধ নেই—তাই অনুমান করে তথ্য দেখানো হচ্ছে না।' : lang === 'hi' ? 'आपके गंतव्य के लिए विश्वसनीय स्रोत जाँचकर इतिहास, संस्कृति, भोजन और आकर्षण जोड़े जाएंगे। अभी सत्यापित गाइड उपलब्ध नहीं है, इसलिए अनुमानित जानकारी नहीं दिखाई जा रही।' : 'A destination guide will be added after checking reliable sources for your destination. No verified guide is available yet, so we will not invent details.'}</p></div>}
         </section>
 
         <section className="why-section" id="how">
