@@ -7,8 +7,16 @@
     "childPolicy": {
       "childUnderAge": 5,
       "foodShare": 0.5,
-      "hotelShare": 0.5,
-      "notice": "Children younger than this age use the configured reduced shares; verify supplier policies."
+      "hotelShare": 1,
+      "notice": "Under-age children receive reduced food share only. All travellers count as people for room calculation. Optional extra-bed charge is disabled by default. Numeric values remain PLACEHOLDER.",
+      "extraBed": {
+        "enabled": false,
+        "perNight": {
+          "low": 0,
+          "high": 0
+        },
+        "status": "PLACEHOLDER"
+      }
     }
   },
   "seasonMultipliers": {
