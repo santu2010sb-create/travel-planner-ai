@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { calculateTripCost, formatINRRange, rateMetadata } from './lib/costEngine'
+import { calculateTripCost, formatINRRange, rateMetadata, getSupportedOrigins, type CostEstimate } from './lib/costEngine'
+import { costCopy } from './costI18n'
 import {
   ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Compass,
   Globe2, MapPin, Menu, Search, ShieldCheck, Sparkles,
@@ -7,7 +8,7 @@ import {
 } from 'lucide-react'
 
 type Lang = 'en' | 'bn' | 'hi'
-type Trip = { destination: string; origin: string; startDate: string; days: number; travellers: number; adults: number; children: number; youngChildren: number; seniors: number; vehicle: 'sedan' | 'innova' | 'tempoTraveller'; hotelCategory: 'budget' | 'standard' | 'premium'; season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'; budget: number; style: string }
+type Trip = { destination: string; origin: string; travelMode: 'car-from-origin' | 'public-to-hub'; startDate: string; days: number; travellers: number; adults: number; children: number; youngChildren: number; seniors: number; vehicle: 'sedan' | 'innova' | 'tempoTraveller'; hotelCategory: 'budget' | 'standard' | 'premium'; season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'; budget: number; style: string }
 
 const copy = {
   en: {
@@ -162,10 +163,11 @@ function App() {
   const [coordinates, setCoordinates] = useState<{ lat: number; lon: number; name: string; country?: string } | null>(null)
   const [, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [lang, setLang] = useState<Lang>('en')
-  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, adults: 2, children: 0, youngChildren: 0, seniors: 0, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: 30000, style: 'Balanced' })
+  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', travelMode: 'public-to-hub', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, adults: 2, children: 0, youngChildren: 0, seniors: 0, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: 30000, style: 'Balanced' })
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
+  const ct = costCopy[lang]
 
   // Free, keyless destination research from Wikipedia's public REST summary API.
   // This provides sourced background, not live fares, inventory or booking availability.
@@ -232,11 +234,14 @@ function App() {
     }
     return next
   })
-  const costEstimate = useMemo(() => calculateTripCost({
-    origin: trip.origin, destination: trip.destination, days: trip.days,
+  const costResult = useMemo(() => calculateTripCost({
+    origin: trip.origin, destination: trip.destination, days: trip.days, travelMode: trip.travelMode,
     adults: trip.adults, children: trip.children, youngChildren: trip.youngChildren, seniors: trip.seniors,
     vehicle: trip.vehicle, hotelCategory: trip.hotelCategory, season: trip.season, budget: trip.budget
-  }), [trip.origin, trip.destination, trip.days, trip.adults, trip.children, trip.youngChildren, trip.seniors, trip.vehicle, trip.hotelCategory, trip.season, trip.budget])
+  }), [trip.origin, trip.destination, trip.travelMode, trip.days, trip.adults, trip.children, trip.youngChildren, trip.seniors, trip.vehicle, trip.hotelCategory, trip.season, trip.budget])
+
+  const costEstimate = costResult && !('error' in costResult) ? costResult as CostEstimate : null
+  const costError = costResult && 'error' in costResult ? costResult : null
 
   // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
@@ -300,17 +305,18 @@ function App() {
           </div>
           <div className="planner-card">
             <div className="form-grid">
-              <label className="field"><span><MapPin size={15}/>{t.from}</span><input value={trip.origin} onChange={e => update('origin', e.target.value)} placeholder="e.g. Kolkata"/></label>
+              <label className="field"><span><MapPin size={15}/>{t.from}</span><select value={trip.origin} onChange={e => update('origin', e.target.value)}>{getSupportedOrigins().map(city => <option key={city} value={city}>{city}</option>)}</select></label>
               <label className="field"><span><Search size={15}/>{t.destination}</span><input value={trip.destination} onChange={e => update('destination', e.target.value)} placeholder="e.g. Darjeeling"/></label>
+              <label className="field"><span><TrainFront size={15}/>{ct.travelMode}</span><select value={trip.travelMode} onChange={e => update('travelMode', e.target.value)}><option value="car-from-origin">{ct.carMode}</option><option value="public-to-hub">{ct.publicMode}</option></select></label>
               <label className="field"><span><CalendarDays size={15}/>{t.departureDate}</span><input type="date" value={trip.startDate} min={new Date().toLocaleDateString('en-CA')} onChange={e => update('startDate', e.target.value)}/></label>
               <label className="field"><span><CalendarDays size={15}/>{t.dates}</span><select value={trip.days} onChange={e => update('days', Number(e.target.value))}>{[2,3,4,5,6,7,8,10,12,14].map(n => <option key={n} value={n}>{n} {t.days}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>Adults</span><select value={trip.adults} onChange={e => update('adults', Number(e.target.value))}>{Array.from({length:16},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>Children</span><select value={trip.children} onChange={e => update('children', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>Seniors</span><select value={trip.seniors} onChange={e => update('seniors', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              {trip.children > 0 && <label className="field"><span><Users size={15}/>Children under {rateMetadata.childPolicy.childUnderAge}</span><select value={trip.youngChildren} onChange={e => update('youngChildren', Math.min(trip.children, Number(e.target.value)))}>{Array.from({length:trip.children+1},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>}
-              <label className="field"><span><TrainFront size={15}/>Vehicle type</span><select value={trip.vehicle} onChange={e => update('vehicle', e.target.value)}><option value="sedan">Sedan</option><option value="innova">Innova / Ertiga</option><option value="tempoTraveller">Tempo Traveller</option></select></label>
-              <label className="field"><span><Hotel size={15}/>Hotel category</span><select value={trip.hotelCategory} onChange={e => update('hotelCategory', e.target.value)}><option value="budget">Budget</option><option value="standard">Standard</option><option value="premium">Premium</option></select></label>
-              <label className="field"><span><CalendarDays size={15}/>Season</span><select value={trip.season} onChange={e => update('season', e.target.value)}><option value="offSeason">Off-season</option><option value="normal">Normal</option><option value="summer">Summer</option><option value="puja">Puja</option><option value="christmasNewYear">Christmas / New Year</option><option value="monsoon">Monsoon</option></select></label>
+              <label className="field"><span><Users size={15}/>{ct.adults}</span><select value={trip.adults} onChange={e => update('adults', Number(e.target.value))}>{Array.from({length:16},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+              <label className="field"><span><Users size={15}/>{ct.children}</span><select value={trip.children} onChange={e => update('children', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+              <label className="field"><span><Users size={15}/>{ct.seniors}</span><select value={trip.seniors} onChange={e => update('seniors', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+              {trip.children > 0 && <label className="field"><span><Users size={15}/>{ct.youngChildren} {rateMetadata.childPolicy.childUnderAge}</span><select value={trip.youngChildren} onChange={e => update('youngChildren', Math.min(trip.children, Number(e.target.value)))}>{Array.from({length:trip.children+1},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>}
+              <label className="field"><span><TrainFront size={15}/>{ct.vehicle}</span><select value={trip.vehicle} onChange={e => update('vehicle', e.target.value)}><option value="sedan">Sedan</option><option value="innova">Innova / Ertiga</option><option value="tempoTraveller">Tempo Traveller</option></select></label>
+              <label className="field"><span><Hotel size={15}/>{ct.hotel}</span><select value={trip.hotelCategory} onChange={e => update('hotelCategory', e.target.value)}><option value="budget">Budget</option><option value="standard">Standard</option><option value="premium">Premium</option></select></label>
+              <label className="field"><span><CalendarDays size={15}/>{ct.season}</span><select value={trip.season} onChange={e => update('season', e.target.value)}><option value="offSeason">Off-season</option><option value="normal">Normal</option><option value="summer">Summer</option><option value="puja">Puja</option><option value="christmasNewYear">Christmas / New Year</option><option value="monsoon">Monsoon</option></select></label>
               <label className="field"><span><Wallet size={15}/>{t.budget}</span><input type="number" min="1000" step="1000" value={trip.budget} onChange={e => update('budget', Math.max(0, Number(e.target.value)))}/></label>
               <label className="field"><span><Compass size={15}/>{t.style}</span><select value={trip.style} onChange={e => update('style', e.target.value)}>{['Balanced','Adventure','Relaxed','Family','Culture & food'].map((s,i) => <option key={s} value={s}>{t.styles[i]}</option>)}</select></label>
             </div>
@@ -325,12 +331,14 @@ function App() {
               <span className="estimate-label">PLACEHOLDER · {rateMetadata.lastUpdated}</span>
             </div>
             {costEstimate ? <>
-              <p className="cost-estimate-warning">{lang === 'bn' ? 'নিচের সব অঙ্ক সম্পাদনাযোগ্য নমুনা রেট—যাচাইকৃত বাজারদর নয়। গ্রাহককে কোট দেওয়ার আগে rates.json-এ প্রকৃত রেট বসান।' : lang === 'hi' ? 'सभी राशि संपादन योग्य नमूना दरें हैं, सत्यापित बाजार दरें नहीं। ग्राहक को कोट देने से पहले rates.json में वास्तविक दरें भरें।' : 'All figures are editable sample placeholders, not verified market rates. Replace rates.json with your confirmed rates before quoting customers.'}</p>
-              <div className="cost-estimate-total"><span>{lang === 'bn' ? 'সম্ভাব্য মোট খরচ' : lang === 'hi' ? 'अनुमानित कुल लागत' : 'Estimated total range'}</span><strong>{formatINRRange(costEstimate.total)}</strong></div>
-              <div className="cost-estimate-lines">{costEstimate.lines.map(line => <div key={line.key}><span>{line.label}</span><b>{formatINRRange(line.amount)}</b></div>)}<div><span>Season-adjusted subtotal</span><b>{formatINRRange(costEstimate.subtotal)}</b></div><div><span>Contingency buffer (10–15%)</span><b>{formatINRRange(costEstimate.buffer)}</b></div></div>
-              <div className="cost-estimate-meta"><span>{costEstimate.adults} adults · {costEstimate.children} children · {costEstimate.seniors} seniors · {costEstimate.rooms} rooms · {costEstimate.nights} nights · {costEstimate.vehicle} · route {costEstimate.routeKmRoundTrip} km + local {costEstimate.localSightseeingKm} km (total {costEstimate.totalKm} km)</span><span>Per person: {formatINRRange(costEstimate.perPerson)} · Per day: {formatINRRange(costEstimate.perDay)}</span></div>
-              <p className="cost-estimate-budget">{costEstimate.budgetStatus === 'over' ? 'Budget likely insufficient on current placeholder assumptions.' : costEstimate.budgetStatus === 'tight' ? 'Budget is tight against the current placeholder range.' : 'Budget covers the current placeholder range.'} This is not a booking quote.</p>
-            </> : <p className="cost-estimate-warning">{lang === 'bn' ? 'এই গন্তব্যের জন্য এখনও rate data যোগ করা হয়নি।' : lang === 'hi' ? 'इस जगह के लिए अभी दर डेटा उपलब्ध नहीं है।' : 'No local rate data is available for this destination yet.'}</p>}
+              <p className="cost-estimate-warning">{lang === 'bn' ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।' : lang === 'hi' ? 'सभी आंकड़े PLACEHOLDER हैं—सत्यापित बाजार दरें नहीं।' : 'Every figure is a PLACEHOLDER, not a verified market rate.'}</p>
+              <div className="cost-estimate-total"><span>{ct.total}</span><strong>{formatINRRange(costEstimate.total)} · PLACEHOLDER</strong></div>
+              <div className="cost-estimate-lines">{costEstimate.lines.map(line => <div key={line.key}><span>{ct[line.key as keyof typeof ct] ?? line.key}</span><b>{formatINRRange(line.amount)} · PLACEHOLDER</b></div>)}<div><span>{ct.subtotal}</span><b>{formatINRRange(costEstimate.subtotal)} · PLACEHOLDER</b></div><div><span>{ct.buffer}</span><b>{formatINRRange(costEstimate.buffer)} · PLACEHOLDER</b></div></div>
+              <div className="cost-estimate-meta"><span>{costEstimate.adults} {ct.adults} · {costEstimate.children} {ct.children} · {costEstimate.seniors} {ct.seniors} · {costEstimate.rooms} {ct.rooms} · {costEstimate.nights} {ct.nights} · {costEstimate.vehicle} · {ct.route} {costEstimate.routeKmRoundTrip} km + {ct.local} {costEstimate.localSightseeingKm} km ({ct.totalKm}: {costEstimate.totalKm} km)</span><span>{ct.perPerson}: {formatINRRange(costEstimate.perPerson)} · {ct.perDay}: {formatINRRange(costEstimate.perDay)}</span></div>
+              {costEstimate.feasibilityWarning && <p className="cost-estimate-warning">{ct.feasibility}</p>}
+              {costEstimate.daysTooFewForRoute && <p className="cost-estimate-warning">{ct.tooFew}</p>}
+              <p className="cost-estimate-budget">{costEstimate.budgetStatus === 'over' ? ct.budgetOver : costEstimate.budgetStatus === 'tight' ? ct.budgetTight : ct.budgetWithin} {ct.notQuote}</p>
+            </> : <p className="cost-estimate-warning">{costError?.error === 'origin-not-supported' ? ct.originError : costError?.error === 'travel-mode-unavailable' ? ct.modeError : ct.destinationError}</p>}
           </div>
         </section>
 
