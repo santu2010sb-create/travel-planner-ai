@@ -54,3 +54,14 @@
 .cost-estimate-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:#52665b}
 .cost-estimate-budget{font-size:12px;font-weight:700;color:#8a5b30;margin:14px 0 0}
 @media(max-width:600px){.cost-estimate-card{padding:18px 15px}.cost-estimate-heading{flex-direction:column}.cost-estimate-total{align-items:flex-start;flex-direction:column}.cost-estimate-lines>div{font-size:10px}}
+
+.cost-estimate-demo-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #ead8b8;
+  border-radius: 4px;
+  background: #fff7e8;
+  color: #765b32;
+  font-size: 12px;
+  font-weight: 700;
+}
