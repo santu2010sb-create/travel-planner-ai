@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 
 type Lang = 'en' | 'bn' | 'hi'
-type Trip = { destination: string; origin: string; days: number; travellers: number; budget: number; style: string }
+type Trip = { destination: string; origin: string; startDate: string; days: number; travellers: number; budget: number; style: string }
 
 const copy = {
   en: {
@@ -15,7 +15,7 @@ const copy = {
     subtitle: 'Tell us where you want to go. Your AI travel companion turns your ideas and budget into a thoughtful trip plan.',
     start: 'Plan my trip', explore: 'Explore destinations', trusted: 'Made for curious travellers',
     planTitle: 'Build your trip', planSub: 'A few details. A whole lot of inspiration.',
-    from: 'Starting from', destination: 'Where do you want to go?', dates: 'Trip duration', travellers: 'Travellers',
+    from: 'Starting from', destination: 'Where do you want to go?', departureDate: 'Departure date', dates: 'Trip duration', travellers: 'Travellers',
     budget: 'Total budget (₹)', style: 'Travel style', generate: 'Create my trip plan', flexible: 'I’m flexible with dates',
     styles: ['Balanced', 'Adventure', 'Relaxed', 'Family', 'Culture & food'],
     popular: 'Places worth dreaming about', popularSub: 'A little inspiration for your next escape.',
@@ -43,7 +43,7 @@ const copy = {
     subtitle: 'কোথায় যেতে চান বলুন। আপনার বাজেট ও পছন্দ অনুযায়ী AI তৈরি করবে সুন্দর ভ্রমণ পরিকল্পনা।',
     start: 'ভ্রমণ পরিকল্পনা করুন', explore: 'গন্তব্য দেখুন', trusted: 'ভ্রমণপ্রেমীদের জন্য',
     planTitle: 'আপনার ভ্রমণ সাজান', planSub: 'কয়েকটি তথ্য দিন, পরিকল্পনা তৈরি হবে।',
-    from: 'যাত্রা শুরু', destination: 'কোথায় যেতে চান?', dates: 'ভ্রমণের দিন', travellers: 'ভ্রমণকারী',
+    from: 'যাত্রা শুরু', destination: 'কোথায় যেতে চান?', departureDate: 'যাত্রার তারিখ', dates: 'ভ্রমণের দিন', travellers: 'ভ্রমণকারী',
     budget: 'মোট বাজেট (₹)', style: 'ভ্রমণের ধরন', generate: 'ভ্রমণ পরিকল্পনা তৈরি করুন', flexible: 'তারিখ পরিবর্তন হতে পারে',
     styles: ['সামঞ্জস্যপূর্ণ', 'অ্যাডভেঞ্চার', 'আরামদায়ক', 'পরিবার', 'সংস্কৃতি ও খাবার'],
     popular: 'ঘুরতে যাওয়ার স্বপ্নের ঠিকানা', popularSub: 'পরবর্তী ভ্রমণের জন্য কিছু অনুপ্রেরণা।',
@@ -71,7 +71,7 @@ const copy = {
     subtitle: 'बताइए कहाँ जाना है। आपका AI ट्रैवल साथी बजट और पसंद के अनुसार यात्रा योजना बनाएगा।',
     start: 'यात्रा की योजना बनाएं', explore: 'जगहें देखें', trusted: 'जिज्ञासु यात्रियों के लिए',
     planTitle: 'अपनी यात्रा बनाएं', planSub: 'कुछ जानकारी दें, योजना तैयार होगी।',
-    from: 'कहाँ से', destination: 'कहाँ जाना चाहते हैं?', dates: 'यात्रा की अवधि', travellers: 'यात्री',
+    from: 'कहाँ से', destination: 'कहाँ जाना चाहते हैं?', departureDate: 'यात्रा की तारीख', dates: 'यात्रा की अवधि', travellers: 'यात्री',
     budget: 'कुल बजट (₹)', style: 'यात्रा का अंदाज़', generate: 'मेरी यात्रा योजना बनाएं', flexible: 'तारीखें बदल सकती हैं',
     styles: ['संतुलित', 'रोमांच', 'आरामदायक', 'परिवार', 'संस्कृति और भोजन'],
     popular: 'सपनों जैसी जगहें', popularSub: 'आपकी अगली छुट्टी के लिए कुछ प्रेरणा।',
@@ -136,7 +136,7 @@ const destinationGuides: Record<string, { history: string; culture: string; food
 
 function App() {
   const [lang, setLang] = useState<Lang>('en')
-  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', days: 5, travellers: 2, budget: 30000, style: 'Balanced' })
+  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, budget: 30000, style: 'Balanced' })
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
@@ -202,6 +202,7 @@ function App() {
             <div className="form-grid">
               <label className="field"><span><MapPin size={15}/>{t.from}</span><input value={trip.origin} onChange={e => update('origin', e.target.value)} placeholder="e.g. Kolkata"/></label>
               <label className="field"><span><Search size={15}/>{t.destination}</span><input value={trip.destination} onChange={e => update('destination', e.target.value)} placeholder="e.g. Darjeeling"/></label>
+              <label className="field"><span><CalendarDays size={15}/>{t.departureDate}</span><input type="date" value={trip.startDate} min={new Date().toLocaleDateString('en-CA')} onChange={e => update('startDate', e.target.value)}/></label>
               <label className="field"><span><CalendarDays size={15}/>{t.dates}</span><select value={trip.days} onChange={e => update('days', Number(e.target.value))}>{[2,3,4,5,6,7,8,10,12,14].map(n => <option key={n} value={n}>{n} {t.days}</option>)}</select></label>
               <label className="field"><span><Users size={15}/>{t.travellers}</span><select value={trip.travellers} onChange={e => update('travellers', Number(e.target.value))}>{[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n}>{n} {t.people}</option>)}</select></label>
               <label className="field"><span><Wallet size={15}/>{t.budget}</span><input type="number" min="1000" step="1000" value={trip.budget} onChange={e => update('budget', Math.max(0, Number(e.target.value)))}/></label>
@@ -297,7 +298,7 @@ function App() {
           <button className="modal-close" onClick={() => setShowPlan(false)} aria-label="Close"><X/></button>
           <div className="modal-kicker"><Sparkles size={15}/> {lang === 'bn' ? 'সম্পূর্ণ ট্যুর প্রস্তাব' : lang === 'hi' ? 'पूरा यात्रा प्रस्ताव' : 'DETAILED TOUR PROPOSAL'}</div>
           <h2 id="modal-title">{trip.origin || '—'} → {trip.destination || '—'}</h2>
-          <p>{trip.travellers} {t.people} · {trip.days} {t.days} · {currency.format(trip.budget)} {lang === 'bn' ? 'সর্বোচ্চ বাজেট' : lang === 'hi' ? 'अधिकतम बजट' : 'budget ceiling'}</p>
+          <p>{trip.travellers} {t.people} · {trip.days} {t.days} · {currency.format(trip.budget)} {lang === 'bn' ? 'সর্বোচ্চ বাজেট' : lang === 'hi' ? 'अधिकतम बजट' : 'budget ceiling'}{trip.startDate ? ' · ' + (lang==='bn'?'যাত্রা: ':'Departure: ') + new Date(trip.startDate+'T00:00:00').toLocaleDateString(lang==='bn'?'bn-IN':lang==='hi'?'hi-IN':'en-IN') : ''}</p>
           {trip.destination.trim().toLowerCase() === 'darjeeling' && trip.origin.trim().toLowerCase() === 'kolkata' && trip.days === 5 ? (() => {
             const n = trip.travellers;
             const costs = [
@@ -321,7 +322,7 @@ function App() {
             ];
             return <div>
               <div className="proposal-notice"><ShieldCheck size={17}/><span>{lang==='bn'?'দার্জিলিংয়ের জন্য ৫ দিনের নমুনা পরিকল্পনা। খরচগুলি ২০২৬ সালের প্রকাশিত গাইড/অনলাইন তালিকা থেকে তৈরি আনুমানিক হিসাব; আপনার নির্দিষ্ট তারিখে বুকিং মূল্য বা availability নয়।':'A 5-day Darjeeling sample plan. Costs are indicative estimates based on published 2026 guides/listings, not date-specific booking quotes or availability.'}</span></div>
-              <div className="proposal-section"><h3>1. {lang==='bn'?'ভ্রমণের সারাংশ':'Trip summary'}</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → NJP → Darjeeling</span><span><b>Duration</b>5 days / 4 nights (1 train night each way, 3 hotel nights)</span><span><b>Travellers</b>{n}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
+              <div className="proposal-section"><h3>1. {lang==='bn'?'ভ্রমণের সারাংশ':'Trip summary'}</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → NJP → Darjeeling</span><span><b>Duration</b>5 days / 4 nights (1 train night each way, 3 hotel nights)</span><span><b>Travellers</b>{n}</span><span><b>Departure date</b>{trip.startDate || 'Not selected'}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
               <div className="proposal-section"><h3>2. {lang==='bn'?'বাজেটের বিস্তারিত':'Detailed budget estimate'}</h3><div className="proposal-costs">{costs.map(row=><div key={row.label}><span>{row.label}</span><b>{money(row.amount)}</b></div>)}</div><div className="proposal-total"><span>{lang==='bn'?'আনুমানিক মোট':'Estimated total'}</span><b>{money(total)}</b></div><p className="proposal-muted">{total<=trip.budget?(lang==='bn'?'আনুমানিক বাজেটের মধ্যে অবশিষ্ট: ':'Estimated headroom: ')+money(trip.budget-total):(lang==='bn'?'বাজেটের সম্ভাব্য ঘাটতি: ':'Estimated shortfall: ')+money(total-trip.budget)}. {lang==='bn'?'ব্যক্তিগত গাড়ি, peak-season tariff, অতিরিক্ত লাগেজ/খাবার এবং booking charges এতে ধরা নেই।':'Private cabs, peak-season tariffs, extra luggage/meals and booking charges are not included.'}</p></div>
               <div className="proposal-section"><h3>3. {lang==='bn'?'দিনভিত্তিক বিস্তারিত ভ্রমণসূচি':'Detailed day-wise itinerary'}</h3><div className="proposal-days">{days.map((d,i)=><div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{d[0]}</strong><p>{d[1]}</p></div></div>)}</div></div>
               <div className="proposal-section"><h3>4. {lang==='bn'?'দর্শনীয় স্থান ও বিশেষ অভিজ্ঞতা':'Attractions and special experiences'}</h3><p className="proposal-muted">Tiger Hill (weather-dependent Kanchenjunga sunrise), Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Happy Valley Tea Estate, Japanese Temple, Peace Pagoda and Darjeeling Himalayan Railway joy ride.</p></div>
@@ -349,7 +350,7 @@ function App() {
               const high = range ? range[1]*trip.travellers : null;
               return <div>
                 <div className="proposal-notice"><ShieldCheck size={17}/><span>{guide ? 'A destination-specific starter proposal is provided. Published cost benchmarks are indicative; this is not a final total without travel dates, transport tickets and supplier quotations.' : 'A verified guide is not available for this destination yet. Attractions, fares and contacts are not invented.'}</span></div>
-                <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {city}</span><span><b>Duration</b>{trip.days} days / {Math.max(0,trip.days-1)} nights (subject to transport schedule)</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
+                <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {city}</span><span><b>Duration</b>{trip.days} days / {Math.max(0,trip.days-1)} nights (subject to transport schedule)</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Departure date</b>{trip.startDate || 'Not selected'}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
                 <div className="proposal-section"><h3>2. Budget estimate and cost structure</h3>
                   {range ? <><p className="proposal-muted">Published broad budget benchmark for {city}: {money(range[0])}–{money(range[1])} per person. For {trip.travellers} travellers: {money(low!)}–{money(high!)}. Origin-to-destination tickets may be extra.</p><div className="proposal-total"><span>Budget ceiling</span><b>{money(trip.budget)}</b></div><p className="proposal-muted">{trip.budget < low! ? 'Your budget is below the lower published benchmark; reduce nights, choose shared transport, or increase the budget.' : trip.budget >= high! ? 'Your budget may cover the broad destination benchmark, but intercity travel and date-specific quotes still need checking.' : 'Your budget is within the broad benchmark range; choose low-cost stays and shared transport to control spend.'}</p></> : <p className="proposal-muted">Destination cost estimate requires travel dates and current hotel / transport quotations. No invented amounts are shown.</p>}
                   <div className="proposal-costs">{['Intercity train / flight / bus tickets','Accommodation','Local transport and transfers','Meals and drinking water','Attractions and activities','Emergency reserve'].map(label=><div key={label}><span>{label}</span><b>Date / quote dependent</b></div>)}</div>
