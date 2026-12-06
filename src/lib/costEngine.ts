@@ -11,7 +11,7 @@ export type CostInput = {
   adults: number
   children?: number
   seniors?: number
-  childAge?: number
+  youngChildren?: number
   vehicle?: VehicleKey
   hotelCategory?: HotelCategory
   season?: SeasonKey
@@ -80,11 +80,11 @@ export function calculateTripCost(input: CostInput): CostEstimate | null {
   const hotelCategory = input.hotelCategory ?? 'standard'
   const seasonKey = input.season ?? 'normal'
   const season = rateData.seasonMultipliers[seasonKey]
-  const childAge = input.childAge ?? 4
   const childPolicy = meta.childPolicy
-  const reducedChild = childAge < childPolicy.childUnderAge
-  const foodUnits = adults + seniors + children * (reducedChild ? childPolicy.foodShare : 1)
-  const hotelUnits = adults + seniors + children * (reducedChild ? childPolicy.hotelShare : 1)
+  const youngChildren = Math.min(children, Math.max(0, Math.floor(input.youngChildren ?? 0)))
+  const otherChildren = children - youngChildren
+  const foodUnits = adults + seniors + otherChildren + youngChildren * childPolicy.foodShare
+  const hotelUnits = adults + seniors + otherChildren + youngChildren * childPolicy.hotelShare
   const rooms = Math.max(1, Math.ceil(hotelUnits / 2))
 
   const routeKmRoundTrip = route.carHireRouteApplicable ? route.distanceKmOneWay * 2 : 0
