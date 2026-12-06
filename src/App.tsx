@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 
 type Lang = 'en' | 'bn' | 'hi'
-type Trip = { destination: string; origin: string; startDate: string; days: number; travellers: number; adults: number; children: number; seniors: number; childAge: number; vehicle: 'sedan' | 'innova' | 'tempoTraveller'; hotelCategory: 'budget' | 'standard' | 'premium'; season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'; budget: number; style: string }
+type Trip = { destination: string; origin: string; startDate: string; days: number; travellers: number; adults: number; children: number; youngChildren: number; seniors: number; vehicle: 'sedan' | 'innova' | 'tempoTraveller'; hotelCategory: 'budget' | 'standard' | 'premium'; season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'; budget: number; style: string }
 
 const copy = {
   en: {
@@ -162,7 +162,7 @@ function App() {
   const [coordinates, setCoordinates] = useState<{ lat: number; lon: number; name: string; country?: string } | null>(null)
   const [, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [lang, setLang] = useState<Lang>('en')
-  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, adults: 2, children: 0, seniors: 0, childAge: 4, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: 30000, style: 'Balanced' })
+  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, adults: 2, children: 0, youngChildren: 0, seniors: 0, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: 30000, style: 'Balanced' })
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
@@ -233,9 +233,9 @@ function App() {
   })
   const costEstimate = useMemo(() => calculateTripCost({
     origin: trip.origin, destination: trip.destination, days: trip.days,
-    adults: trip.adults, children: trip.children, seniors: trip.seniors, childAge: trip.childAge,
+    adults: trip.adults, children: trip.children, youngChildren: trip.youngChildren, seniors: trip.seniors,
     vehicle: trip.vehicle, hotelCategory: trip.hotelCategory, season: trip.season, budget: trip.budget
-  }), [trip.origin, trip.destination, trip.days, trip.adults, trip.children, trip.seniors, trip.childAge, trip.vehicle, trip.hotelCategory, trip.season, trip.budget])
+  }), [trip.origin, trip.destination, trip.days, trip.adults, trip.children, trip.youngChildren, trip.seniors, trip.vehicle, trip.hotelCategory, trip.season, trip.budget])
 
   // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
@@ -306,7 +306,7 @@ function App() {
               <label className="field"><span><Users size={15}/>Adults</span><select value={trip.adults} onChange={e => update('adults', Number(e.target.value))}>{Array.from({length:16},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
               <label className="field"><span><Users size={15}/>Children</span><select value={trip.children} onChange={e => update('children', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
               <label className="field"><span><Users size={15}/>Seniors</span><select value={trip.seniors} onChange={e => update('seniors', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              {trip.children > 0 && <label className="field"><span><Users size={15}/>Youngest child's age</span><input type="number" min="0" max="17" value={trip.childAge} onChange={e => update('childAge', Math.max(0, Math.min(17, Number(e.target.value))))}/></label>}
+              {trip.children > 0 && <label className="field"><span><Users size={15}/>Children under {rateMetadata.childPolicy.childUnderAge}</span><select value={trip.youngChildren} onChange={e => update('youngChildren', Math.min(trip.children, Number(e.target.value)))}>{Array.from({length:trip.children+1},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>}
               <label className="field"><span><TrainFront size={15}/>Vehicle type</span><select value={trip.vehicle} onChange={e => update('vehicle', e.target.value)}><option value="sedan">Sedan</option><option value="innova">Innova / Ertiga</option><option value="tempoTraveller">Tempo Traveller</option></select></label>
               <label className="field"><span><Hotel size={15}/>Hotel category</span><select value={trip.hotelCategory} onChange={e => update('hotelCategory', e.target.value)}><option value="budget">Budget</option><option value="standard">Standard</option><option value="premium">Premium</option></select></label>
               <label className="field"><span><CalendarDays size={15}/>Season</span><select value={trip.season} onChange={e => update('season', e.target.value)}><option value="offSeason">Off-season</option><option value="normal">Normal</option><option value="summer">Summer</option><option value="puja">Puja</option><option value="christmasNewYear">Christmas / New Year</option><option value="monsoon">Monsoon</option></select></label>
