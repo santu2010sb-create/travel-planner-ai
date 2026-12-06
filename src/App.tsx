@@ -325,7 +325,7 @@ function App() {
               <button className="button button-primary" onClick={() => setShowPlan(true)}>{t.generate}<Sparkles size={16}/></button>
             </div>
           </div>
-          <div className="cost-estimate-card" aria-live="polite">
+          <div className="cost-estimate-card" aria-live="polite">\n            <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
             <div className="cost-estimate-heading">
               <div><div className="kicker">DETERMINISTIC COST PREVIEW</div><h3>{lang === 'bn' ? 'প্রাথমিক খরচের হিসাব' : lang === 'hi' ? 'प्रारंभिक लागत अनुमान' : 'Starter cost estimate'}</h3></div>
               <span className="estimate-label">PLACEHOLDER · {rateMetadata.lastUpdated}</span>
