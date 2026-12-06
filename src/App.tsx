@@ -1,169 +1,623 @@
 import { useEffect, useMemo, useState } from 'react'
-import { calculateTripCost, formatINRRange, rateMetadata, getSupportedOrigins, type CostEstimate } from './lib/costEngine'
+import {
+  calculateTripCost,
+  formatINRRange,
+  rateMetadata,
+  getSupportedOrigins,
+  type CostEstimate,
+} from './lib/costEngine'
 import { costCopy } from './costI18n'
 import {
-  ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Compass,
-  Globe2, MapPin, Menu, Search, ShieldCheck, Sparkles,
-  Wallet, Users, X, Hotel, Mountain, Palmtree, TrainFront
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  Compass,
+  Globe2,
+  MapPin,
+  Menu,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+  Users,
+  X,
+  Hotel,
+  Mountain,
+  Palmtree,
+  TrainFront,
 } from 'lucide-react'
 
 type Lang = 'en' | 'bn' | 'hi'
-type Trip = { destination: string; origin: string; travelMode: 'car-from-origin' | 'public-to-hub'; startDate: string; days: number; travellers: number; adults: number; children: number; youngChildren: number; seniors: number; vehicle: 'sedan' | 'innova' | 'tempoTraveller'; hotelCategory: 'budget' | 'standard' | 'premium'; season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'; budget: number; style: string }
+type Trip = {
+  destination: string
+  origin: string
+  travelMode: 'car-from-origin' | 'public-to-hub'
+  startDate: string
+  days: number
+  travellers: number
+  adults: number
+  children: number
+  youngChildren: number
+  seniors: number
+  vehicle: 'sedan' | 'innova' | 'tempoTraveller'
+  hotelCategory: 'budget' | 'standard' | 'premium'
+  season:
+    'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'
+  budget: number
+  style: string
+}
 
 const copy = {
   en: {
-    navExplore: 'Explore', navHow: 'How it works', navAgencies: 'For agencies', signIn: 'Sign in',
-    eyebrow: 'YOUR NEXT JOURNEY STARTS HERE', titleA: 'See more of the world.', titleB: 'Plan less of it.',
-    subtitle: 'Tell us where you want to go. Your AI travel companion turns your ideas and budget into a thoughtful trip plan.',
-    start: 'Plan my trip', explore: 'Explore destinations', trusted: 'Made for curious travellers',
-    planTitle: 'Build your trip', planSub: 'A few details. A whole lot of inspiration.',
-    from: 'Starting from', destination: 'Where do you want to go?', departureDate: 'Departure date', dates: 'Trip duration', travellers: 'Travellers',
-    budget: 'Total budget (₹)', style: 'Travel style', generate: 'Create my trip plan', flexible: 'I’m flexible with dates',
+    navExplore: 'Explore',
+    navHow: 'How it works',
+    navAgencies: 'For agencies',
+    signIn: 'Sign in',
+    eyebrow: 'YOUR NEXT JOURNEY STARTS HERE',
+    titleA: 'See more of the world.',
+    titleB: 'Plan less of it.',
+    subtitle:
+      'Tell us where you want to go. Your AI travel companion turns your ideas and budget into a thoughtful trip plan.',
+    start: 'Plan my trip',
+    explore: 'Explore destinations',
+    trusted: 'Made for curious travellers',
+    planTitle: 'Build your trip',
+    planSub: 'A few details. A whole lot of inspiration.',
+    from: 'Starting from',
+    destination: 'Where do you want to go?',
+    departureDate: 'Departure date',
+    dates: 'Trip duration',
+    travellers: 'Travellers',
+    budget: 'Total budget (₹)',
+    style: 'Travel style',
+    generate: 'Create my trip plan',
+    flexible: 'I’m flexible with dates',
     styles: ['Balanced', 'Adventure', 'Relaxed', 'Family', 'Culture & food'],
-    popular: 'Places worth dreaming about', popularSub: 'A little inspiration for your next escape.',
-    viewAll: 'View all destinations', days: 'days', people: 'travellers',
-    why: 'A better way to get there', whySub: 'From first idea to final itinerary, bring the pieces of your trip together.',
-    smart: 'Plans around your budget', smartText: 'See estimated costs before you commit. Adjust your trip to match what you want to spend.',
-    personal: 'Made for your kind of travel', personalText: 'Family getaway, solo escape or a little adventure — shape the trip around you.',
-    clear: 'Your trip, all in one place', clearText: 'Keep your itinerary, budget and saved ideas together as your plans take shape.',
-    sample: 'YOUR SAMPLE PLAN', itinerary: 'A taste of your itinerary', illustrative: 'Illustrative plan · Not live availability or prices',
-    day1: 'Arrive & settle in', day1text: 'Transfer to your stay, explore the local market and enjoy an easy evening.',
-    day2: 'Find the mountain views', day2text: 'Start early for a sunrise viewpoint, then discover the town at your own pace.',
-    day3: 'Tea gardens & local flavours', day3text: 'Visit a tea estate, meet local makers and leave room for an unhurried lunch.',
-    estimated: 'Estimated trip budget', transport: 'Transport', stay: 'Stay', food: 'Food', activities: 'Activities', buffer: 'Flexibility buffer',
+    popular: 'Places worth dreaming about',
+    popularSub: 'A little inspiration for your next escape.',
+    viewAll: 'View all destinations',
+    days: 'days',
+    people: 'travellers',
+    why: 'A better way to get there',
+    whySub:
+      'From first idea to final itinerary, bring the pieces of your trip together.',
+    smart: 'Plans around your budget',
+    smartText:
+      'See estimated costs before you commit. Adjust your trip to match what you want to spend.',
+    personal: 'Made for your kind of travel',
+    personalText:
+      'Family getaway, solo escape or a little adventure — shape the trip around you.',
+    clear: 'Your trip, all in one place',
+    clearText:
+      'Keep your itinerary, budget and saved ideas together as your plans take shape.',
+    sample: 'YOUR SAMPLE PLAN',
+    itinerary: 'A taste of your itinerary',
+    illustrative: 'Illustrative plan · Not live availability or prices',
+    day1: 'Arrive & settle in',
+    day1text:
+      'Transfer to your stay, explore the local market and enjoy an easy evening.',
+    day2: 'Find the mountain views',
+    day2text:
+      'Start early for a sunrise viewpoint, then discover the town at your own pace.',
+    day3: 'Tea gardens & local flavours',
+    day3text:
+      'Visit a tea estate, meet local makers and leave room for an unhurried lunch.',
+    estimated: 'Estimated trip budget',
+    transport: 'Transport',
+    stay: 'Stay',
+    food: 'Food',
+    activities: 'Activities',
+    buffer: 'Flexibility buffer',
     note: 'Estimates are indicative only. Confirm current fares, hotel rates, opening hours and permits before booking.',
-    footer: 'Thoughtful trips begin with a good plan.', footerSub: 'Travel Planner AI · Plan smarter. Travel better.',
-    result: 'Your trip idea is ready', resultSub: 'Here is a starter plan based on your inputs. This preview uses illustrative suggestions.',
-    close: 'Close preview', edit: 'Edit trip', request: 'Create another plan',
-    destinations: ['Darjeeling', 'Goa', 'Jaipur', 'Kerala', 'Shimla', 'Manali', 'Gangtok', 'Shillong', 'Varanasi', 'Agra', 'Delhi', 'Udaipur', 'Amritsar', 'Andaman Islands', 'Bangkok', 'Singapore', 'Dubai', 'Kathmandu'],
-    destinationDesc: ['Tea gardens & Himalayan views', 'Sunlit beaches & slow days', 'Palaces, colour & heritage', 'Backwaters & green escapes', 'Colonial hill town', 'Mountain adventure', 'Himalayan monasteries', 'Waterfalls & living roots', 'Ghats & Ganga Aarti', 'Taj Mahal & Mughal heritage', 'Capital city & monuments', 'Lakes & royal palaces', 'Golden Temple & Punjabi food', 'Tropical island escapes', 'Street food & temples', 'Gardens & modern skyline', 'Desert city & landmarks', 'Himalayan culture'],
-    currency: 'INR'
+    footer: 'Thoughtful trips begin with a good plan.',
+    footerSub: 'Travel Planner AI · Plan smarter. Travel better.',
+    result: 'Your trip idea is ready',
+    resultSub:
+      'Here is a starter plan based on your inputs. This preview uses illustrative suggestions.',
+    close: 'Close preview',
+    edit: 'Edit trip',
+    request: 'Create another plan',
+    destinations: [
+      'Darjeeling',
+      'Goa',
+      'Jaipur',
+      'Kerala',
+      'Shimla',
+      'Manali',
+      'Gangtok',
+      'Shillong',
+      'Varanasi',
+      'Agra',
+      'Delhi',
+      'Udaipur',
+      'Amritsar',
+      'Andaman Islands',
+      'Bangkok',
+      'Singapore',
+      'Dubai',
+      'Kathmandu',
+    ],
+    destinationDesc: [
+      'Tea gardens & Himalayan views',
+      'Sunlit beaches & slow days',
+      'Palaces, colour & heritage',
+      'Backwaters & green escapes',
+      'Colonial hill town',
+      'Mountain adventure',
+      'Himalayan monasteries',
+      'Waterfalls & living roots',
+      'Ghats & Ganga Aarti',
+      'Taj Mahal & Mughal heritage',
+      'Capital city & monuments',
+      'Lakes & royal palaces',
+      'Golden Temple & Punjabi food',
+      'Tropical island escapes',
+      'Street food & temples',
+      'Gardens & modern skyline',
+      'Desert city & landmarks',
+      'Himalayan culture',
+    ],
+    currency: 'INR',
   },
   bn: {
-    navExplore: 'ঘুরে দেখুন', navHow: 'যেভাবে কাজ করে', navAgencies: 'এজেন্সির জন্য', signIn: 'লগ ইন',
-    eyebrow: 'আপনার পরবর্তী ভ্রমণ শুরু হোক এখানে', titleA: 'আরও দেখুন পৃথিবী।', titleB: 'পরিকল্পনা হোক সহজ।',
-    subtitle: 'কোথায় যেতে চান বলুন। আপনার বাজেট ও পছন্দ অনুযায়ী AI তৈরি করবে সুন্দর ভ্রমণ পরিকল্পনা।',
-    start: 'ভ্রমণ পরিকল্পনা করুন', explore: 'গন্তব্য দেখুন', trusted: 'ভ্রমণপ্রেমীদের জন্য',
-    planTitle: 'আপনার ভ্রমণ সাজান', planSub: 'কয়েকটি তথ্য দিন, পরিকল্পনা তৈরি হবে।',
-    from: 'যাত্রা শুরু', destination: 'কোথায় যেতে চান?', departureDate: 'যাত্রার তারিখ', dates: 'ভ্রমণের দিন', travellers: 'ভ্রমণকারী',
-    budget: 'মোট বাজেট (₹)', style: 'ভ্রমণের ধরন', generate: 'ভ্রমণ পরিকল্পনা তৈরি করুন', flexible: 'তারিখ পরিবর্তন হতে পারে',
-    styles: ['সামঞ্জস্যপূর্ণ', 'অ্যাডভেঞ্চার', 'আরামদায়ক', 'পরিবার', 'সংস্কৃতি ও খাবার'],
-    popular: 'ঘুরতে যাওয়ার স্বপ্নের ঠিকানা', popularSub: 'পরবর্তী ভ্রমণের জন্য কিছু অনুপ্রেরণা।',
-    viewAll: 'সব গন্তব্য দেখুন', days: 'দিন', people: 'জন',
-    why: 'ভ্রমণ পরিকল্পনা হোক আরও সহজ', whySub: 'প্রথম ভাবনা থেকে সম্পূর্ণ ভ্রমণসূচি—সব এক জায়গায়।',
-    smart: 'বাজেট অনুযায়ী পরিকল্পনা', smartText: 'আগেই সম্ভাব্য খরচ দেখুন এবং নিজের বাজেট অনুযায়ী পরিকল্পনা বদলান।',
-    personal: 'আপনার পছন্দের ভ্রমণ', personalText: 'পরিবার, একা বা অ্যাডভেঞ্চার—আপনার মতো করে সাজান।',
-    clear: 'সব তথ্য এক জায়গায়', clearText: 'ভ্রমণসূচি, বাজেট ও পছন্দের জায়গা একসঙ্গে রাখুন।',
-    sample: 'নমুনা ভ্রমণ পরিকল্পনা', itinerary: 'আপনার ভ্রমণসূচির ঝলক', illustrative: 'নমুনা পরিকল্পনা · লাইভ ভাড়া বা বুকিং নয়',
-    day1: 'পৌঁছন ও বিশ্রাম', day1text: 'হোটেলে যান, স্থানীয় বাজার ঘুরুন এবং আরাম করে সন্ধ্যা কাটান।',
-    day2: 'পাহাড়ের মনোরম দৃশ্য', day2text: 'সূর্যোদয়ের দৃশ্য দেখুন, তারপর নিজের মতো শহর ঘুরে দেখুন।',
-    day3: 'চা বাগান ও স্থানীয় খাবার', day3text: 'চা বাগান ঘুরুন, স্থানীয় মানুষের সঙ্গে পরিচিত হন এবং সময় নিয়ে দুপুরের খাবার খান।',
-    estimated: 'আনুমানিক ভ্রমণ বাজেট', transport: 'যাতায়াত', stay: 'থাকা', food: 'খাবার', activities: 'ঘোরাঘুরি', buffer: 'অতিরিক্ত',
+    navExplore: 'ঘুরে দেখুন',
+    navHow: 'যেভাবে কাজ করে',
+    navAgencies: 'এজেন্সির জন্য',
+    signIn: 'লগ ইন',
+    eyebrow: 'আপনার পরবর্তী ভ্রমণ শুরু হোক এখানে',
+    titleA: 'আরও দেখুন পৃথিবী।',
+    titleB: 'পরিকল্পনা হোক সহজ।',
+    subtitle:
+      'কোথায় যেতে চান বলুন। আপনার বাজেট ও পছন্দ অনুযায়ী AI তৈরি করবে সুন্দর ভ্রমণ পরিকল্পনা।',
+    start: 'ভ্রমণ পরিকল্পনা করুন',
+    explore: 'গন্তব্য দেখুন',
+    trusted: 'ভ্রমণপ্রেমীদের জন্য',
+    planTitle: 'আপনার ভ্রমণ সাজান',
+    planSub: 'কয়েকটি তথ্য দিন, পরিকল্পনা তৈরি হবে।',
+    from: 'যাত্রা শুরু',
+    destination: 'কোথায় যেতে চান?',
+    departureDate: 'যাত্রার তারিখ',
+    dates: 'ভ্রমণের দিন',
+    travellers: 'ভ্রমণকারী',
+    budget: 'মোট বাজেট (₹)',
+    style: 'ভ্রমণের ধরন',
+    generate: 'ভ্রমণ পরিকল্পনা তৈরি করুন',
+    flexible: 'তারিখ পরিবর্তন হতে পারে',
+    styles: [
+      'সামঞ্জস্যপূর্ণ',
+      'অ্যাডভেঞ্চার',
+      'আরামদায়ক',
+      'পরিবার',
+      'সংস্কৃতি ও খাবার',
+    ],
+    popular: 'ঘুরতে যাওয়ার স্বপ্নের ঠিকানা',
+    popularSub: 'পরবর্তী ভ্রমণের জন্য কিছু অনুপ্রেরণা।',
+    viewAll: 'সব গন্তব্য দেখুন',
+    days: 'দিন',
+    people: 'জন',
+    why: 'ভ্রমণ পরিকল্পনা হোক আরও সহজ',
+    whySub: 'প্রথম ভাবনা থেকে সম্পূর্ণ ভ্রমণসূচি—সব এক জায়গায়।',
+    smart: 'বাজেট অনুযায়ী পরিকল্পনা',
+    smartText: 'আগেই সম্ভাব্য খরচ দেখুন এবং নিজের বাজেট অনুযায়ী পরিকল্পনা বদলান।',
+    personal: 'আপনার পছন্দের ভ্রমণ',
+    personalText: 'পরিবার, একা বা অ্যাডভেঞ্চার—আপনার মতো করে সাজান।',
+    clear: 'সব তথ্য এক জায়গায়',
+    clearText: 'ভ্রমণসূচি, বাজেট ও পছন্দের জায়গা একসঙ্গে রাখুন।',
+    sample: 'নমুনা ভ্রমণ পরিকল্পনা',
+    itinerary: 'আপনার ভ্রমণসূচির ঝলক',
+    illustrative: 'নমুনা পরিকল্পনা · লাইভ ভাড়া বা বুকিং নয়',
+    day1: 'পৌঁছন ও বিশ্রাম',
+    day1text: 'হোটেলে যান, স্থানীয় বাজার ঘুরুন এবং আরাম করে সন্ধ্যা কাটান।',
+    day2: 'পাহাড়ের মনোরম দৃশ্য',
+    day2text: 'সূর্যোদয়ের দৃশ্য দেখুন, তারপর নিজের মতো শহর ঘুরে দেখুন।',
+    day3: 'চা বাগান ও স্থানীয় খাবার',
+    day3text:
+      'চা বাগান ঘুরুন, স্থানীয় মানুষের সঙ্গে পরিচিত হন এবং সময় নিয়ে দুপুরের খাবার খান।',
+    estimated: 'আনুমানিক ভ্রমণ বাজেট',
+    transport: 'যাতায়াত',
+    stay: 'থাকা',
+    food: 'খাবার',
+    activities: 'ঘোরাঘুরি',
+    buffer: 'অতিরিক্ত',
     note: 'খরচগুলি আনুমানিক। বুকিংয়ের আগে বর্তমান ভাড়া, হোটেলের মূল্য, সময়সূচি ও অনুমতি যাচাই করুন।',
-    footer: 'ভালো ভ্রমণ শুরু হয় ভালো পরিকল্পনায়।', footerSub: 'Travel Planner AI · পরিকল্পনা সহজ, ভ্রমণ সুন্দর।',
-    result: 'আপনার ভ্রমণের ধারণা তৈরি', resultSub: 'আপনার দেওয়া তথ্যের ভিত্তিতে একটি প্রাথমিক পরিকল্পনা।',
-    close: 'বন্ধ করুন', edit: 'পরিবর্তন করুন', request: 'নতুন পরিকল্পনা',
-    destinations: ['দার্জিলিং', 'গোয়া', 'জয়পুর', 'কেরালা', 'শিমলা', 'মানালি', 'গ্যাংটক', 'শিলং', 'বারাণসী', 'আগ্রা', 'দিল্লি', 'উদয়পুর', 'অমৃতসর', 'আন্দামান দ্বীপপুঞ্জ', 'ব্যাংকক', 'সিঙ্গাপুর', 'দুবাই', 'কাঠমান্ডু'],
-    destinationDesc: ['চা বাগান ও হিমালয়ের দৃশ্য', 'রোদেলা সমুদ্রসৈকত', 'প্রাসাদ ও ঐতিহ্য', 'ব্যাকওয়াটার ও সবুজ প্রকৃতি', 'ঔপনিবেশিক পাহাড়ি শহর', 'পাহাড়ি অ্যাডভেঞ্চার', 'হিমালয়ের মঠ', 'ঝরনা ও প্রাকৃতিক সেতু', 'ঘাট ও গঙ্গা আরতি', 'তাজমহল ও মুঘল ঐতিহ্য', 'রাজধানী ও ঐতিহাসিক স্থাপনা', 'হ্রদ ও রাজপ্রাসাদ', 'স্বর্ণমন্দির ও পাঞ্জাবি খাবার', 'উষ্ণমণ্ডলীয় দ্বীপ', 'স্ট্রিট ফুড ও মন্দির', 'উদ্যান ও আধুনিক শহর', 'মরুশহর ও দর্শনীয় স্থান', 'হিমালয় ও সংস্কৃতি'],
-    currency: 'INR'
+    footer: 'ভালো ভ্রমণ শুরু হয় ভালো পরিকল্পনায়।',
+    footerSub: 'Travel Planner AI · পরিকল্পনা সহজ, ভ্রমণ সুন্দর।',
+    result: 'আপনার ভ্রমণের ধারণা তৈরি',
+    resultSub: 'আপনার দেওয়া তথ্যের ভিত্তিতে একটি প্রাথমিক পরিকল্পনা।',
+    close: 'বন্ধ করুন',
+    edit: 'পরিবর্তন করুন',
+    request: 'নতুন পরিকল্পনা',
+    destinations: [
+      'দার্জিলিং',
+      'গোয়া',
+      'জয়পুর',
+      'কেরালা',
+      'শিমলা',
+      'মানালি',
+      'গ্যাংটক',
+      'শিলং',
+      'বারাণসী',
+      'আগ্রা',
+      'দিল্লি',
+      'উদয়পুর',
+      'অমৃতসর',
+      'আন্দামান দ্বীপপুঞ্জ',
+      'ব্যাংকক',
+      'সিঙ্গাপুর',
+      'দুবাই',
+      'কাঠমান্ডু',
+    ],
+    destinationDesc: [
+      'চা বাগান ও হিমালয়ের দৃশ্য',
+      'রোদেলা সমুদ্রসৈকত',
+      'প্রাসাদ ও ঐতিহ্য',
+      'ব্যাকওয়াটার ও সবুজ প্রকৃতি',
+      'ঔপনিবেশিক পাহাড়ি শহর',
+      'পাহাড়ি অ্যাডভেঞ্চার',
+      'হিমালয়ের মঠ',
+      'ঝরনা ও প্রাকৃতিক সেতু',
+      'ঘাট ও গঙ্গা আরতি',
+      'তাজমহল ও মুঘল ঐতিহ্য',
+      'রাজধানী ও ঐতিহাসিক স্থাপনা',
+      'হ্রদ ও রাজপ্রাসাদ',
+      'স্বর্ণমন্দির ও পাঞ্জাবি খাবার',
+      'উষ্ণমণ্ডলীয় দ্বীপ',
+      'স্ট্রিট ফুড ও মন্দির',
+      'উদ্যান ও আধুনিক শহর',
+      'মরুশহর ও দর্শনীয় স্থান',
+      'হিমালয় ও সংস্কৃতি',
+    ],
+    currency: 'INR',
   },
   hi: {
-    navExplore: 'घूमें', navHow: 'कैसे काम करता है', navAgencies: 'एजेंसियों के लिए', signIn: 'साइन इन',
-    eyebrow: 'आपकी अगली यात्रा यहीं से शुरू', titleA: 'दुनिया को और करीब से देखें।', titleB: 'योजना आसान रखें।',
-    subtitle: 'बताइए कहाँ जाना है। आपका AI ट्रैवल साथी बजट और पसंद के अनुसार यात्रा योजना बनाएगा।',
-    start: 'यात्रा की योजना बनाएं', explore: 'जगहें देखें', trusted: 'जिज्ञासु यात्रियों के लिए',
-    planTitle: 'अपनी यात्रा बनाएं', planSub: 'कुछ जानकारी दें, योजना तैयार होगी।',
-    from: 'कहाँ से', destination: 'कहाँ जाना चाहते हैं?', departureDate: 'यात्रा की तारीख', dates: 'यात्रा की अवधि', travellers: 'यात्री',
-    budget: 'कुल बजट (₹)', style: 'यात्रा का अंदाज़', generate: 'मेरी यात्रा योजना बनाएं', flexible: 'तारीखें बदल सकती हैं',
+    navExplore: 'घूमें',
+    navHow: 'कैसे काम करता है',
+    navAgencies: 'एजेंसियों के लिए',
+    signIn: 'साइन इन',
+    eyebrow: 'आपकी अगली यात्रा यहीं से शुरू',
+    titleA: 'दुनिया को और करीब से देखें।',
+    titleB: 'योजना आसान रखें।',
+    subtitle:
+      'बताइए कहाँ जाना है। आपका AI ट्रैवल साथी बजट और पसंद के अनुसार यात्रा योजना बनाएगा।',
+    start: 'यात्रा की योजना बनाएं',
+    explore: 'जगहें देखें',
+    trusted: 'जिज्ञासु यात्रियों के लिए',
+    planTitle: 'अपनी यात्रा बनाएं',
+    planSub: 'कुछ जानकारी दें, योजना तैयार होगी।',
+    from: 'कहाँ से',
+    destination: 'कहाँ जाना चाहते हैं?',
+    departureDate: 'यात्रा की तारीख',
+    dates: 'यात्रा की अवधि',
+    travellers: 'यात्री',
+    budget: 'कुल बजट (₹)',
+    style: 'यात्रा का अंदाज़',
+    generate: 'मेरी यात्रा योजना बनाएं',
+    flexible: 'तारीखें बदल सकती हैं',
     styles: ['संतुलित', 'रोमांच', 'आरामदायक', 'परिवार', 'संस्कृति और भोजन'],
-    popular: 'सपनों जैसी जगहें', popularSub: 'आपकी अगली छुट्टी के लिए कुछ प्रेरणा।',
-    viewAll: 'सभी जगहें देखें', days: 'दिन', people: 'यात्री',
-    why: 'यात्रा की बेहतर शुरुआत', whySub: 'पहले विचार से पूरी यात्रा योजना तक, सब कुछ एक जगह।',
-    smart: 'बजट के अनुसार योजना', smartText: 'पहले अनुमानित खर्च देखें और अपने बजट के अनुसार यात्रा बदलें।',
-    personal: 'आपकी पसंद की यात्रा', personalText: 'परिवार, अकेले या रोमांच — यात्रा को अपने अनुसार बनाएं।',
-    clear: 'आपकी यात्रा, एक जगह', clearText: 'यात्रा कार्यक्रम, बजट और पसंदीदा जगहें साथ रखें।',
-    sample: 'नमूना यात्रा योजना', itinerary: 'आपकी यात्रा की एक झलक', illustrative: 'उदाहरण योजना · लाइव उपलब्धता या कीमत नहीं',
-    day1: 'पहुंचें और आराम करें', day1text: 'ठहरने की जगह जाएं, स्थानीय बाजार देखें और आराम से शाम बिताएं।',
-    day2: 'पहाड़ों के नज़ारे', day2text: 'सूर्योदय का नज़ारा देखें और फिर शहर को अपनी गति से घूमें।',
-    day3: 'चाय बागान और स्थानीय स्वाद', day3text: 'चाय बागान जाएं, स्थानीय लोगों से मिलें और आराम से भोजन करें।',
-    estimated: 'अनुमानित यात्रा बजट', transport: 'यातायात', stay: 'ठहरना', food: 'भोजन', activities: 'गतिविधियां', buffer: 'अतिरिक्त',
+    popular: 'सपनों जैसी जगहें',
+    popularSub: 'आपकी अगली छुट्टी के लिए कुछ प्रेरणा।',
+    viewAll: 'सभी जगहें देखें',
+    days: 'दिन',
+    people: 'यात्री',
+    why: 'यात्रा की बेहतर शुरुआत',
+    whySub: 'पहले विचार से पूरी यात्रा योजना तक, सब कुछ एक जगह।',
+    smart: 'बजट के अनुसार योजना',
+    smartText: 'पहले अनुमानित खर्च देखें और अपने बजट के अनुसार यात्रा बदलें।',
+    personal: 'आपकी पसंद की यात्रा',
+    personalText: 'परिवार, अकेले या रोमांच — यात्रा को अपने अनुसार बनाएं।',
+    clear: 'आपकी यात्रा, एक जगह',
+    clearText: 'यात्रा कार्यक्रम, बजट और पसंदीदा जगहें साथ रखें।',
+    sample: 'नमूना यात्रा योजना',
+    itinerary: 'आपकी यात्रा की एक झलक',
+    illustrative: 'उदाहरण योजना · लाइव उपलब्धता या कीमत नहीं',
+    day1: 'पहुंचें और आराम करें',
+    day1text: 'ठहरने की जगह जाएं, स्थानीय बाजार देखें और आराम से शाम बिताएं।',
+    day2: 'पहाड़ों के नज़ारे',
+    day2text: 'सूर्योदय का नज़ारा देखें और फिर शहर को अपनी गति से घूमें।',
+    day3: 'चाय बागान और स्थानीय स्वाद',
+    day3text: 'चाय बागान जाएं, स्थानीय लोगों से मिलें और आराम से भोजन करें।',
+    estimated: 'अनुमानित यात्रा बजट',
+    transport: 'यातायात',
+    stay: 'ठहरना',
+    food: 'भोजन',
+    activities: 'गतिविधियां',
+    buffer: 'अतिरिक्त',
     note: 'ये केवल अनुमान हैं। बुकिंग से पहले वर्तमान किराया, होटल दर, समय और परमिट की पुष्टि करें।',
-    footer: 'अच्छी यात्रा की शुरुआत अच्छी योजना से।', footerSub: 'Travel Planner AI · बेहतर योजना, बेहतर सफर।',
-    result: 'आपकी यात्रा का विचार तैयार', resultSub: 'आपकी जानकारी पर आधारित एक शुरुआती योजना।',
-    close: 'बंद करें', edit: 'बदलें', request: 'नई योजना',
-    destinations: ['दार्जिलिंग', 'गोवा', 'जयपुर', 'केरल', 'शिमला', 'मनाली', 'गंगटोक', 'शिलांग', 'वाराणसी', 'आगरा', 'दिल्ली', 'उदयपुर', 'अमृतसर', 'अंडमान द्वीप', 'बैंकॉक', 'सिंगापुर', 'दुबई', 'काठमांडू'],
-    destinationDesc: ['चाय बागान और हिमालयी नज़ारे', 'धूप वाले समुद्र तट', 'महल और विरासत', 'बैकवॉटर और हरियाली', 'औपनिवेशिक पहाड़ी शहर', 'पहाड़ी रोमांच', 'हिमालयी मठ', 'झरने और प्राकृतिक पुल', 'घाट और गंगा आरती', 'ताजमहल और मुगल विरासत', 'राजधानी और स्मारक', 'झीलें और शाही महल', 'स्वर्ण मंदिर और पंजाबी भोजन', 'उष्णकटिबंधीय द्वीप', 'स्ट्रीट फूड और मंदिर', 'बगीचे और आधुनिक शहर', 'रेगिस्तानी शहर और स्थल', 'हिमालयी संस्कृति'],
-    currency: 'INR'
-  }
+    footer: 'अच्छी यात्रा की शुरुआत अच्छी योजना से।',
+    footerSub: 'Travel Planner AI · बेहतर योजना, बेहतर सफर।',
+    result: 'आपकी यात्रा का विचार तैयार',
+    resultSub: 'आपकी जानकारी पर आधारित एक शुरुआती योजना।',
+    close: 'बंद करें',
+    edit: 'बदलें',
+    request: 'नई योजना',
+    destinations: [
+      'दार्जिलिंग',
+      'गोवा',
+      'जयपुर',
+      'केरल',
+      'शिमला',
+      'मनाली',
+      'गंगटोक',
+      'शिलांग',
+      'वाराणसी',
+      'आगरा',
+      'दिल्ली',
+      'उदयपुर',
+      'अमृतसर',
+      'अंडमान द्वीप',
+      'बैंकॉक',
+      'सिंगापुर',
+      'दुबई',
+      'काठमांडू',
+    ],
+    destinationDesc: [
+      'चाय बागान और हिमालयी नज़ारे',
+      'धूप वाले समुद्र तट',
+      'महल और विरासत',
+      'बैकवॉटर और हरियाली',
+      'औपनिवेशिक पहाड़ी शहर',
+      'पहाड़ी रोमांच',
+      'हिमालयी मठ',
+      'झरने और प्राकृतिक पुल',
+      'घाट और गंगा आरती',
+      'ताजमहल और मुगल विरासत',
+      'राजधानी और स्मारक',
+      'झीलें और शाही महल',
+      'स्वर्ण मंदिर और पंजाबी भोजन',
+      'उष्णकटिबंधीय द्वीप',
+      'स्ट्रीट फूड और मंदिर',
+      'बगीचे और आधुनिक शहर',
+      'रेगिस्तानी शहर और स्थल',
+      'हिमालयी संस्कृति',
+    ],
+    currency: 'INR',
+  },
 }
 
 const places = [
-  { name: 'Darjeeling', country: 'West Bengal, India', image: 'photo-1544735716-392fe2489ffa', icon: Mountain, tag: 'Mountain escape' },
-  { name: 'Goa', country: 'India', image: 'photo-1512343879784-a960bf40e7f2', icon: Palmtree, tag: 'Beach days' },
-  { name: 'Jaipur', country: 'Rajasthan, India', image: 'photo-1599661046827-dacff0c0f09a', icon: Compass, tag: 'Culture & heritage' },
-  { name: 'Kerala', country: 'India', image: 'photo-1602216056096-3b40cc0c9944', icon: Palmtree, tag: 'Nature & backwaters' },
-  { name: 'Shimla', country: 'Himachal Pradesh, India', image: 'photo-1597074866923-dc0589150358', icon: Mountain, tag: 'Hill station' },
-  { name: 'Manali', country: 'Himachal Pradesh, India', image: 'photo-1626621341517-bbf3d9990a23', icon: Mountain, tag: 'Mountain adventure' },
-  { name: 'Gangtok', country: 'Sikkim, India', image: 'photo-1605649487212-47bdab064df7', icon: Mountain, tag: 'Himalayan views' },
-  { name: 'Shillong', country: 'Meghalaya, India', image: 'photo-1623059508780-5b9a9b1b5f6d', icon: Mountain, tag: 'Green escapes' },
-  { name: 'Varanasi', country: 'Uttar Pradesh, India', image: 'photo-1561361513-2d000a50f0dc', icon: Compass, tag: 'Spiritual heritage' },
-  { name: 'Agra', country: 'Uttar Pradesh, India', image: 'photo-1564507592333-c60657eea523', icon: Compass, tag: 'World heritage' },
-  { name: 'Delhi', country: 'India', image: 'photo-1587474260584-136574528ed5', icon: Compass, tag: 'Capital landmarks' },
-  { name: 'Udaipur', country: 'Rajasthan, India', image: 'photo-1599661046827-dacff0c0f09a', icon: Palmtree, tag: 'City of lakes' },
-  { name: 'Amritsar', country: 'Punjab, India', image: 'photo-1514222134-b57cbb8ce073', icon: Compass, tag: 'Culture & food' },
-  { name: 'Andaman Islands', country: 'India', image: 'photo-1582972236019-ea9f7c0a5e72', icon: Palmtree, tag: 'Island escape' },
-  { name: 'Bangkok', country: 'Thailand', image: 'photo-1508009603885-50cf7c579365', icon: Compass, tag: 'City & culture' },
-  { name: 'Singapore', country: 'Singapore', image: 'photo-1525625293386-3f8f99389edd', icon: Compass, tag: 'Modern city break' },
-  { name: 'Dubai', country: 'United Arab Emirates', image: 'photo-1512453979798-5ea266f8880c', icon: Compass, tag: 'Desert & skyline' },
-  { name: 'Kathmandu', country: 'Nepal', image: 'photo-1544735716-392fe2489ffa', icon: Mountain, tag: 'Himalayan culture' },
+  {
+    name: 'Darjeeling',
+    country: 'West Bengal, India',
+    image: 'photo-1544735716-392fe2489ffa',
+    icon: Mountain,
+    tag: 'Mountain escape',
+  },
+  {
+    name: 'Goa',
+    country: 'India',
+    image: 'photo-1512343879784-a960bf40e7f2',
+    icon: Palmtree,
+    tag: 'Beach days',
+  },
+  {
+    name: 'Jaipur',
+    country: 'Rajasthan, India',
+    image: 'photo-1599661046827-dacff0c0f09a',
+    icon: Compass,
+    tag: 'Culture & heritage',
+  },
+  {
+    name: 'Kerala',
+    country: 'India',
+    image: 'photo-1602216056096-3b40cc0c9944',
+    icon: Palmtree,
+    tag: 'Nature & backwaters',
+  },
+  {
+    name: 'Shimla',
+    country: 'Himachal Pradesh, India',
+    image: 'photo-1597074866923-dc0589150358',
+    icon: Mountain,
+    tag: 'Hill station',
+  },
+  {
+    name: 'Manali',
+    country: 'Himachal Pradesh, India',
+    image: 'photo-1626621341517-bbf3d9990a23',
+    icon: Mountain,
+    tag: 'Mountain adventure',
+  },
+  {
+    name: 'Gangtok',
+    country: 'Sikkim, India',
+    image: 'photo-1605649487212-47bdab064df7',
+    icon: Mountain,
+    tag: 'Himalayan views',
+  },
+  {
+    name: 'Shillong',
+    country: 'Meghalaya, India',
+    image: 'photo-1623059508780-5b9a9b1b5f6d',
+    icon: Mountain,
+    tag: 'Green escapes',
+  },
+  {
+    name: 'Varanasi',
+    country: 'Uttar Pradesh, India',
+    image: 'photo-1561361513-2d000a50f0dc',
+    icon: Compass,
+    tag: 'Spiritual heritage',
+  },
+  {
+    name: 'Agra',
+    country: 'Uttar Pradesh, India',
+    image: 'photo-1564507592333-c60657eea523',
+    icon: Compass,
+    tag: 'World heritage',
+  },
+  {
+    name: 'Delhi',
+    country: 'India',
+    image: 'photo-1587474260584-136574528ed5',
+    icon: Compass,
+    tag: 'Capital landmarks',
+  },
+  {
+    name: 'Udaipur',
+    country: 'Rajasthan, India',
+    image: 'photo-1599661046827-dacff0c0f09a',
+    icon: Palmtree,
+    tag: 'City of lakes',
+  },
+  {
+    name: 'Amritsar',
+    country: 'Punjab, India',
+    image: 'photo-1514222134-b57cbb8ce073',
+    icon: Compass,
+    tag: 'Culture & food',
+  },
+  {
+    name: 'Andaman Islands',
+    country: 'India',
+    image: 'photo-1582972236019-ea9f7c0a5e72',
+    icon: Palmtree,
+    tag: 'Island escape',
+  },
+  {
+    name: 'Bangkok',
+    country: 'Thailand',
+    image: 'photo-1508009603885-50cf7c579365',
+    icon: Compass,
+    tag: 'City & culture',
+  },
+  {
+    name: 'Singapore',
+    country: 'Singapore',
+    image: 'photo-1525625293386-3f8f99389edd',
+    icon: Compass,
+    tag: 'Modern city break',
+  },
+  {
+    name: 'Dubai',
+    country: 'United Arab Emirates',
+    image: 'photo-1512453979798-5ea266f8880c',
+    icon: Compass,
+    tag: 'Desert & skyline',
+  },
+  {
+    name: 'Kathmandu',
+    country: 'Nepal',
+    image: 'photo-1544735716-392fe2489ffa',
+    icon: Mountain,
+    tag: 'Himalayan culture',
+  },
 ]
 
-
-const destinationGuides: Record<string, { history: string; culture: string; food: string; attractions: string; experience: string }> = {
+const destinationGuides: Record<
+  string,
+  {
+    history: string
+    culture: string
+    food: string
+    attractions: string
+    experience: string
+  }
+> = {
   Darjeeling: {
-    history: 'A hill town shaped by Himalayan trade, tea cultivation and the Darjeeling Himalayan Railway, a UNESCO World Heritage mountain railway.',
-    culture: 'A vibrant mix of Nepali, Lepcha, Bhutia and Bengali influences, with monasteries, local festivals and tea-estate heritage.',
+    history:
+      'A hill town shaped by Himalayan trade, tea cultivation and the Darjeeling Himalayan Railway, a UNESCO World Heritage mountain railway.',
+    culture:
+      'A vibrant mix of Nepali, Lepcha, Bhutia and Bengali influences, with monasteries, local festivals and tea-estate heritage.',
     food: 'Try momos, thukpa, traditional Nepali dishes and locally grown Darjeeling tea.',
-    attractions: 'Tiger Hill, Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute and tea estates.',
-    experience: 'Ride the heritage toy train, visit a tea estate and enjoy clear-day views of Kanchenjunga.'
+    attractions:
+      'Tiger Hill, Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute and tea estates.',
+    experience:
+      'Ride the heritage toy train, visit a tea estate and enjoy clear-day views of Kanchenjunga.',
   },
   Goa: {
-    history: 'Goa has a long maritime history and a strong Portuguese colonial legacy, visible in its churches, forts and old quarters.',
-    culture: 'Konkani traditions, Indo-Portuguese architecture, music, village festivals and a lively coastal way of life.',
+    history:
+      'Goa has a long maritime history and a strong Portuguese colonial legacy, visible in its churches, forts and old quarters.',
+    culture:
+      'Konkani traditions, Indo-Portuguese architecture, music, village festivals and a lively coastal way of life.',
     food: 'Explore Goan fish curry, xacuti, bebinca and local vegetarian Konkani cuisine.',
-    attractions: 'Old Goa churches, Fort Aguada, Panaji’s Fontainhas quarter and the beaches of North and South Goa.',
-    experience: 'Explore a heritage quarter, visit a spice plantation or enjoy a responsible guided coastal experience.'
+    attractions:
+      'Old Goa churches, Fort Aguada, Panaji’s Fontainhas quarter and the beaches of North and South Goa.',
+    experience:
+      'Explore a heritage quarter, visit a spice plantation or enjoy a responsible guided coastal experience.',
   },
   Jaipur: {
-    history: 'Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur is known for its planned historic city and royal heritage.',
-    culture: 'Rajasthani crafts, block printing, blue pottery, folk music, traditional markets and palace architecture.',
+    history:
+      'Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur is known for its planned historic city and royal heritage.',
+    culture:
+      'Rajasthani crafts, block printing, blue pottery, folk music, traditional markets and palace architecture.',
     food: 'Taste dal baati churma, ghewar, pyaaz kachori and other Rajasthani specialties.',
-    attractions: 'Amber Fort, Hawa Mahal, City Palace, Jantar Mantar and the historic bazaars.',
-    experience: 'Visit a craft workshop, explore the old city on foot and learn about traditional block printing.'
+    attractions:
+      'Amber Fort, Hawa Mahal, City Palace, Jantar Mantar and the historic bazaars.',
+    experience:
+      'Visit a craft workshop, explore the old city on foot and learn about traditional block printing.',
   },
   Kerala: {
-    history: 'Kerala’s history is connected with Indian Ocean spice trade, ancient ports and diverse religious and cultural communities.',
-    culture: 'Known for Kathakali, Theyyam, temple festivals, Ayurveda traditions, coir crafts and Malayalam literature.',
+    history:
+      'Kerala’s history is connected with Indian Ocean spice trade, ancient ports and diverse religious and cultural communities.',
+    culture:
+      'Known for Kathakali, Theyyam, temple festivals, Ayurveda traditions, coir crafts and Malayalam literature.',
     food: 'Try appam with stew, puttu and kadala curry, Kerala sadya and regional seafood dishes.',
-    attractions: 'Alleppey backwaters, Fort Kochi, Munnar tea country, Periyar and heritage temples.',
-    experience: 'Take a locally operated backwater cruise, visit a tea garden or attend a cultural performance.'
-  }
+    attractions:
+      'Alleppey backwaters, Fort Kochi, Munnar tea country, Periyar and heritage temples.',
+    experience:
+      'Take a locally operated backwater cruise, visit a tea garden or attend a cultural performance.',
+  },
 }
 
-type DestinationResearch = { title: string; extract: string; url: string; description?: string }
+type DestinationResearch = {
+  title: string
+  extract: string
+  url: string
+  description?: string
+}
 type TravelGuideResult = { title: string; extract: string; url: string }
 
 function App() {
   const [research, setResearch] = useState<DestinationResearch | null>(null)
-  const [researchStatus, setResearchStatus] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'error'>('idle')
+  const [researchStatus, setResearchStatus] = useState<
+    'idle' | 'loading' | 'ready' | 'missing' | 'error'
+  >('idle')
   const [travelGuide, setTravelGuide] = useState<TravelGuideResult | null>(null)
-  const [guideStatus, setGuideStatus] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'error'>('idle')
-  const [weather, setWeather] = useState<{ place: string; daily: { time: string[]; temperature_2m_max: number[]; temperature_2m_min: number[]; precipitation_probability_max?: number[]; weather_code?: number[] } } | null>(null)
-  const [weatherStatus, setWeatherStatus] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'error'>('idle')
-  const [coordinates, setCoordinates] = useState<{ lat: number; lon: number; name: string; country?: string } | null>(null)
-  const [, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  const [guideStatus, setGuideStatus] = useState<
+    'idle' | 'loading' | 'ready' | 'missing' | 'error'
+  >('idle')
+  const [weather, setWeather] = useState<{
+    place: string
+    daily: {
+      time: string[]
+      temperature_2m_max: number[]
+      temperature_2m_min: number[]
+      precipitation_probability_max?: number[]
+      weather_code?: number[]
+    }
+  } | null>(null)
+  const [weatherStatus, setWeatherStatus] = useState<
+    'idle' | 'loading' | 'ready' | 'missing' | 'error'
+  >('idle')
+  const [coordinates, setCoordinates] = useState<{
+    lat: number
+    lon: number
+    name: string
+    country?: string
+  } | null>(null)
+  const [, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>(
+    'idle',
+  )
   const [lang, setLang] = useState<Lang>('en')
-  const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', travelMode: 'public-to-hub', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, adults: 2, children: 0, youngChildren: 0, seniors: 0, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: 30000, style: 'Balanced' })
+  const [trip, setTrip] = useState<Trip>({
+    origin: 'Kolkata',
+    travelMode: 'public-to-hub',
+    destination: 'Darjeeling',
+    startDate: '',
+    days: 5,
+    travellers: 2,
+    adults: 2,
+    children: 0,
+    youngChildren: 0,
+    seniors: 0,
+    vehicle: 'innova',
+    hotelCategory: 'standard',
+    season: 'normal',
+    budget: 30000,
+    style: 'Balanced',
+  })
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
@@ -173,111 +627,240 @@ function App() {
   // This provides sourced background, not live fares, inventory or booking availability.
   useEffect(() => {
     const destination = trip.destination.trim()
-    if (!destination) { setResearch(null); setResearchStatus('idle'); return }
+    if (!destination) {
+      setResearch(null)
+      setResearchStatus('idle')
+      return
+    }
     const controller = new AbortController()
     setResearch(null)
     setResearchStatus('loading')
-    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(destination.replace(/ /g, '_'))}`, { signal: controller.signal })
-      .then(async response => {
+    fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(destination.replace(/ /g, '_'))}`,
+      { signal: controller.signal },
+    )
+      .then(async (response) => {
         if (!response.ok) throw new Error('Destination page not found')
         return response.json()
       })
-      .then(data => {
+      .then((data) => {
         if (data?.extract && data?.content_urls?.desktop?.page) {
-          setResearch({ title: data.title || destination, extract: data.extract, url: data.content_urls.desktop.page, description: data.description })
+          setResearch({
+            title: data.title || destination,
+            extract: data.extract,
+            url: data.content_urls.desktop.page,
+            description: data.description,
+          })
           setResearchStatus('ready')
-        } else { setResearchStatus('missing') }
+        } else {
+          setResearchStatus('missing')
+        }
       })
-      .catch(error => { if (error.name !== 'AbortError') setResearchStatus('error') })
-    const guideUrl = `https://en.wikivoyage.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(destination+' travel attractions food culture')}&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*`
+      .catch((error) => {
+        if (error.name !== 'AbortError') setResearchStatus('error')
+      })
+    const guideUrl = `https://en.wikivoyage.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(destination + ' travel attractions food culture')}&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*`
     fetch(guideUrl, { signal: controller.signal })
-      .then(async response => { if (!response.ok) throw new Error('Travel guide unavailable'); return response.json() })
-      .then(data => {
-        const page = data?.query?.pages ? Object.values(data.query.pages)[0] as any : null
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Travel guide unavailable')
+        return response.json()
+      })
+      .then((data) => {
+        const page = data?.query?.pages
+          ? (Object.values(data.query.pages)[0] as any)
+          : null
         if (page?.extract) {
-          setTravelGuide({ title: page.title, extract: page.extract, url: `https://en.wikivoyage.org/wiki/${encodeURIComponent(String(page.title).replace(/ /g,'_'))}` })
+          setTravelGuide({
+            title: page.title,
+            extract: page.extract,
+            url: `https://en.wikivoyage.org/wiki/${encodeURIComponent(String(page.title).replace(/ /g, '_'))}`,
+          })
           setGuideStatus('ready')
         } else setGuideStatus('missing')
       })
-      .catch(error => { if (error.name !== 'AbortError') setGuideStatus('error') })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setGuideStatus('error')
+      })
     return () => controller.abort()
   }, [trip.destination])
   useEffect(() => {
     const destination = trip.destination.trim()
-    if (!destination) { setCoordinates(null); setWeather(null); setGeoStatus('idle'); setWeatherStatus('idle'); return }
+    if (!destination) {
+      setCoordinates(null)
+      setWeather(null)
+      setGeoStatus('idle')
+      setWeatherStatus('idle')
+      return
+    }
     const controller = new AbortController()
-    setCoordinates(null); setWeather(null); setGeoStatus('loading'); setWeatherStatus('loading')
-    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(destination)}&count=1&language=en&format=json`, { signal: controller.signal })
-      .then(async response => { if (!response.ok) throw new Error('Location not found'); return response.json() })
-      .then(async data => {
+    setCoordinates(null)
+    setWeather(null)
+    setGeoStatus('loading')
+    setWeatherStatus('loading')
+    fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(destination)}&count=1&language=en&format=json`,
+      { signal: controller.signal },
+    )
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Location not found')
+        return response.json()
+      })
+      .then(async (data) => {
         const place = data?.results?.[0]
         if (!place) throw new Error('No matching coordinates')
-        const point = { lat: place.latitude, lon: place.longitude, name: place.name, country: place.country }
-        setCoordinates(point); setGeoStatus('ready')
+        const point = {
+          lat: place.latitude,
+          lon: place.longitude,
+          name: place.name,
+          country: place.country,
+        }
+        setCoordinates(point)
+        setGeoStatus('ready')
         const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=7`
         const response = await fetch(forecastUrl, { signal: controller.signal })
         if (!response.ok) throw new Error('Weather unavailable')
         const forecast = await response.json()
-        if (forecast?.daily?.time) { setWeather({ place: point.name, daily: forecast.daily }); setWeatherStatus('ready') }
-        else setWeatherStatus('missing')
+        if (forecast?.daily?.time) {
+          setWeather({ place: point.name, daily: forecast.daily })
+          setWeatherStatus('ready')
+        } else setWeatherStatus('missing')
       })
-      .catch(error => { if (error.name !== 'AbortError') { setGeoStatus('error'); setWeatherStatus('error') } })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          setGeoStatus('error')
+          setWeatherStatus('error')
+        }
+      })
     return () => controller.abort()
   }, [trip.destination])
 
-  const currency = useMemo(() => new Intl.NumberFormat(lang === 'en' ? 'en-IN' : lang === 'bn' ? 'bn-IN' : 'hi-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }), [lang])
-  const update = (key: keyof Trip, value: string | number) => setTrip(current => {
-    const next = { ...current, [key]: value }
-    if (key === 'adults' || key === 'children' || key === 'seniors') {
-      next.travellers = Number(next.adults) + Number(next.children) + Number(next.seniors)
-      next.youngChildren = Math.min(Number(next.children), Number(next.youngChildren))
-    }
-    return next
-  })
-  const costResult = useMemo(() => calculateTripCost({
-    origin: trip.origin, destination: trip.destination, days: trip.days, travelMode: trip.travelMode,
-    adults: trip.adults, children: trip.children, youngChildren: trip.youngChildren, seniors: trip.seniors,
-    vehicle: trip.vehicle, hotelCategory: trip.hotelCategory, season: trip.season, budget: trip.budget
-  }), [trip.origin, trip.destination, trip.travelMode, trip.days, trip.adults, trip.children, trip.youngChildren, trip.seniors, trip.vehicle, trip.hotelCategory, trip.season, trip.budget])
+  const currency = useMemo(
+    () =>
+      new Intl.NumberFormat(
+        lang === 'en' ? 'en-IN' : lang === 'bn' ? 'bn-IN' : 'hi-IN',
+        { style: 'currency', currency: 'INR', maximumFractionDigits: 0 },
+      ),
+    [lang],
+  )
+  const update = (key: keyof Trip, value: string | number) =>
+    setTrip((current) => {
+      const next = { ...current, [key]: value }
+      if (key === 'adults' || key === 'children' || key === 'seniors') {
+        next.travellers =
+          Number(next.adults) + Number(next.children) + Number(next.seniors)
+        next.youngChildren = Math.min(
+          Number(next.children),
+          Number(next.youngChildren),
+        )
+      }
+      return next
+    })
+  const costResult = useMemo(
+    () =>
+      calculateTripCost({
+        origin: trip.origin,
+        destination: trip.destination,
+        days: trip.days,
+        travelMode: trip.travelMode,
+        adults: trip.adults,
+        children: trip.children,
+        youngChildren: trip.youngChildren,
+        seniors: trip.seniors,
+        vehicle: trip.vehicle,
+        hotelCategory: trip.hotelCategory,
+        season: trip.season,
+        budget: trip.budget,
+      }),
+    [
+      trip.origin,
+      trip.destination,
+      trip.travelMode,
+      trip.days,
+      trip.adults,
+      trip.children,
+      trip.youngChildren,
+      trip.seniors,
+      trip.vehicle,
+      trip.hotelCategory,
+      trip.season,
+      trip.budget,
+    ],
+  )
 
-  const costEstimate = costResult && !('error' in costResult) ? costResult as CostEstimate : null
+  const costEstimate =
+    costResult && !('error' in costResult) ? (costResult as CostEstimate) : null
   const costError = costResult && 'error' in costResult ? costResult : null
 
   // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
-    { label: t.transport, amount: Math.round(trip.budget * .30), icon: TrainFront },
-    { label: t.stay, amount: Math.round(trip.budget * .32), icon: Hotel },
-    { label: t.food, amount: Math.round(trip.budget * .15), icon: Wallet },
-    { label: t.activities, amount: Math.round(trip.budget * .13), icon: Compass },
-    { label: t.buffer, amount: trip.budget - Math.round(trip.budget * .90), icon: ShieldCheck },
+    {
+      label: t.transport,
+      amount: Math.round(trip.budget * 0.3),
+      icon: TrainFront,
+    },
+    { label: t.stay, amount: Math.round(trip.budget * 0.32), icon: Hotel },
+    { label: t.food, amount: Math.round(trip.budget * 0.15), icon: Wallet },
+    {
+      label: t.activities,
+      amount: Math.round(trip.budget * 0.13),
+      icon: Compass,
+    },
+    {
+      label: t.buffer,
+      amount: trip.budget - Math.round(trip.budget * 0.9),
+      icon: ShieldCheck,
+    },
   ]
-  const reserveBudget = Math.max(0, trip.budget - Math.round(trip.budget * .90))
+  const reserveBudget = Math.max(0, trip.budget - Math.round(trip.budget * 0.9))
   const usableBudget = Math.max(0, trip.budget - reserveBudget)
-  const perPersonBudget = trip.travellers > 0 ? trip.budget / trip.travellers : trip.budget
+  const perPersonBudget =
+    trip.travellers > 0 ? trip.budget / trip.travellers : trip.budget
   const perDayBudget = trip.days > 0 ? trip.budget / trip.days : trip.budget
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#" aria-label="Travel Planner AI home">
-          <span className="brand-mark"><Compass size={21} strokeWidth={2.2}/></span>
-          <span>travel<span className="brand-light">planner</span><sup> AI</sup></span>
+          <span className="brand-mark">
+            <Compass size={21} strokeWidth={2.2} />
+          </span>
+          <span>
+            travel<span className="brand-light">planner</span>
+            <sup> AI</sup>
+          </span>
         </a>
         <nav className={mobileMenu ? 'nav-links open' : 'nav-links'}>
-          <a href="#explore" onClick={() => setMobileMenu(false)}>{t.navExplore}</a>
-          <a href="#how" onClick={() => setMobileMenu(false)}>{t.navHow}</a>
-          <a href="#agencies" onClick={() => setMobileMenu(false)}>{t.navAgencies}</a>
+          <a href="#explore" onClick={() => setMobileMenu(false)}>
+            {t.navExplore}
+          </a>
+          <a href="#how" onClick={() => setMobileMenu(false)}>
+            {t.navHow}
+          </a>
+          <a href="#agencies" onClick={() => setMobileMenu(false)}>
+            {t.navAgencies}
+          </a>
         </nav>
         <div className="top-actions">
           <label className="language-select" aria-label="Choose language">
-            <Globe2 size={16}/>
-            <select value={lang} onChange={e => setLang(e.target.value as Lang)}>
-              <option value="en">EN</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option>
+            <Globe2 size={16} />
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+            >
+              <option value="en">EN</option>
+              <option value="bn">বাংলা</option>
+              <option value="hi">हिन्दी</option>
             </select>
-            <ChevronDown size={13}/>
+            <ChevronDown size={13} />
           </label>
           <button className="sign-in">{t.signIn}</button>
-          <button className="menu-toggle" onClick={() => setMobileMenu(v => !v)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button>
+          <button
+            className="menu-toggle"
+            onClick={() => setMobileMenu((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenu ? <X /> : <Menu />}
+          </button>
         </div>
       </header>
 
@@ -286,225 +869,1813 @@ function App() {
           <div className="hero-photo" />
           <div className="hero-shade" />
           <div className="hero-content">
-            <div className="eyebrow"><span className="eyebrow-line"/> {t.eyebrow}</div>
-            <h1>{t.titleA}<br/><em>{t.titleB}</em></h1>
+            <div className="eyebrow">
+              <span className="eyebrow-line" /> {t.eyebrow}
+            </div>
+            <h1>
+              {t.titleA}
+              <br />
+              <em>{t.titleB}</em>
+            </h1>
             <p>{t.subtitle}</p>
             <div className="hero-buttons">
-              <a href="#planner" className="button button-primary">{t.start}<ArrowRight size={17}/></a>
-              <a href="#explore" className="button button-glass">{t.explore}</a>
+              <a href="#planner" className="button button-primary">
+                {t.start}
+                <ArrowRight size={17} />
+              </a>
+              <a href="#explore" className="button button-glass">
+                {t.explore}
+              </a>
             </div>
-            <div className="hero-foot"><span className="avatar-stack"><i>✦</i><i>✈</i><i>⌖</i></span><span>{t.trusted}</span></div>
+            <div className="hero-foot">
+              <span className="avatar-stack">
+                <i>✦</i>
+                <i>✈</i>
+                <i>⌖</i>
+              </span>
+              <span>{t.trusted}</span>
+            </div>
           </div>
-          <div className="hero-note"><span className="note-dot"/> Thoughtfully planned, beautifully travelled</div>
+          <div className="hero-note">
+            <span className="note-dot" /> Thoughtfully planned, beautifully
+            travelled
+          </div>
         </section>
 
         <section className="planner-section section-wrap" id="planner">
           <div className="section-heading">
-            <div><div className="kicker"><Sparkles size={14}/> AI TRIP BUILDER</div><h2>{t.planTitle}</h2><p>{t.planSub}</p></div>
-            <div className="step-indicator"><span>01</span><i/> <span>02</span><i/> <span>03</span></div>
+            <div>
+              <div className="kicker">
+                <Sparkles size={14} /> AI TRIP BUILDER
+              </div>
+              <h2>{t.planTitle}</h2>
+              <p>{t.planSub}</p>
+            </div>
+            <div className="step-indicator">
+              <span>01</span>
+              <i /> <span>02</span>
+              <i /> <span>03</span>
+            </div>
           </div>
           <div className="planner-card">
             <div className="form-grid">
-              <label className="field"><span><MapPin size={15}/>{t.from}</span><select value={trip.origin} onChange={e => update('origin', e.target.value)}>{getSupportedOrigins().map(city => <option key={city} value={city}>{city}</option>)}</select></label>
-              <label className="field"><span><Search size={15}/>{t.destination}</span><input value={trip.destination} onChange={e => update('destination', e.target.value)} placeholder="e.g. Darjeeling"/></label>
-              <label className="field"><span><TrainFront size={15}/>{ct.travelMode}</span><select value={trip.travelMode} onChange={e => update('travelMode', e.target.value)}><option value="car-from-origin">{ct.carMode}</option><option value="public-to-hub">{ct.publicMode}</option></select></label>
-              <label className="field"><span><CalendarDays size={15}/>{t.departureDate}</span><input type="date" value={trip.startDate} min={new Date().toLocaleDateString('en-CA')} onChange={e => update('startDate', e.target.value)}/></label>
-              <label className="field"><span><CalendarDays size={15}/>{t.dates}</span><select value={trip.days} onChange={e => update('days', Number(e.target.value))}>{[2,3,4,5,6,7,8,10,12,14].map(n => <option key={n} value={n}>{n} {t.days}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>{ct.adults}</span><select value={trip.adults} onChange={e => update('adults', Number(e.target.value))}>{Array.from({length:16},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>{ct.children}</span><select value={trip.children} onChange={e => update('children', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              <label className="field"><span><Users size={15}/>{ct.seniors}</span><select value={trip.seniors} onChange={e => update('seniors', Number(e.target.value))}>{Array.from({length:11},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
-              {trip.children > 0 && <label className="field"><span><Users size={15}/>{ct.youngChildren} {rateMetadata.childPolicy.childUnderAge}</span><select value={trip.youngChildren} onChange={e => update('youngChildren', Math.min(trip.children, Number(e.target.value)))}>{Array.from({length:trip.children+1},(_,i)=>i).map(n => <option key={n} value={n}>{n}</option>)}</select></label>}
-              <label className="field"><span><TrainFront size={15}/>{ct.vehicle}</span><select value={trip.vehicle} onChange={e => update('vehicle', e.target.value)}><option value="sedan">Sedan</option><option value="innova">Innova / Ertiga</option><option value="tempoTraveller">Tempo Traveller</option></select></label>
-              <label className="field"><span><Hotel size={15}/>{ct.hotel}</span><select value={trip.hotelCategory} onChange={e => update('hotelCategory', e.target.value)}><option value="budget">Budget</option><option value="standard">Standard</option><option value="premium">Premium</option></select></label>
-              <label className="field"><span><CalendarDays size={15}/>{ct.season}</span><select value={trip.season} onChange={e => update('season', e.target.value)}><option value="offSeason">Off-season</option><option value="normal">Normal</option><option value="summer">Summer</option><option value="puja">Puja</option><option value="christmasNewYear">Christmas / New Year</option><option value="monsoon">Monsoon</option></select></label>
-              <label className="field"><span><Wallet size={15}/>{t.budget}</span><input type="number" min="1000" step="1000" value={trip.budget} onChange={e => update('budget', Math.max(0, Number(e.target.value)))}/></label>
-              <label className="field"><span><Compass size={15}/>{t.style}</span><select value={trip.style} onChange={e => update('style', e.target.value)}>{['Balanced','Adventure','Relaxed','Family','Culture & food'].map((s,i) => <option key={s} value={s}>{t.styles[i]}</option>)}</select></label>
+              <label className="field">
+                <span>
+                  <MapPin size={15} />
+                  {t.from}
+                </span>
+                <select
+                  value={trip.origin}
+                  onChange={(e) => update('origin', e.target.value)}
+                >
+                  {getSupportedOrigins().map((city) => (
+                    <option key={city} value={city}>
+                      {city}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Search size={15} />
+                  {t.destination}
+                </span>
+                <input
+                  value={trip.destination}
+                  onChange={(e) => update('destination', e.target.value)}
+                  placeholder="e.g. Darjeeling"
+                />
+              </label>
+              <label className="field">
+                <span>
+                  <TrainFront size={15} />
+                  {ct.travelMode}
+                </span>
+                <select
+                  value={trip.travelMode}
+                  onChange={(e) => update('travelMode', e.target.value)}
+                >
+                  <option value="car-from-origin">{ct.carMode}</option>
+                  <option value="public-to-hub">{ct.publicMode}</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <CalendarDays size={15} />
+                  {t.departureDate}
+                </span>
+                <input
+                  type="date"
+                  value={trip.startDate}
+                  min={new Date().toLocaleDateString('en-CA')}
+                  onChange={(e) => update('startDate', e.target.value)}
+                />
+              </label>
+              <label className="field">
+                <span>
+                  <CalendarDays size={15} />
+                  {t.dates}
+                </span>
+                <select
+                  value={trip.days}
+                  onChange={(e) => update('days', Number(e.target.value))}
+                >
+                  {[2, 3, 4, 5, 6, 7, 8, 10, 12, 14].map((n) => (
+                    <option key={n} value={n}>
+                      {n} {t.days}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Users size={15} />
+                  {ct.adults}
+                </span>
+                <select
+                  value={trip.adults}
+                  onChange={(e) => update('adults', Number(e.target.value))}
+                >
+                  {Array.from({ length: 16 }, (_, i) => i).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Users size={15} />
+                  {ct.children}
+                </span>
+                <select
+                  value={trip.children}
+                  onChange={(e) => update('children', Number(e.target.value))}
+                >
+                  {Array.from({ length: 11 }, (_, i) => i).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Users size={15} />
+                  {ct.seniors}
+                </span>
+                <select
+                  value={trip.seniors}
+                  onChange={(e) => update('seniors', Number(e.target.value))}
+                >
+                  {Array.from({ length: 11 }, (_, i) => i).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {trip.children > 0 && (
+                <label className="field">
+                  <span>
+                    <Users size={15} />
+                    {ct.youngChildren} {rateMetadata.childPolicy.childUnderAge}
+                  </span>
+                  <select
+                    value={trip.youngChildren}
+                    onChange={(e) =>
+                      update(
+                        'youngChildren',
+                        Math.min(trip.children, Number(e.target.value)),
+                      )
+                    }
+                  >
+                    {Array.from({ length: trip.children + 1 }, (_, i) => i).map(
+                      (n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                </label>
+              )}
+              <label className="field">
+                <span>
+                  <TrainFront size={15} />
+                  {ct.vehicle}
+                </span>
+                <select
+                  value={trip.vehicle}
+                  onChange={(e) => update('vehicle', e.target.value)}
+                >
+                  <option value="sedan">Sedan</option>
+                  <option value="innova">Innova / Ertiga</option>
+                  <option value="tempoTraveller">Tempo Traveller</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Hotel size={15} />
+                  {ct.hotel}
+                </span>
+                <select
+                  value={trip.hotelCategory}
+                  onChange={(e) => update('hotelCategory', e.target.value)}
+                >
+                  <option value="budget">Budget</option>
+                  <option value="standard">Standard</option>
+                  <option value="premium">Premium</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <CalendarDays size={15} />
+                  {ct.season}
+                </span>
+                <select
+                  value={trip.season}
+                  onChange={(e) => update('season', e.target.value)}
+                >
+                  <option value="offSeason">Off-season</option>
+                  <option value="normal">Normal</option>
+                  <option value="summer">Summer</option>
+                  <option value="puja">Puja</option>
+                  <option value="christmasNewYear">Christmas / New Year</option>
+                  <option value="monsoon">Monsoon</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>
+                  <Wallet size={15} />
+                  {t.budget}
+                </span>
+                <input
+                  type="number"
+                  min="1000"
+                  step="1000"
+                  value={trip.budget}
+                  onChange={(e) =>
+                    update('budget', Math.max(0, Number(e.target.value)))
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>
+                  <Compass size={15} />
+                  {t.style}
+                </span>
+                <select
+                  value={trip.style}
+                  onChange={(e) => update('style', e.target.value)}
+                >
+                  {[
+                    'Balanced',
+                    'Adventure',
+                    'Relaxed',
+                    'Family',
+                    'Culture & food',
+                  ].map((s, i) => (
+                    <option key={s} value={s}>
+                      {t.styles[i]}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
             <div className="planner-bottom">
-              <span className="secure-note"><ShieldCheck size={15}/> Your trip details stay yours</span>
-              <button className="button button-primary" onClick={() => setShowPlan(true)}>{t.generate}<Sparkles size={16}/></button>
+              <span className="secure-note">
+                <ShieldCheck size={15} /> Your trip details stay yours
+              </span>
+              <button
+                className="button button-primary"
+                onClick={() => setShowPlan(true)}
+              >
+                {t.generate}
+                <Sparkles size={16} />
+              </button>
             </div>
           </div>
-          <div className="cost-estimate-card" aria-live="polite">\n            <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
+          <div className="cost-estimate-card" aria-live="polite">
+            \n <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
             <div className="cost-estimate-heading">
-              <div><div className="kicker">DETERMINISTIC COST PREVIEW</div><h3>{lang === 'bn' ? 'প্রাথমিক খরচের হিসাব' : lang === 'hi' ? 'प्रारंभिक लागत अनुमान' : 'Starter cost estimate'}</h3></div>
-              <span className="estimate-label">PLACEHOLDER · {rateMetadata.lastUpdated}</span>
+              <div>
+                <div className="kicker">DETERMINISTIC COST PREVIEW</div>
+                <h3>
+                  {lang === 'bn'
+                    ? 'প্রাথমিক খরচের হিসাব'
+                    : lang === 'hi'
+                      ? 'प्रारंभिक लागत अनुमान'
+                      : 'Starter cost estimate'}
+                </h3>
+              </div>
+              <span className="estimate-label">
+                PLACEHOLDER · {rateMetadata.lastUpdated}
+              </span>
             </div>
-            {costEstimate ? <>
-              <p className="cost-estimate-warning">{lang === 'bn' ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।' : lang === 'hi' ? 'सभी आंकड़े PLACEHOLDER हैं—सत्यापित बाजार दरें नहीं।' : 'Every figure is a PLACEHOLDER, not a verified market rate.'}</p>
-              <div className="cost-estimate-total"><span>{ct.total}</span><strong>{formatINRRange(costEstimate.total)} · PLACEHOLDER</strong></div>
-              <div className="cost-estimate-lines">{costEstimate.lines.map(line => <div key={line.key}><span>{ct[line.key as keyof typeof ct] ?? line.key}</span><b>{formatINRRange(line.amount)} · PLACEHOLDER</b></div>)}<div><span>{ct.subtotal}</span><b>{formatINRRange(costEstimate.subtotal)} · PLACEHOLDER</b></div><div><span>{ct.buffer}</span><b>{formatINRRange(costEstimate.buffer)} · PLACEHOLDER</b></div></div>
-              <div className="cost-estimate-meta"><span>{costEstimate.adults} {ct.adults} · {costEstimate.children} {ct.children} · {costEstimate.seniors} {ct.seniors} · {costEstimate.rooms} {ct.rooms} · {costEstimate.nights} {ct.nights} · {costEstimate.vehicle} · {ct.route} {costEstimate.routeKmRoundTrip} km + {ct.local} {costEstimate.localSightseeingKm} km ({ct.totalKm}: {costEstimate.totalKm} km)</span><span>{ct.perPerson}: {formatINRRange(costEstimate.perPerson)} · {ct.perDay}: {formatINRRange(costEstimate.perDay)}</span></div>
-              {costEstimate.feasibilityWarning && <p className="cost-estimate-warning">{ct.feasibility}</p>}
-              {costEstimate.daysTooFewForRoute && <p className="cost-estimate-warning">{ct.tooFew}</p>}
-              <p className="cost-estimate-budget">{costEstimate.budgetStatus === 'over' ? ct.budgetOver : costEstimate.budgetStatus === 'tight' ? ct.budgetTight : ct.budgetWithin} {ct.notQuote}</p>
-            </> : <p className="cost-estimate-warning">{costError?.error === 'origin-not-supported' ? ct.originError : costError?.error === 'travel-mode-unavailable' ? ct.modeError : ct.destinationError}</p>}
+            {costEstimate ? (
+              <>
+                <p className="cost-estimate-warning">
+                  {lang === 'bn'
+                    ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।'
+                    : lang === 'hi'
+                      ? 'सभी आंकड़े PLACEHOLDER हैं—सत्यापित बाजार दरें नहीं।'
+                      : 'Every figure is a PLACEHOLDER, not a verified market rate.'}
+                </p>
+                <div className="cost-estimate-total">
+                  <span>{ct.total}</span>
+                  <strong>
+                    {formatINRRange(costEstimate.total)} · PLACEHOLDER
+                  </strong>
+                </div>
+                <div className="cost-estimate-lines">
+                  {costEstimate.lines.map((line) => (
+                    <div key={line.key}>
+                      <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
+                      <b>{formatINRRange(line.amount)} · PLACEHOLDER</b>
+                    </div>
+                  ))}
+                  <div>
+                    <span>{ct.subtotal}</span>
+                    <b>{formatINRRange(costEstimate.subtotal)} · PLACEHOLDER</b>
+                  </div>
+                  <div>
+                    <span>{ct.buffer}</span>
+                    <b>{formatINRRange(costEstimate.buffer)} · PLACEHOLDER</b>
+                  </div>
+                </div>
+                <div className="cost-estimate-meta">
+                  <span>
+                    {costEstimate.adults} {ct.adults} · {costEstimate.children}{' '}
+                    {ct.children} · {costEstimate.seniors} {ct.seniors} ·{' '}
+                    {costEstimate.rooms} {ct.rooms} · {costEstimate.nights}{' '}
+                    {ct.nights} · {costEstimate.vehicle} · {ct.route}{' '}
+                    {costEstimate.routeKmRoundTrip} km + {ct.local}{' '}
+                    {costEstimate.localSightseeingKm} km ({ct.totalKm}:{' '}
+                    {costEstimate.totalKm} km)
+                  </span>
+                  <span>
+                    {ct.perPerson}: {formatINRRange(costEstimate.perPerson)} ·{' '}
+                    {ct.perDay}: {formatINRRange(costEstimate.perDay)}
+                  </span>
+                </div>
+                {costEstimate.feasibilityWarning && (
+                  <p className="cost-estimate-warning">{ct.feasibility}</p>
+                )}
+                {costEstimate.daysTooFewForRoute && (
+                  <p className="cost-estimate-warning">{ct.tooFew}</p>
+                )}
+                <p className="cost-estimate-budget">
+                  {costEstimate.budgetStatus === 'over'
+                    ? ct.budgetOver
+                    : costEstimate.budgetStatus === 'tight'
+                      ? ct.budgetTight
+                      : ct.budgetWithin}{' '}
+                  {ct.notQuote}
+                </p>
+              </>
+            ) : (
+              <p className="cost-estimate-warning">
+                {costError?.error === 'origin-not-supported'
+                  ? ct.originError
+                  : costError?.error === 'travel-mode-unavailable'
+                    ? ct.modeError
+                    : ct.destinationError}
+              </p>
+            )}
           </div>
         </section>
 
         <section className="destinations-section section-wrap" id="explore">
           <div className="section-heading compact">
-            <div><div className="kicker">FIND YOUR SOMEWHERE</div><h2>{t.popular}</h2><p>{t.popularSub}</p></div>
-            <a className="text-link" href="#planner">{t.viewAll}<ArrowUpRight size={16}/></a>
+            <div>
+              <div className="kicker">FIND YOUR SOMEWHERE</div>
+              <h2>{t.popular}</h2>
+              <p>{t.popularSub}</p>
+            </div>
+            <a className="text-link" href="#planner">
+              {t.viewAll}
+              <ArrowUpRight size={16} />
+            </a>
           </div>
           <div className="destination-grid">
             {places.map((place, i) => {
               const Icon = place.icon
-              return <button className="destination-card" key={place.name} onClick={() => { update('destination', place.name); document.getElementById('planner')?.scrollIntoView({ behavior: 'smooth' }) }}>
-                <img src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=900&q=85`} alt={`${place.name} travel destination`} />
-                <span className="destination-overlay"/>
-                <span className="destination-tag"><Icon size={13}/>{place.tag}</span>
-                <span className="destination-info"><span><strong>{t.destinations[i]}</strong><small>{place.country}</small></span><span className="round-arrow"><ArrowUpRight size={18}/></span></span>
-              </button>
+              return (
+                <button
+                  className="destination-card"
+                  key={place.name}
+                  onClick={() => {
+                    update('destination', place.name)
+                    document
+                      .getElementById('planner')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
+                  <img
+                    src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=900&q=85`}
+                    alt={`${place.name} travel destination`}
+                  />
+                  <span className="destination-overlay" />
+                  <span className="destination-tag">
+                    <Icon size={13} />
+                    {place.tag}
+                  </span>
+                  <span className="destination-info">
+                    <span>
+                      <strong>{t.destinations[i]}</strong>
+                      <small>{place.country}</small>
+                    </span>
+                    <span className="round-arrow">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </span>
+                </button>
+              )
             })}
           </div>
         </section>
 
-
         <section className="guide-section section-wrap" id="destination-guide">
           <div className="section-heading compact">
-            <div><div className="kicker"><Compass size={14}/> DESTINATION DISCOVERY</div><h2>{lang === 'bn' ? 'গন্তব্যকে জানুন, তারপর ভ্রমণ করুন' : lang === 'hi' ? 'जगह को जानें, फिर यात्रा करें' : 'Discover the place before you go'}</h2><p>{lang === 'bn' ? 'ইতিহাস, সংস্কৃতি, স্থানীয় খাবার ও উল্লেখযোগ্য আকর্ষণ একসঙ্গে।' : lang === 'hi' ? 'इतिहास, संस्कृति, स्थानीय भोजन और प्रमुख आकर्षण एक साथ।' : 'History, culture, local food and memorable attractions in one place.'}</p></div>
-          </div>
-          {destinationGuides[trip.destination.trim()] ? <div className="guide-card">
-            <div className="guide-heading"><span className="guide-pin"><MapPin size={18}/></span><div><h3>{trip.destination}</h3><small>{lang === 'bn' ? 'নির্বাচিত গন্তব্যের পরিচিতি' : lang === 'hi' ? 'चुने गए गंतव्य का परिचय' : 'Destination overview'}</small></div></div>
-            <div className="guide-grid">
-              {([
-                [lang === 'bn' ? 'ইতিহাস' : lang === 'hi' ? 'इतिहास' : 'History', destinationGuides[trip.destination.trim()].history],
-                [lang === 'bn' ? 'সংস্কৃতি' : lang === 'hi' ? 'संस्कृति' : 'Culture', destinationGuides[trip.destination.trim()].culture],
-                [lang === 'bn' ? 'স্থানীয় খাবার' : lang === 'hi' ? 'स्थानीय भोजन' : 'Local food', destinationGuides[trip.destination.trim()].food],
-                [lang === 'bn' ? 'উল্লেখযোগ্য আকর্ষণ' : lang === 'hi' ? 'मुख्य आकर्षण' : 'Top attractions', destinationGuides[trip.destination.trim()].attractions],
-                [lang === 'bn' ? 'বিশেষ অভিজ্ঞতা' : lang === 'hi' ? 'खास अनुभव' : 'Unique experiences', destinationGuides[trip.destination.trim()].experience]
-              ] as [string, string][]).map(([heading, detail]) => <article className="guide-item" key={heading}><h4>{heading}</h4><p>{detail}</p></article>)}
+            <div>
+              <div className="kicker">
+                <Compass size={14} /> DESTINATION DISCOVERY
+              </div>
+              <h2>
+                {lang === 'bn'
+                  ? 'গন্তব্যকে জানুন, তারপর ভ্রমণ করুন'
+                  : lang === 'hi'
+                    ? 'जगह को जानें, फिर यात्रा करें'
+                    : 'Discover the place before you go'}
+              </h2>
+              <p>
+                {lang === 'bn'
+                  ? 'ইতিহাস, সংস্কৃতি, স্থানীয় খাবার ও উল্লেখযোগ্য আকর্ষণ একসঙ্গে।'
+                  : lang === 'hi'
+                    ? 'इतिहास, संस्कृति, स्थानीय भोजन और प्रमुख आकर्षण एक साथ।'
+                    : 'History, culture, local food and memorable attractions in one place.'}
+              </p>
             </div>
-            <p className="guide-source">{lang === 'bn' ? 'তথ্য: প্রাথমিক গন্তব্য-পরিচিতি। ভ্রমণের আগে স্থানীয় সরকারি পর্যটন দপ্তর থেকে সময়সূচি, প্রবেশমূল্য ও বিধিনিষেধ যাচাই করুন।' : lang === 'hi' ? 'जानकारी: प्रारंभिक गंतव्य परिचय। यात्रा से पहले स्थानीय आधिकारिक पर्यटन स्रोत से समय, शुल्क और नियम जाँचें।' : 'Source note: introductory destination guide. Verify timings, entry fees and restrictions with official local tourism sources before travel.'}</p>
-          </div> : <div className="guide-empty"><Compass size={22}/><p>{lang === 'bn' ? 'আপনার দেওয়া গন্তব্যের জন্য নির্ভরযোগ্য তথ্যসূত্র যাচাই করে ইতিহাস, সংস্কৃতি, খাবার ও আকর্ষণের বিবরণ যোগ করা হবে। এই মুহূর্তে যাচাইকৃত গাইড উপলব্ধ নেই—তাই অনুমান করে তথ্য দেখানো হচ্ছে না।' : lang === 'hi' ? 'आपके गंतव्य के लिए विश्वसनीय स्रोत जाँचकर इतिहास, संस्कृति, भोजन और आकर्षण जोड़े जाएंगे। अभी सत्यापित गाइड उपलब्ध नहीं है, इसलिए अनुमानित जानकारी नहीं दिखाई जा रही।' : 'A destination guide will be added after checking reliable sources for your destination. No verified guide is available yet, so we will not invent details.'}</p></div>}
+          </div>
+          {destinationGuides[trip.destination.trim()] ? (
+            <div className="guide-card">
+              <div className="guide-heading">
+                <span className="guide-pin">
+                  <MapPin size={18} />
+                </span>
+                <div>
+                  <h3>{trip.destination}</h3>
+                  <small>
+                    {lang === 'bn'
+                      ? 'নির্বাচিত গন্তব্যের পরিচিতি'
+                      : lang === 'hi'
+                        ? 'चुने गए गंतव्य का परिचय'
+                        : 'Destination overview'}
+                  </small>
+                </div>
+              </div>
+              <div className="guide-grid">
+                {(
+                  [
+                    [
+                      lang === 'bn'
+                        ? 'ইতিহাস'
+                        : lang === 'hi'
+                          ? 'इतिहास'
+                          : 'History',
+                      destinationGuides[trip.destination.trim()].history,
+                    ],
+                    [
+                      lang === 'bn'
+                        ? 'সংস্কৃতি'
+                        : lang === 'hi'
+                          ? 'संस्कृति'
+                          : 'Culture',
+                      destinationGuides[trip.destination.trim()].culture,
+                    ],
+                    [
+                      lang === 'bn'
+                        ? 'স্থানীয় খাবার'
+                        : lang === 'hi'
+                          ? 'स्थानीय भोजन'
+                          : 'Local food',
+                      destinationGuides[trip.destination.trim()].food,
+                    ],
+                    [
+                      lang === 'bn'
+                        ? 'উল্লেখযোগ্য আকর্ষণ'
+                        : lang === 'hi'
+                          ? 'मुख्य आकर्षण'
+                          : 'Top attractions',
+                      destinationGuides[trip.destination.trim()].attractions,
+                    ],
+                    [
+                      lang === 'bn'
+                        ? 'বিশেষ অভিজ্ঞতা'
+                        : lang === 'hi'
+                          ? 'खास अनुभव'
+                          : 'Unique experiences',
+                      destinationGuides[trip.destination.trim()].experience,
+                    ],
+                  ] as [string, string][]
+                ).map(([heading, detail]) => (
+                  <article className="guide-item" key={heading}>
+                    <h4>{heading}</h4>
+                    <p>{detail}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="guide-source">
+                {lang === 'bn'
+                  ? 'তথ্য: প্রাথমিক গন্তব্য-পরিচিতি। ভ্রমণের আগে স্থানীয় সরকারি পর্যটন দপ্তর থেকে সময়সূচি, প্রবেশমূল্য ও বিধিনিষেধ যাচাই করুন।'
+                  : lang === 'hi'
+                    ? 'जानकारी: प्रारंभिक गंतव्य परिचय। यात्रा से पहले स्थानीय आधिकारिक पर्यटन स्रोत से समय, शुल्क और नियम जाँचें।'
+                    : 'Source note: introductory destination guide. Verify timings, entry fees and restrictions with official local tourism sources before travel.'}
+              </p>
+            </div>
+          ) : (
+            <div className="guide-empty">
+              <Compass size={22} />
+              <p>
+                {lang === 'bn'
+                  ? 'আপনার দেওয়া গন্তব্যের জন্য নির্ভরযোগ্য তথ্যসূত্র যাচাই করে ইতিহাস, সংস্কৃতি, খাবার ও আকর্ষণের বিবরণ যোগ করা হবে। এই মুহূর্তে যাচাইকৃত গাইড উপলব্ধ নেই—তাই অনুমান করে তথ্য দেখানো হচ্ছে না।'
+                  : lang === 'hi'
+                    ? 'आपके गंतव्य के लिए विश्वसनीय स्रोत जाँचकर इतिहास, संस्कृति, भोजन और आकर्षण जोड़े जाएंगे। अभी सत्यापित गाइड उपलब्ध नहीं है, इसलिए अनुमानित जानकारी नहीं दिखाई जा रही।'
+                    : 'A destination guide will be added after checking reliable sources for your destination. No verified guide is available yet, so we will not invent details.'}
+              </p>
+            </div>
+          )}
         </section>
 
         <section className="why-section" id="how">
           <div className="section-wrap">
-            <div className="section-heading centered"><div className="kicker">LESS GUESSWORK, MORE GETAWAY</div><h2>{t.why}</h2><p>{t.whySub}</p></div>
+            <div className="section-heading centered">
+              <div className="kicker">LESS GUESSWORK, MORE GETAWAY</div>
+              <h2>{t.why}</h2>
+              <p>{t.whySub}</p>
+            </div>
             <div className="benefit-grid">
-              <article className="benefit"><span className="benefit-icon"><Wallet/></span><h3>{t.smart}</h3><p>{t.smartText}</p></article>
-              <article className="benefit"><span className="benefit-icon"><Sparkles/></span><h3>{t.personal}</h3><p>{t.personalText}</p></article>
-              <article className="benefit"><span className="benefit-icon"><Compass/></span><h3>{t.clear}</h3><p>{t.clearText}</p></article>
+              <article className="benefit">
+                <span className="benefit-icon">
+                  <Wallet />
+                </span>
+                <h3>{t.smart}</h3>
+                <p>{t.smartText}</p>
+              </article>
+              <article className="benefit">
+                <span className="benefit-icon">
+                  <Sparkles />
+                </span>
+                <h3>{t.personal}</h3>
+                <p>{t.personalText}</p>
+              </article>
+              <article className="benefit">
+                <span className="benefit-icon">
+                  <Compass />
+                </span>
+                <h3>{t.clear}</h3>
+                <p>{t.clearText}</p>
+              </article>
             </div>
           </div>
         </section>
 
         <section className="sample-section section-wrap">
-          <div className="sample-image"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1100&q=85" alt="Himalayan mountain landscape"/><span className="image-caption"><MapPin size={14}/> The Himalayas, India</span></div>
+          <div className="sample-image">
+            <img
+              src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1100&q=85"
+              alt="Himalayan mountain landscape"
+            />
+            <span className="image-caption">
+              <MapPin size={14} /> The Himalayas, India
+            </span>
+          </div>
           <div className="sample-content">
-            <div className="kicker"><Sparkles size={14}/>{t.sample}</div><h2>{t.itinerary}</h2><p className="sample-disclaimer">{t.illustrative}</p>
+            <div className="kicker">
+              <Sparkles size={14} />
+              {t.sample}
+            </div>
+            <h2>{t.itinerary}</h2>
+            <p className="sample-disclaimer">{t.illustrative}</p>
             <div className="timeline">
-              <div className="timeline-item"><span>01</span><div><h3>{t.day1}</h3><p>{t.day1text}</p></div></div>
-              <div className="timeline-item"><span>02</span><div><h3>{t.day2}</h3><p>{t.day2text}</p></div></div>
-              <div className="timeline-item"><span>03</span><div><h3>{t.day3}</h3><p>{t.day3text}</p></div></div>
+              <div className="timeline-item">
+                <span>01</span>
+                <div>
+                  <h3>{t.day1}</h3>
+                  <p>{t.day1text}</p>
+                </div>
+              </div>
+              <div className="timeline-item">
+                <span>02</span>
+                <div>
+                  <h3>{t.day2}</h3>
+                  <p>{t.day2text}</p>
+                </div>
+              </div>
+              <div className="timeline-item">
+                <span>03</span>
+                <div>
+                  <h3>{t.day3}</h3>
+                  <p>{t.day3text}</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="budget-section section-wrap">
           <div className="budget-card">
-            <div className="budget-copy"><div className="kicker"><Wallet size={14}/> PLAN WITH CLARITY</div><h2>{t.estimated}</h2><p>Build a trip that feels right for you, with a clear view of where your budget could go.</p><strong className="budget-total">{currency.format(trip.budget)}</strong><small>Illustrative budget envelope · not market prices</small></div>
+            <div className="budget-copy">
+              <div className="kicker">
+                <Wallet size={14} /> PLAN WITH CLARITY
+              </div>
+              <h2>{t.estimated}</h2>
+              <p>
+                Build a trip that feels right for you, with a clear view of
+                where your budget could go.
+              </p>
+              <strong className="budget-total">
+                {currency.format(trip.budget)}
+              </strong>
+              <small>Illustrative budget envelope · not market prices</small>
+            </div>
             <div className="budget-breakdown">
-              {budgetRows.map(row => <div className="budget-row" key={row.label}><div className="budget-label"><span><row.icon size={16}/>{row.label}</span><b>{currency.format(row.amount)}</b></div><div className="bar-track"><i style={{ width: `${trip.budget ? row.amount / trip.budget * 100 : 0}%` }}/></div></div>)}
+              {budgetRows.map((row) => (
+                <div className="budget-row" key={row.label}>
+                  <div className="budget-label">
+                    <span>
+                      <row.icon size={16} />
+                      {row.label}
+                    </span>
+                    <b>{currency.format(row.amount)}</b>
+                  </div>
+                  <div className="bar-track">
+                    <i
+                      style={{
+                        width: `${trip.budget ? (row.amount / trip.budget) * 100 : 0}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <p className="fine-print"><ShieldCheck size={14}/>{t.note}</p>
+          <p className="fine-print">
+            <ShieldCheck size={14} />
+            {t.note}
+          </p>
         </section>
 
         <section className="agency-cta" id="agencies">
-          <div className="agency-inner"><div><div className="kicker">BUILT FOR TRAVEL PROFESSIONALS</div><h2>Bring your travel business<br/><em>into the journey.</em></h2><p>Manage packages, vehicles and customer enquiries from one simple agency workspace.</p></div><a href="mailto:agencies@travelplannerai.example" className="button button-light">Agency partnership <ArrowUpRight size={17}/></a></div>
+          <div className="agency-inner">
+            <div>
+              <div className="kicker">BUILT FOR TRAVEL PROFESSIONALS</div>
+              <h2>
+                Bring your travel business
+                <br />
+                <em>into the journey.</em>
+              </h2>
+              <p>
+                Manage packages, vehicles and customer enquiries from one simple
+                agency workspace.
+              </p>
+            </div>
+            <a
+              href="mailto:agencies@travelplannerai.example"
+              className="button button-light"
+            >
+              Agency partnership <ArrowUpRight size={17} />
+            </a>
+          </div>
         </section>
       </main>
 
-      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark"><Compass size={19}/></span><span>travel<span className="brand-light">planner</span><sup> AI</sup></span></a><span>{t.footer}</span><small>{t.footerSub}</small></footer>
+      <footer className="footer">
+        <a className="brand footer-brand" href="#">
+          <span className="brand-mark">
+            <Compass size={19} />
+          </span>
+          <span>
+            travel<span className="brand-light">planner</span>
+            <sup> AI</sup>
+          </span>
+        </a>
+        <span>{t.footer}</span>
+        <small>{t.footerSub}</small>
+      </footer>
 
-      {showPlan && <div className="modal-backdrop" role="presentation" onClick={() => setShowPlan(false)}>
-        <section className="plan-modal proposal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e => e.stopPropagation()}>
-          <button className="modal-close" onClick={() => setShowPlan(false)} aria-label="Close"><X/></button>
-          <div className="modal-kicker"><Sparkles size={15}/> {lang === 'bn' ? 'সম্পূর্ণ ট্যুর প্রস্তাব' : lang === 'hi' ? 'पूरा यात्रा प्रस्ताव' : 'DETAILED TOUR PROPOSAL'}</div>
-          <h2 id="modal-title">{trip.origin || '—'} → {trip.destination || '—'}</h2>
-          <p>{trip.travellers} {t.people} · {trip.days} {t.days} · {currency.format(trip.budget)} {lang === 'bn' ? 'সর্বোচ্চ বাজেট' : lang === 'hi' ? 'अधिकतम बजट' : 'budget ceiling'}{trip.startDate ? ' · ' + (lang==='bn'?'যাত্রা: ':'Departure: ') + new Date(trip.startDate+'T00:00:00').toLocaleDateString(lang==='bn'?'bn-IN':lang==='hi'?'hi-IN':'en-IN') : ''}</p>
-          {trip.destination.trim().toLowerCase() === 'darjeeling' && trip.origin.trim().toLowerCase() === 'kolkata' && trip.days === 5 ? (() => {
-            const n = trip.travellers;
-            const costs = [
-              {label: lang === 'bn' ? 'কলকাতা–NJP যাওয়া-আসা ট্রেন' : 'Kolkata–NJP return train fare'},
-              {label: lang === 'bn' ? 'দার্জিলিংয়ে ৩ রাত হোটেল / হোমস্টে' : '3 hotel / homestay nights'},
-              {label: lang === 'bn' ? 'NJP–দার্জিলিং যাওয়া-আসার গাড়ি' : 'NJP–Darjeeling return transfer'},
-              {label: lang === 'bn' ? 'স্থানীয় দর্শন ও গাড়ি' : 'Local sightseeing and vehicle'},
-              {label: lang === 'bn' ? 'খাবার ও পানীয়' : 'Food and refreshments'},
-              {label: lang === 'bn' ? 'টয় ট্রেন ও প্রবেশমূল্য' : 'Toy train and entry fees'},
-              {label: lang === 'bn' ? 'জরুরি সংরক্ষিত অর্থ' : 'Emergency reserve'}
-            ];
-            const money = (v:number) => currency.format(v);
-            const reserve = Math.round(trip.budget * .10);
-            const spendLimit = trip.budget - reserve;
-            const days = [
-              [lang==='bn'?'কলকাতা থেকে NJP রওনা':'Kolkata to NJP overnight train',lang==='bn'?'রাতের ট্রেনে যাত্রা। ট্রেনের নির্দিষ্ট সময় ও আসন IRCTC-তে যাত্রার তারিখ দিয়ে যাচাই করুন।':'Board an overnight train to NJP. Confirm train timing and berth availability on IRCTC for the chosen date.'],
-              [lang==='bn'?'NJP থেকে দার্জিলিং ও চৌরাস্তা':'NJP to Darjeeling and Chowrasta',lang==='bn'?'NJP থেকে প্রায় ৭০–৮১ কিমি, গাড়িতে আনুমানিক ৩ ঘণ্টা। হোটেলে চেক-ইন, বিশ্রাম, সন্ধ্যায় Mall Road ও Chowrasta।':'About 70–81 km from NJP; allow roughly 3 hours by road. Check in, rest, then take an easy evening walk around Mall Road and Chowrasta.'],
-              [lang==='bn'?'টাইগার হিল ও ঘুম–বাতাসিয়া দর্শন':'Tiger Hill, Ghoom and Batasia Loop',lang==='bn'?'ভোরে আবহাওয়া অনুকূলে থাকলে সূর্যোদয়। এরপর Batasia Loop ও Ghoom Monastery; দুপুরে বিশ্রাম, বিকেলে Himalayan Mountaineering Institute / Zoo (খোলার দিন আগে যাচাই করুন)।':'Early Tiger Hill sunrise if weather permits, then Batasia Loop and Ghoom Monastery. Rest after lunch; visit the Himalayan Mountaineering Institute / Zoo only after checking its opening day.'],
-              [lang==='bn'?'চা বাগান, পিস প্যাগোডা ও টয় ট্রেন':'Tea estate, Peace Pagoda and toy train',lang==='bn'?'সকালে Happy Valley Tea Estate (ভিজিটর প্রবেশ নিশ্চিত করে), পরে Japanese Temple ও Peace Pagoda। বিকেলে নির্ধারিত আসন পেলে heritage toy-train joy ride।':'Visit Happy Valley Tea Estate (confirm visitor access), then the Japanese Temple and Peace Pagoda. Take a heritage toy-train joy ride if a suitable departure is available.'],
-              [lang==='bn'?'দার্জিলিং থেকে NJP হয়ে কলকাতা ফেরা':'Return to Kolkata via NJP',lang==='bn'?'সকালে চেক-আউট করে NJP-র উদ্দেশে রওনা। ট্রেন ছাড়ার যথেষ্ট আগে স্টেশনে পৌঁছন; রাতের ট্রেনে কলকাতা ফেরা।':'Check out and travel back to NJP in the morning. Reach the station well before your train; return to Kolkata by train.']
-            ];
-            return <div>
-              <div className="proposal-notice"><ShieldCheck size={17}/><span>{lang==='bn'?'দার্জিলিংয়ের জন্য ৫ দিনের নমুনা ভ্রমণসূচি। নিচের কোনো ভাড়া বা হোটেল মূল্য লাইভ যাচাই করা হয়নি; তাই অনুমানকে নিশ্চিত দাম হিসেবে দেখানো হচ্ছে না।':'A 5-day Darjeeling sample itinerary. Fares and hotel prices below have not been checked live, so no unverified amount is presented as a confirmed price.'}</span></div>
-              <div className="proposal-section"><h3>1. {lang==='bn'?'ভ্রমণের সারাংশ':'Trip summary'}</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → NJP → Darjeeling</span><span><b>Duration</b>5 days / 4 nights (1 train night each way, 3 hotel nights)</span><span><b>Travellers</b>{n}</span><span><b>Departure date</b>{trip.startDate || 'Not selected'}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
-              <div className="proposal-section"><h3>2. {lang==='bn'?'বাজেটের বিস্তারিত':'Budget checklist'}</h3><div className="proposal-costs">{costs.map(row=><div key={row.label}><span>{row.label}</span><b>{lang==='bn'?'তারিখ অনুযায়ী কোটেশন প্রয়োজন':'Date-specific quote required'}</b></div>)}</div><div className="proposal-total"><span>{lang==='bn'?'মোট বাজেটের সীমা':'Total budget ceiling'}</span><b>{money(trip.budget)}</b></div><p className="proposal-muted">{lang==='bn'?'১০% জরুরি সংরক্ষণ: ':'10% emergency reserve: '}{money(reserve)} · {lang==='bn'?'মূল ভ্রমণ খরচের সর্বোচ্চ সীমা: ':'Maximum core trip spend: '}{money(spendLimit)}. {lang==='bn'?'লাইভ ট্রেন ভাড়া, হোটেল কোটেশন ও গাড়ির দর না পাওয়া পর্যন্ত মোট খরচ, উদ্বৃত্ত বা ঘাটতি নিশ্চিত করা যাবে না।':'A final total, surplus or shortfall cannot be confirmed until live train fares, hotel quotes and vehicle rates are obtained.'}</p></div>
-              <div className="proposal-section"><h3>3. {lang==='bn'?'দিনভিত্তিক বিস্তারিত ভ্রমণসূচি':'Detailed day-wise itinerary'}</h3><div className="proposal-days">{days.map((d,i)=><div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{d[0]}</strong><p>{d[1]}</p></div></div>)}</div></div>
-<div className="proposal-section"><h3>{lang==='bn'?'প্রতিদিনের দর্শন ও যাতায়াত পরিকল্পনা':'Day-by-day sightseeing and local transport'}</h3>
-              <p className="proposal-muted">{lang==='bn'?'এটি একটি প্রাথমিক রুট সাজেশন। প্রতিটি দিনের জায়গা, দূরত্ব, ট্রাফিক ও খোলার সময় Maps ও স্থানীয় কর্তৃপক্ষের কাছে যাচাই করুন।':'This is a starter route, not a confirmed tour schedule. Check each stop, road distance, traffic and opening hours on Maps and with local operators.'}</p>
-              <div className="proposal-days">{Array.from({length:trip.days},(_,i)=>{const themes=[['Arrival, hotel check-in and nearby market','পৌঁছন, হোটেলে চেক-ইন ও কাছের বাজার'],['Main landmark and top-rated sights','প্রধান দর্শনীয় স্থান ও জনপ্রিয় আকর্ষণ'],['Culture, heritage and local food','সংস্কৃতি, ঐতিহ্য ও স্থানীয় খাবার'],['Nature, viewpoint or day excursion','প্রকৃতি, ভিউপয়েন্ট বা একদিনের ভ্রমণ'],['Flexible local exploration and shopping','নিজের মতো ঘোরা ও কেনাকাটা']];const item=i===0?themes[0]:i===trip.days-1?['Check-out and return / onward journey','হোটেল ছাড়ুন ও ফেরার / পরবর্তী যাত্রা']:themes[1+(i-1)%4];const q=encodeURIComponent(trip.destination+' '+(i===0?'hotel nearby market':i===trip.days-1?'attractions route back to '+trip.origin:item[0]));return <div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{lang==='bn'?item[1]:item[0]}</strong><p>{lang==='bn'?'এই দিনের কাছাকাছি দর্শনীয় স্থান, যাত্রাপথ ও সময় দেখতে Maps খুলুন।':'Open the map to choose nearby sights, arrange the route and check current journey times.'} <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noreferrer">{lang==='bn'?'এই দিনের জায়গা দেখুন ↗':'Explore this day on Maps ↗'}</a></p></div></div>})}</div>
+      {showPlan && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={() => setShowPlan(false)}
+        >
+          <section
+            className="plan-modal proposal-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setShowPlan(false)}
+              aria-label="Close"
+            >
+              <X />
+            </button>
+            <div className="modal-kicker">
+              <Sparkles size={15} />{' '}
+              {lang === 'bn'
+                ? 'সম্পূর্ণ ট্যুর প্রস্তাব'
+                : lang === 'hi'
+                  ? 'पूरा यात्रा प्रस्ताव'
+                  : 'DETAILED TOUR PROPOSAL'}
             </div>
-            <div className="proposal-section"><h3>{lang==='bn'?'কাছাকাছি হোটেল, ক্যাব ও গাড়ি':'Nearby hotels, cabs and car hire'}</h3>
-              <div className="proposal-guide">
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels near '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'গন্তব্যের কাছাকাছি হোটেল ও হোমস্টে দেখুন ↗':'Find nearby hotels and homestays ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('taxi cab car rental near '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'কাছাকাছি ক্যাব, ট্যাক্সি ও গাড়ি ভাড়া দেখুন ↗':'Find nearby cabs, taxis and car rentals ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(trip.origin)}&destination=${encodeURIComponent(trip.destination)}&travelmode=driving`} target="_blank" rel="noreferrer">{lang==='bn'?'যাত্রার গাড়ির রুট ও ড্রাইভিং সময় দেখুন ↗':'Check driving route and travel time ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('sightseeing tour operator '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'স্থানীয় Sightseeing গাড়ি ও ট্যুর অপারেটর দেখুন ↗':'Find local sightseeing vehicles and tour operators ↗'}</a></p>
+            <h2 id="modal-title">
+              {trip.origin || '—'} → {trip.destination || '—'}
+            </h2>
+            <p>
+              {trip.travellers} {t.people} · {trip.days} {t.days} ·{' '}
+              {currency.format(trip.budget)}{' '}
+              {lang === 'bn'
+                ? 'সর্বোচ্চ বাজেট'
+                : lang === 'hi'
+                  ? 'अधिकतम बजट'
+                  : 'budget ceiling'}
+              {trip.startDate
+                ? ' · ' +
+                  (lang === 'bn' ? 'যাত্রা: ' : 'Departure: ') +
+                  new Date(trip.startDate + 'T00:00:00').toLocaleDateString(
+                    lang === 'bn' ? 'bn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN',
+                  )
+                : ''}
+            </p>
+            {trip.destination.trim().toLowerCase() === 'darjeeling' &&
+            trip.origin.trim().toLowerCase() === 'kolkata' &&
+            trip.days === 5 ? (
+              (() => {
+                const n = trip.travellers
+                const costs = [
+                  {
+                    label:
+                      lang === 'bn'
+                        ? 'কলকাতা–NJP যাওয়া-আসা ট্রেন'
+                        : 'Kolkata–NJP return train fare',
+                  },
+                  {
+                    label:
+                      lang === 'bn'
+                        ? 'দার্জিলিংয়ে ৩ রাত হোটেল / হোমস্টে'
+                        : '3 hotel / homestay nights',
+                  },
+                  {
+                    label:
+                      lang === 'bn'
+                        ? 'NJP–দার্জিলিং যাওয়া-আসার গাড়ি'
+                        : 'NJP–Darjeeling return transfer',
+                  },
+                  {
+                    label:
+                      lang === 'bn'
+                        ? 'স্থানীয় দর্শন ও গাড়ি'
+                        : 'Local sightseeing and vehicle',
+                  },
+                  {
+                    label:
+                      lang === 'bn' ? 'খাবার ও পানীয়' : 'Food and refreshments',
+                  },
+                  {
+                    label:
+                      lang === 'bn'
+                        ? 'টয় ট্রেন ও প্রবেশমূল্য'
+                        : 'Toy train and entry fees',
+                  },
+                  {
+                    label:
+                      lang === 'bn' ? 'জরুরি সংরক্ষিত অর্থ' : 'Emergency reserve',
+                  },
+                ]
+                const money = (v: number) => currency.format(v)
+                const reserve = Math.round(trip.budget * 0.1)
+                const spendLimit = trip.budget - reserve
+                const days = [
+                  [
+                    lang === 'bn'
+                      ? 'কলকাতা থেকে NJP রওনা'
+                      : 'Kolkata to NJP overnight train',
+                    lang === 'bn'
+                      ? 'রাতের ট্রেনে যাত্রা। ট্রেনের নির্দিষ্ট সময় ও আসন IRCTC-তে যাত্রার তারিখ দিয়ে যাচাই করুন।'
+                      : 'Board an overnight train to NJP. Confirm train timing and berth availability on IRCTC for the chosen date.',
+                  ],
+                  [
+                    lang === 'bn'
+                      ? 'NJP থেকে দার্জিলিং ও চৌরাস্তা'
+                      : 'NJP to Darjeeling and Chowrasta',
+                    lang === 'bn'
+                      ? 'NJP থেকে প্রায় ৭০–৮১ কিমি, গাড়িতে আনুমানিক ৩ ঘণ্টা। হোটেলে চেক-ইন, বিশ্রাম, সন্ধ্যায় Mall Road ও Chowrasta।'
+                      : 'About 70–81 km from NJP; allow roughly 3 hours by road. Check in, rest, then take an easy evening walk around Mall Road and Chowrasta.',
+                  ],
+                  [
+                    lang === 'bn'
+                      ? 'টাইগার হিল ও ঘুম–বাতাসিয়া দর্শন'
+                      : 'Tiger Hill, Ghoom and Batasia Loop',
+                    lang === 'bn'
+                      ? 'ভোরে আবহাওয়া অনুকূলে থাকলে সূর্যোদয়। এরপর Batasia Loop ও Ghoom Monastery; দুপুরে বিশ্রাম, বিকেলে Himalayan Mountaineering Institute / Zoo (খোলার দিন আগে যাচাই করুন)।'
+                      : 'Early Tiger Hill sunrise if weather permits, then Batasia Loop and Ghoom Monastery. Rest after lunch; visit the Himalayan Mountaineering Institute / Zoo only after checking its opening day.',
+                  ],
+                  [
+                    lang === 'bn'
+                      ? 'চা বাগান, পিস প্যাগোডা ও টয় ট্রেন'
+                      : 'Tea estate, Peace Pagoda and toy train',
+                    lang === 'bn'
+                      ? 'সকালে Happy Valley Tea Estate (ভিজিটর প্রবেশ নিশ্চিত করে), পরে Japanese Temple ও Peace Pagoda। বিকেলে নির্ধারিত আসন পেলে heritage toy-train joy ride।'
+                      : 'Visit Happy Valley Tea Estate (confirm visitor access), then the Japanese Temple and Peace Pagoda. Take a heritage toy-train joy ride if a suitable departure is available.',
+                  ],
+                  [
+                    lang === 'bn'
+                      ? 'দার্জিলিং থেকে NJP হয়ে কলকাতা ফেরা'
+                      : 'Return to Kolkata via NJP',
+                    lang === 'bn'
+                      ? 'সকালে চেক-আউট করে NJP-র উদ্দেশে রওনা। ট্রেন ছাড়ার যথেষ্ট আগে স্টেশনে পৌঁছন; রাতের ট্রেনে কলকাতা ফেরা।'
+                      : 'Check out and travel back to NJP in the morning. Reach the station well before your train; return to Kolkata by train.',
+                  ],
+                ]
+                return (
+                  <div>
+                    <div className="proposal-notice">
+                      <ShieldCheck size={17} />
+                      <span>
+                        {lang === 'bn'
+                          ? 'দার্জিলিংয়ের জন্য ৫ দিনের নমুনা ভ্রমণসূচি। নিচের কোনো ভাড়া বা হোটেল মূল্য লাইভ যাচাই করা হয়নি; তাই অনুমানকে নিশ্চিত দাম হিসেবে দেখানো হচ্ছে না।'
+                          : 'A 5-day Darjeeling sample itinerary. Fares and hotel prices below have not been checked live, so no unverified amount is presented as a confirmed price.'}
+                      </span>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        1. {lang === 'bn' ? 'ভ্রমণের সারাংশ' : 'Trip summary'}
+                      </h3>
+                      <div className="proposal-facts">
+                        <span>
+                          <b>Route</b>
+                          {trip.origin} → NJP → Darjeeling
+                        </span>
+                        <span>
+                          <b>Duration</b>5 days / 4 nights (1 train night each
+                          way, 3 hotel nights)
+                        </span>
+                        <span>
+                          <b>Travellers</b>
+                          {n}
+                        </span>
+                        <span>
+                          <b>Departure date</b>
+                          {trip.startDate || 'Not selected'}
+                        </span>
+                        <span>
+                          <b>Budget ceiling</b>
+                          {money(trip.budget)}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        2.{' '}
+                        {lang === 'bn'
+                          ? 'বাজেটের বিস্তারিত'
+                          : 'Budget checklist'}
+                      </h3>
+                      <div className="proposal-costs">
+                        {costs.map((row) => (
+                          <div key={row.label}>
+                            <span>{row.label}</span>
+                            <b>
+                              {lang === 'bn'
+                                ? 'তারিখ অনুযায়ী কোটেশন প্রয়োজন'
+                                : 'Date-specific quote required'}
+                            </b>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="proposal-total">
+                        <span>
+                          {lang === 'bn'
+                            ? 'মোট বাজেটের সীমা'
+                            : 'Total budget ceiling'}
+                        </span>
+                        <b>{money(trip.budget)}</b>
+                      </div>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? '১০% জরুরি সংরক্ষণ: '
+                          : '10% emergency reserve: '}
+                        {money(reserve)} ·{' '}
+                        {lang === 'bn'
+                          ? 'মূল ভ্রমণ খরচের সর্বোচ্চ সীমা: '
+                          : 'Maximum core trip spend: '}
+                        {money(spendLimit)}.{' '}
+                        {lang === 'bn'
+                          ? 'লাইভ ট্রেন ভাড়া, হোটেল কোটেশন ও গাড়ির দর না পাওয়া পর্যন্ত মোট খরচ, উদ্বৃত্ত বা ঘাটতি নিশ্চিত করা যাবে না।'
+                          : 'A final total, surplus or shortfall cannot be confirmed until live train fares, hotel quotes and vehicle rates are obtained.'}
+                      </p>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        3.{' '}
+                        {lang === 'bn'
+                          ? 'দিনভিত্তিক বিস্তারিত ভ্রমণসূচি'
+                          : 'Detailed day-wise itinerary'}
+                      </h3>
+                      <div className="proposal-days">
+                        {days.map((d, i) => (
+                          <div className="proposal-day" key={i}>
+                            <b>Day {i + 1}</b>
+                            <div>
+                              <strong>{d[0]}</strong>
+                              <p>{d[1]}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        {lang === 'bn'
+                          ? 'প্রতিদিনের দর্শন ও যাতায়াত পরিকল্পনা'
+                          : 'Day-by-day sightseeing and local transport'}
+                      </h3>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? 'এটি একটি প্রাথমিক রুট সাজেশন। প্রতিটি দিনের জায়গা, দূরত্ব, ট্রাফিক ও খোলার সময় Maps ও স্থানীয় কর্তৃপক্ষের কাছে যাচাই করুন।'
+                          : 'This is a starter route, not a confirmed tour schedule. Check each stop, road distance, traffic and opening hours on Maps and with local operators.'}
+                      </p>
+                      <div className="proposal-days">
+                        {Array.from({ length: trip.days }, (_, i) => {
+                          const themes = [
+                            [
+                              'Arrival, hotel check-in and nearby market',
+                              'পৌঁছন, হোটেলে চেক-ইন ও কাছের বাজার',
+                            ],
+                            [
+                              'Main landmark and top-rated sights',
+                              'প্রধান দর্শনীয় স্থান ও জনপ্রিয় আকর্ষণ',
+                            ],
+                            [
+                              'Culture, heritage and local food',
+                              'সংস্কৃতি, ঐতিহ্য ও স্থানীয় খাবার',
+                            ],
+                            [
+                              'Nature, viewpoint or day excursion',
+                              'প্রকৃতি, ভিউপয়েন্ট বা একদিনের ভ্রমণ',
+                            ],
+                            [
+                              'Flexible local exploration and shopping',
+                              'নিজের মতো ঘোরা ও কেনাকাটা',
+                            ],
+                          ]
+                          const item =
+                            i === 0
+                              ? themes[0]
+                              : i === trip.days - 1
+                                ? [
+                                    'Check-out and return / onward journey',
+                                    'হোটেল ছাড়ুন ও ফেরার / পরবর্তী যাত্রা',
+                                  ]
+                                : themes[1 + ((i - 1) % 4)]
+                          const q = encodeURIComponent(
+                            trip.destination +
+                              ' ' +
+                              (i === 0
+                                ? 'hotel nearby market'
+                                : i === trip.days - 1
+                                  ? 'attractions route back to ' + trip.origin
+                                  : item[0]),
+                          )
+                          return (
+                            <div className="proposal-day" key={i}>
+                              <b>Day {i + 1}</b>
+                              <div>
+                                <strong>
+                                  {lang === 'bn' ? item[1] : item[0]}
+                                </strong>
+                                <p>
+                                  {lang === 'bn'
+                                    ? 'এই দিনের কাছাকাছি দর্শনীয় স্থান, যাত্রাপথ ও সময় দেখতে Maps খুলুন।'
+                                    : 'Open the map to choose nearby sights, arrange the route and check current journey times.'}{' '}
+                                  <a
+                                    href={`https://www.google.com/maps/search/?api=1&query=${q}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {lang === 'bn'
+                                      ? 'এই দিনের জায়গা দেখুন ↗'
+                                      : 'Explore this day on Maps ↗'}
+                                  </a>
+                                </p>
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        {lang === 'bn'
+                          ? 'কাছাকাছি হোটেল, ক্যাব ও গাড়ি'
+                          : 'Nearby hotels, cabs and car hire'}
+                      </h3>
+                      <div className="proposal-guide">
+                        <p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels near ' + trip.destination)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {lang === 'bn'
+                              ? 'গন্তব্যের কাছাকাছি হোটেল ও হোমস্টে দেখুন ↗'
+                              : 'Find nearby hotels and homestays ↗'}
+                          </a>
+                        </p>
+                        <p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('taxi cab car rental near ' + trip.destination)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {lang === 'bn'
+                              ? 'কাছাকাছি ক্যাব, ট্যাক্সি ও গাড়ি ভাড়া দেখুন ↗'
+                              : 'Find nearby cabs, taxis and car rentals ↗'}
+                          </a>
+                        </p>
+                        <p>
+                          <a
+                            href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(trip.origin)}&destination=${encodeURIComponent(trip.destination)}&travelmode=driving`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {lang === 'bn'
+                              ? 'যাত্রার গাড়ির রুট ও ড্রাইভিং সময় দেখুন ↗'
+                              : 'Check driving route and travel time ↗'}
+                          </a>
+                        </p>
+                        <p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('sightseeing tour operator ' + trip.destination)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {lang === 'bn'
+                              ? 'স্থানীয় Sightseeing গাড়ি ও ট্যুর অপারেটর দেখুন ↗'
+                              : 'Find local sightseeing vehicles and tour operators ↗'}
+                          </a>
+                        </p>
+                      </div>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? 'এগুলি Maps-এর লাইভ সার্চ লিংক, যাচাইকৃত বুকিং নয়। হোটেলের দূরত্ব, রেটিং, খালি রুম, ক্যাবের ভাড়া, ড্রাইভারের নম্বর ও পারমিট সরাসরি যাচাই করে নেবেন।'
+                          : 'These are live Maps search links, not verified bookings. Confirm hotel distance, rating, room availability, cab fare, driver contact and permits directly before paying.'}
+                      </p>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        4.{' '}
+                        {lang === 'bn'
+                          ? 'দর্শনীয় স্থান ও বিশেষ অভিজ্ঞতা'
+                          : 'Attractions and special experiences'}
+                      </h3>
+                      <p className="proposal-muted">
+                        Tiger Hill (weather-dependent Kanchenjunga sunrise),
+                        Batasia Loop, Ghoom Monastery, Himalayan Mountaineering
+                        Institute, Padmaja Naidu Himalayan Zoological Park,
+                        Happy Valley Tea Estate, Japanese Temple, Peace Pagoda
+                        and Darjeeling Himalayan Railway joy ride.
+                      </p>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        5.{' '}
+                        {lang === 'bn'
+                          ? 'ইতিহাস, সংস্কৃতি ও স্থানীয় খাবার'
+                          : 'History, culture and local food'}
+                      </h3>
+                      <div className="proposal-guide">
+                        <p>
+                          <b>History:</b> Himalayan trade, tea cultivation and
+                          the UNESCO-listed Darjeeling Himalayan Railway shaped
+                          the town.
+                        </p>
+                        <p>
+                          <b>Culture:</b> Nepali, Lepcha, Bhutia and Bengali
+                          influences; monasteries, tea-estate heritage and local
+                          festivals.
+                        </p>
+                        <p>
+                          <b>Food:</b> Momos, thukpa, Nepali thali, sel roti,
+                          aloo dum and Darjeeling tea. Local cafés and simple
+                          thali meals help control costs.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>Weather, map and route</h3>
+                      {weather ? (
+                        <div className="proposal-guide">
+                          <p>
+                            <b>7-day forecast for {weather.place}</b>
+                          </p>
+                          <div className="proposal-costs">
+                            {weather.daily.time.map((day, i) => (
+                              <div key={day}>
+                                <span>
+                                  {new Date(
+                                    day + 'T00:00:00',
+                                  ).toLocaleDateString(
+                                    lang === 'bn'
+                                      ? 'bn-IN'
+                                      : lang === 'hi'
+                                        ? 'hi-IN'
+                                        : 'en-IN',
+                                    {
+                                      weekday: 'short',
+                                      day: 'numeric',
+                                      month: 'short',
+                                    },
+                                  )}
+                                </span>
+                                <b>
+                                  {weather.daily.temperature_2m_min[i]}°–
+                                  {weather.daily.temperature_2m_max[i]}°C · Rain
+                                  chance{' '}
+                                  {weather.daily
+                                    .precipitation_probability_max?.[i] ?? '—'}
+                                  %
+                                </b>
+                              </div>
+                            ))}
+                          </div>
+                          <p className="proposal-muted">
+                            Forecasts cover only the next 7 days. Weather by{' '}
+                            <a
+                              href="https://open-meteo.com/"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Open-Meteo ↗
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="proposal-muted">
+                          {weatherStatus === 'loading'
+                            ? 'Finding destination and checking forecast…'
+                            : 'Weather forecast is unavailable right now.'}
+                        </p>
+                      )}
+                      {coordinates && (
+                        <div className="proposal-guide">
+                          <p>
+                            <b>
+                              Map: {coordinates.name}
+                              {coordinates.country
+                                ? ', ' + coordinates.country
+                                : ''}
+                            </b>
+                          </p>
+                          <iframe
+                            title="Destination map"
+                            loading="lazy"
+                            width="100%"
+                            height="260"
+                            style={{ border: 0, borderRadius: 12 }}
+                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${coordinates.lon - 0.08}%2C${coordinates.lat - 0.06}%2C${coordinates.lon + 0.08}%2C${coordinates.lat + 0.06}&layer=mapnik&marker=${coordinates.lat}%2C${coordinates.lon}`}
+                          ></iframe>
+                          <p>
+                            <a
+                              href={`https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lon}#map=12/${coordinates.lat}/${coordinates.lon}`}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Open full map ↗
+                            </a>{' '}
+                            · Map data ©{' '}
+                            <a
+                              href="https://www.openstreetmap.org/copyright"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              OpenStreetMap contributors
+                            </a>
+                          </p>
+                        </div>
+                      )}
+                      <p className="proposal-muted">
+                        Route:{' '}
+                        <a
+                          href={`https://www.google.com/maps/dir/${encodeURIComponent(trip.origin)}/Darjeeling`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open directions from {trip.origin} to Darjeeling ↗
+                        </a>
+                        .
+                      </p>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        6.{' '}
+                        {lang === 'bn'
+                          ? 'হোটেল, গাড়ি ও যোগাযোগের তথ্য'
+                          : 'Stay, transport and contact options'}
+                      </h3>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? 'নির্দিষ্ট তারিখ, কক্ষের ধরন, যাত্রী ও লাগেজ অনুযায়ী অন্তত ২–৩টি লিখিত হোটেল কোটেশন সংগ্রহ করুন। NJP–দার্জিলিং যাওয়া-আসা, স্থানীয় দর্শন ও অপেক্ষার সময়সহ গাড়ির লিখিত দর নিন।'
+                          : 'Collect 2–3 written hotel quotes for the exact dates, room type, group size and luggage. Request written vehicle quotes covering NJP transfers, local sightseeing and waiting time.'}
+                      </p>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? 'যাচাই ছাড়া কোনো হোটেল বা গাড়ির ফোন নম্বর এখানে দেওয়া হচ্ছে না। অগ্রিম দেওয়ার আগে ব্যবসার পরিচয়, ঠিকানা, রিভিউ, গাড়ির নম্বর, মোট ভাড়া ও বাতিলের নিয়ম যাচাই করুন।'
+                          : 'No hotel or vehicle phone number is shown without verification. Before paying an advance, verify business identity, address, reviews, vehicle registration, total fare and cancellation terms.'}
+                      </p>
+                    </div>
+                    <div className="proposal-section">
+                      <h3>
+                        7.{' '}
+                        {lang === 'bn'
+                          ? 'বাজেট মূল্যায়ন ও যাচাইয়ের তালিকা'
+                          : 'Budget assessment and booking checklist'}
+                      </h3>
+                      <p className="proposal-muted">
+                        {lang === 'bn'
+                          ? 'আপনার বাজেট সর্বোচ্চ সীমা। জরুরি সংরক্ষণ আলাদা রেখে বাকি অর্থের মধ্যে সব লিখিত কোটেশন মিলিয়ে পরিকল্পনা করুন।'
+                          : 'Your budget is a hard ceiling. Keep the emergency reserve separate and fit all written quotes within the remaining amount.'}{' '}
+                        Before booking: check train fare and seat availability
+                        on IRCTC for the chosen date; obtain written hotel quote
+                        including taxes; confirm shared/private transfer,
+                        luggage and waiting charges; check toy-train schedule
+                        and attraction opening days.{' '}
+                        {trip.startDate
+                          ? 'Departure date selected: ' + trip.startDate + '.'
+                          : 'Departure date not selected; all rates and schedules remain date-dependent.'}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })()
+            ) : (
+              <div>
+                <div className="proposal-notice">
+                  <ShieldCheck size={17} />
+                  <span>
+                    {lang === 'bn'
+                      ? 'এই গন্তব্যের জন্য পরিকল্পনা তৈরি করা হবে। নির্ভরযোগ্য তথ্য না পাওয়া পর্যন্ত ভাড়া, যোগাযোগ বা সময়সূচি অনুমান করে দেখানো হবে না।'
+                      : 'A destination-specific plan will be prepared. Fares, contacts and schedules will not be guessed when reliable information is unavailable.'}
+                  </span>
+                </div>
+                <div className="proposal-section">
+                  <h3>1. Trip summary</h3>
+                  <div className="proposal-facts">
+                    <span>
+                      <b>Route</b>
+                      {trip.origin} → {trip.destination}
+                    </span>
+                    <span>
+                      <b>Duration</b>
+                      {trip.days} days / {Math.max(0, trip.days - 1)} nights
+                    </span>
+                    <span>
+                      <b>Travellers</b>
+                      {trip.travellers}
+                    </span>
+                    <span>
+                      <b>Departure date</b>
+                      {trip.startDate || 'Not selected'}
+                    </span>
+                    <span>
+                      <b>Budget ceiling</b>
+                      {currency.format(trip.budget)}
+                    </span>
+                  </div>
+                </div>
+                <div className="proposal-section">
+                  <h3>2. Budget breakdown</h3>
+                  <div className="proposal-costs">
+                    {[
+                      'Intercity train / flight / bus',
+                      'Hotel or homestay',
+                      'Local transport and transfers',
+                      'Food and refreshments',
+                      'Entry fees and activities',
+                      'Emergency reserve',
+                    ].map((label) => (
+                      <div key={label}>
+                        <span>{label}</span>
+                        <b>
+                          {lang === 'bn'
+                            ? 'তারিখ ও কোটেশন অনুযায়ী যাচাই হবে'
+                            : 'Date-specific quote required'}
+                        </b>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="proposal-section">
+                  <h3>3. Day-wise itinerary</h3>
+                  <div className="proposal-days">
+                    {Array.from({ length: trip.days }, (_, i) => (
+                      <div className="proposal-day" key={i}>
+                        <b>Day {i + 1}</b>
+                        <div>
+                          <strong>
+                            {i === 0
+                              ? 'Arrival, check-in and local orientation'
+                              : i === trip.days - 1
+                                ? 'Check-out and return journey'
+                                : 'Destination sightseeing, meals and rest'}
+                          </strong>
+                          <p>
+                            {lang === 'bn'
+                              ? 'নির্দিষ্ট দর্শনীয় স্থান, দূরত্ব, যাত্রার সময় ও খোলার সময় নির্ভরযোগ্য উৎস থেকে যাচাই করে যোগ করা হবে।'
+                              : 'Attractions, distances, travel times and opening hours will be added after checking reliable destination sources.'}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="proposal-section">
+                  <h3>
+                    {lang === 'bn'
+                      ? 'প্রতিদিনের দর্শন ও যাতায়াত পরিকল্পনা'
+                      : 'Day-by-day sightseeing and local transport'}
+                  </h3>
+                  <p className="proposal-muted">
+                    {lang === 'bn'
+                      ? 'এটি একটি প্রাথমিক রুট সাজেশন। প্রতিটি দিনের জায়গা, দূরত্ব, ট্রাফিক ও খোলার সময় Maps ও স্থানীয় কর্তৃপক্ষের কাছে যাচাই করুন।'
+                      : 'This is a starter route, not a confirmed tour schedule. Check each stop, road distance, traffic and opening hours on Maps and with local operators.'}
+                  </p>
+                  <div className="proposal-days">
+                    {Array.from({ length: trip.days }, (_, i) => {
+                      const themes = [
+                        [
+                          'Arrival, hotel check-in and nearby market',
+                          'পৌঁছন, হোটেলে চেক-ইন ও কাছের বাজার',
+                        ],
+                        [
+                          'Main landmark and top-rated sights',
+                          'প্রধান দর্শনীয় স্থান ও জনপ্রিয় আকর্ষণ',
+                        ],
+                        [
+                          'Culture, heritage and local food',
+                          'সংস্কৃতি, ঐতিহ্য ও স্থানীয় খাবার',
+                        ],
+                        [
+                          'Nature, viewpoint or day excursion',
+                          'প্রকৃতি, ভিউপয়েন্ট বা একদিনের ভ্রমণ',
+                        ],
+                        [
+                          'Flexible local exploration and shopping',
+                          'নিজের মতো ঘোরা ও কেনাকাটা',
+                        ],
+                      ]
+                      const item =
+                        i === 0
+                          ? themes[0]
+                          : i === trip.days - 1
+                            ? [
+                                'Check-out and return / onward journey',
+                                'হোটেল ছাড়ুন ও ফেরার / পরবর্তী যাত্রা',
+                              ]
+                            : themes[1 + ((i - 1) % 4)]
+                      const q = encodeURIComponent(
+                        trip.destination +
+                          ' ' +
+                          (i === 0
+                            ? 'hotel nearby market'
+                            : i === trip.days - 1
+                              ? 'attractions route back to ' + trip.origin
+                              : item[0]),
+                      )
+                      return (
+                        <div className="proposal-day" key={i}>
+                          <b>Day {i + 1}</b>
+                          <div>
+                            <strong>{lang === 'bn' ? item[1] : item[0]}</strong>
+                            <p>
+                              {lang === 'bn'
+                                ? 'এই দিনের কাছাকাছি দর্শনীয় স্থান, যাত্রাপথ ও সময় দেখতে Maps খুলুন।'
+                                : 'Open the map to choose nearby sights, arrange the route and check current journey times.'}{' '}
+                              <a
+                                href={`https://www.google.com/maps/search/?api=1&query=${q}`}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {lang === 'bn'
+                                  ? 'এই দিনের জায়গা দেখুন ↗'
+                                  : 'Explore this day on Maps ↗'}
+                              </a>
+                            </p>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+                <div className="proposal-section">
+                  <h3>
+                    {lang === 'bn'
+                      ? 'কাছাকাছি হোটেল, ক্যাব ও গাড়ি'
+                      : 'Nearby hotels, cabs and car hire'}
+                  </h3>
+                  <div className="proposal-guide">
+                    <p>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels near ' + trip.destination)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {lang === 'bn'
+                          ? 'গন্তব্যের কাছাকাছি হোটেল ও হোমস্টে দেখুন ↗'
+                          : 'Find nearby hotels and homestays ↗'}
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('taxi cab car rental near ' + trip.destination)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {lang === 'bn'
+                          ? 'কাছাকাছি ক্যাব, ট্যাক্সি ও গাড়ি ভাড়া দেখুন ↗'
+                          : 'Find nearby cabs, taxis and car rentals ↗'}
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(trip.origin)}&destination=${encodeURIComponent(trip.destination)}&travelmode=driving`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {lang === 'bn'
+                          ? 'যাত্রার গাড়ির রুট ও ড্রাইভিং সময় দেখুন ↗'
+                          : 'Check driving route and travel time ↗'}
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('sightseeing tour operator ' + trip.destination)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {lang === 'bn'
+                          ? 'স্থানীয় Sightseeing গাড়ি ও ট্যুর অপারেটর দেখুন ↗'
+                          : 'Find local sightseeing vehicles and tour operators ↗'}
+                      </a>
+                    </p>
+                  </div>
+                  <p className="proposal-muted">
+                    {lang === 'bn'
+                      ? 'এগুলি Maps-এর লাইভ সার্চ লিংক, যাচাইকৃত বুকিং নয়। হোটেলের দূরত্ব, রেটিং, খালি রুম, ক্যাবের ভাড়া, ড্রাইভারের নম্বর ও পারমিট সরাসরি যাচাই করে নেবেন।'
+                      : 'These are live Maps search links, not verified bookings. Confirm hotel distance, rating, room availability, cab fare, driver contact and permits directly before paying.'}
+                  </p>
+                </div>
+                <div className="proposal-section">
+                  <h3>4. Attractions and unique experiences</h3>
+                  {destinationGuides[trip.destination.trim()] ? (
+                    <div className="proposal-guide">
+                      <p>
+                        <b>Attractions:</b>{' '}
+                        {destinationGuides[trip.destination.trim()].attractions}
+                      </p>
+                      <p>
+                        <b>Unique experiences:</b>{' '}
+                        {destinationGuides[trip.destination.trim()].experience}
+                      </p>
+                    </div>
+                  ) : travelGuide ? (
+                    <div className="proposal-guide">
+                      <p>{travelGuide.extract}</p>
+                      <p>
+                        <a
+                          href={travelGuide.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Travel guide source: {travelGuide.title} ↗
+                        </a>
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="proposal-muted">
+                      {guideStatus === 'loading'
+                        ? 'Searching a public travel guide…'
+                        : 'No travel guide result found for this destination.'}
+                    </p>
+                  )}
+                  {research && (
+                    <p className="proposal-muted">
+                      <a href={research.url} target="_blank" rel="noreferrer">
+                        General destination background ↗
+                      </a>
+                    </p>
+                  )}
+                </div>
+                <div className="proposal-section">
+                  <h3>5. History, culture and local food</h3>
+                  {destinationGuides[trip.destination.trim()] ? (
+                    <div className="proposal-guide">
+                      <p>
+                        <b>History:</b>{' '}
+                        {destinationGuides[trip.destination.trim()].history}
+                      </p>
+                      <p>
+                        <b>Culture:</b>{' '}
+                        {destinationGuides[trip.destination.trim()].culture}
+                      </p>
+                      <p>
+                        <b>Local food:</b>{' '}
+                        {destinationGuides[trip.destination.trim()].food}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="proposal-guide">
+                      {research && (
+                        <p>
+                          <b>Background:</b> {research.extract}
+                        </p>
+                      )}
+                      {travelGuide && (
+                        <p>
+                          <b>Travel, culture and local experiences:</b>{' '}
+                          {travelGuide.extract}
+                        </p>
+                      )}
+                      <p className="proposal-muted">
+                        These are sourced public summaries, not independently
+                        verified local advice. Check local official sources for
+                        cultural etiquette, food recommendations and current
+                        visitor rules.
+                      </p>
+                      {research && (
+                        <p>
+                          <a
+                            href={research.url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Background source ↗
+                          </a>
+                        </p>
+                      )}
+                      {travelGuide && (
+                        <p>
+                          <a
+                            href={travelGuide.url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Travel guide source ↗
+                          </a>
+                        </p>
+                      )}
+                      {!research && !travelGuide && (
+                        <p>
+                          {researchStatus === 'loading' ||
+                          guideStatus === 'loading'
+                            ? 'Researching destination sources…'
+                            : 'No reliable source was found for this destination.'}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="proposal-section">
+                  <h3>Weather, map and route</h3>
+                  {weather ? (
+                    <div className="proposal-guide">
+                      <p>
+                        <b>7-day forecast for {weather.place}</b>
+                      </p>
+                      <div className="proposal-costs">
+                        {weather.daily.time.map((day, i) => (
+                          <div key={day}>
+                            <span>
+                              {new Date(day + 'T00:00:00').toLocaleDateString(
+                                lang === 'bn'
+                                  ? 'bn-IN'
+                                  : lang === 'hi'
+                                    ? 'hi-IN'
+                                    : 'en-IN',
+                                {
+                                  weekday: 'short',
+                                  day: 'numeric',
+                                  month: 'short',
+                                },
+                              )}
+                            </span>
+                            <b>
+                              {weather.daily.temperature_2m_min[i]}°–
+                              {weather.daily.temperature_2m_max[i]}°C · Rain
+                              chance{' '}
+                              {weather.daily.precipitation_probability_max?.[
+                                i
+                              ] ?? '—'}
+                              %
+                            </b>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="proposal-muted">
+                        Forecasts are available only for the next 7 days;
+                        longer-range trip dates are not forecast here. Weather
+                        by{' '}
+                        <a
+                          href="https://open-meteo.com/"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open-Meteo ↗
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="proposal-muted">
+                      {weatherStatus === 'loading'
+                        ? 'Finding destination and checking forecast…'
+                        : 'Weather forecast is unavailable for this destination right now.'}
+                    </p>
+                  )}
+                  {coordinates && (
+                    <div className="proposal-guide">
+                      <p>
+                        <b>
+                          Map: {coordinates.name}
+                          {coordinates.country
+                            ? ', ' + coordinates.country
+                            : ''}
+                        </b>
+                      </p>
+                      <iframe
+                        title="Destination map"
+                        loading="lazy"
+                        width="100%"
+                        height="260"
+                        style={{ border: 0, borderRadius: 12 }}
+                        src={`https://www.openstreetmap.org/export/embed.html?bbox=${coordinates.lon - 0.08}%2C${coordinates.lat - 0.06}%2C${coordinates.lon + 0.08}%2C${coordinates.lat + 0.06}&layer=mapnik&marker=${coordinates.lat}%2C${coordinates.lon}`}
+                      ></iframe>
+                      <p>
+                        <a
+                          href={`https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lon}#map=12/${coordinates.lat}/${coordinates.lon}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open full map ↗
+                        </a>{' '}
+                        · Map data ©{' '}
+                        <a
+                          href="https://www.openstreetmap.org/copyright"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          OpenStreetMap contributors
+                        </a>
+                      </p>
+                    </div>
+                  )}
+                  <p className="proposal-muted">
+                    Route and driving directions:{' '}
+                    <a
+                      href={`https://www.google.com/maps/dir/${encodeURIComponent(trip.origin)}/${encodeURIComponent(trip.destination)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open route from {trip.origin} to {trip.destination} ↗
+                    </a>
+                    . Distances and travel times depend on the selected mode and
+                    live road conditions; confirm on the map before travel.
+                  </p>
+                </div>
+                <div className="proposal-section">
+                  <h3>6. Hotels, transport and contacts</h3>
+                  <p className="proposal-muted">
+                    Live prices and availability are not supplied by the free
+                    background source. Open date-specific searches below and
+                    verify the final quote directly with the provider before
+                    booking.
+                  </p>
+                  <div className="proposal-guide">
+                    <p>
+                      <a
+                        href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination + ' official tourism website attractions opening hours')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Official tourism, attractions and opening hours search ↗
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/search?q=${encodeURIComponent(trip.origin + ' to ' + trip.destination + ' train flight bus fare ' + (trip.startDate || 'travel date'))}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Transport fares and schedules search ↗
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination + ' hotels homestays prices ' + (trip.startDate || 'travel date') + ' reviews')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Hotels and homestays search ↗
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination + ' local taxi sightseeing cab rates')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Local taxi and sightseeing rates search ↗
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination + ' local food culture history')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Local culture and food research ↗
+                      </a>
+                    </p>
+                  </div>
+                  <p className="proposal-muted">
+                    Search links open external websites. Search-result prices,
+                    phone numbers and availability must be checked on the
+                    provider's own page; they are not automatically verified or
+                    booked by this app.
+                  </p>
+                </div>
+                <div className="proposal-section">
+                  <h3>7. Budget assessment and booking checklist</h3>
+                  <div className="proposal-facts">
+                    <span>
+                      <b>Budget per traveller</b>
+                      {currency.format(perPersonBudget)}
+                    </span>
+                    <span>
+                      <b>Average budget per day</b>
+                      {currency.format(perDayBudget)}
+                    </span>
+                    <span>
+                      <b>Suggested emergency reserve (10%)</b>
+                      {currency.format(reserveBudget)}
+                    </span>
+                    <span>
+                      <b>Core trip spending limit</b>
+                      {currency.format(usableBudget)}
+                    </span>
+                  </div>
+                  <p className="proposal-muted">
+                    Your total budget is a hard ceiling, not a spending target.
+                    Keep the reserve aside first; plan transport, stay, food and
+                    activities within the remaining amount. A confirmed surplus
+                    or shortfall cannot be calculated until date-specific
+                    transport fares and accommodation/local-transport quotes are
+                    researched. Do not book based on these planning limits
+                    alone.
+                  </p>
+                  <p className="proposal-muted">
+                    Before booking: confirm travel date and live fares, obtain
+                    written hotel quotes including taxes, verify transfer rates
+                    and luggage terms, check attraction opening days/permits,
+                    and retain the emergency reserve.
+                  </p>
+                </div>
               </div>
-              <p className="proposal-muted">{lang==='bn'?'এগুলি Maps-এর লাইভ সার্চ লিংক, যাচাইকৃত বুকিং নয়। হোটেলের দূরত্ব, রেটিং, খালি রুম, ক্যাবের ভাড়া, ড্রাইভারের নম্বর ও পারমিট সরাসরি যাচাই করে নেবেন।':'These are live Maps search links, not verified bookings. Confirm hotel distance, rating, room availability, cab fare, driver contact and permits directly before paying.'}</p>
+            )}
+            <div className="modal-actions">
+              <button
+                className="button button-outline"
+                onClick={() => setShowPlan(false)}
+              >
+                {t.edit}
+              </button>
+              <button
+                className="button button-primary"
+                onClick={() => setShowPlan(false)}
+              >
+                {t.close}
+                <Check size={16} />
+              </button>
             </div>
-                          <div className="proposal-section"><h3>4. {lang==='bn'?'দর্শনীয় স্থান ও বিশেষ অভিজ্ঞতা':'Attractions and special experiences'}</h3><p className="proposal-muted">Tiger Hill (weather-dependent Kanchenjunga sunrise), Batasia Loop, Ghoom Monastery, Himalayan Mountaineering Institute, Padmaja Naidu Himalayan Zoological Park, Happy Valley Tea Estate, Japanese Temple, Peace Pagoda and Darjeeling Himalayan Railway joy ride.</p></div>
-              <div className="proposal-section"><h3>5. {lang==='bn'?'ইতিহাস, সংস্কৃতি ও স্থানীয় খাবার':'History, culture and local food'}</h3><div className="proposal-guide"><p><b>History:</b> Himalayan trade, tea cultivation and the UNESCO-listed Darjeeling Himalayan Railway shaped the town.</p><p><b>Culture:</b> Nepali, Lepcha, Bhutia and Bengali influences; monasteries, tea-estate heritage and local festivals.</p><p><b>Food:</b> Momos, thukpa, Nepali thali, sel roti, aloo dum and Darjeeling tea. Local cafés and simple thali meals help control costs.</p></div></div>
-              <div className="proposal-section"><h3>Weather, map and route</h3>
-                {weather ? <div className="proposal-guide"><p><b>7-day forecast for {weather.place}</b></p><div className="proposal-costs">{weather.daily.time.map((day,i)=><div key={day}><span>{new Date(day+'T00:00:00').toLocaleDateString(lang==='bn'?'bn-IN':lang==='hi'?'hi-IN':'en-IN',{weekday:'short',day:'numeric',month:'short'})}</span><b>{weather.daily.temperature_2m_min[i]}°–{weather.daily.temperature_2m_max[i]}°C · Rain chance {weather.daily.precipitation_probability_max?.[i] ?? '—'}%</b></div>)}</div><p className="proposal-muted">Forecasts cover only the next 7 days. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo ↗</a>.</p></div> : <p className="proposal-muted">{weatherStatus==='loading'?'Finding destination and checking forecast…':'Weather forecast is unavailable right now.'}</p>}
-                {coordinates && <div className="proposal-guide"><p><b>Map: {coordinates.name}{coordinates.country ? ', '+coordinates.country : ''}</b></p><iframe title="Destination map" loading="lazy" width="100%" height="260" style={{border:0,borderRadius:12}} src={`https://www.openstreetmap.org/export/embed.html?bbox=${coordinates.lon-0.08}%2C${coordinates.lat-0.06}%2C${coordinates.lon+0.08}%2C${coordinates.lat+0.06}&layer=mapnik&marker=${coordinates.lat}%2C${coordinates.lon}`}></iframe><p><a href={`https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lon}#map=12/${coordinates.lat}/${coordinates.lon}`} target="_blank" rel="noreferrer">Open full map ↗</a> · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></p></div>}
-                <p className="proposal-muted">Route: <a href={`https://www.google.com/maps/dir/${encodeURIComponent(trip.origin)}/Darjeeling`} target="_blank" rel="noreferrer">Open directions from {trip.origin} to Darjeeling ↗</a>.</p>
-              </div>
-              <div className="proposal-section"><h3>6. {lang==='bn'?'হোটেল, গাড়ি ও যোগাযোগের তথ্য':'Stay, transport and contact options'}</h3><p className="proposal-muted">{lang==='bn'?'নির্দিষ্ট তারিখ, কক্ষের ধরন, যাত্রী ও লাগেজ অনুযায়ী অন্তত ২–৩টি লিখিত হোটেল কোটেশন সংগ্রহ করুন। NJP–দার্জিলিং যাওয়া-আসা, স্থানীয় দর্শন ও অপেক্ষার সময়সহ গাড়ির লিখিত দর নিন।':'Collect 2–3 written hotel quotes for the exact dates, room type, group size and luggage. Request written vehicle quotes covering NJP transfers, local sightseeing and waiting time.'}</p><p className="proposal-muted">{lang==='bn'?'যাচাই ছাড়া কোনো হোটেল বা গাড়ির ফোন নম্বর এখানে দেওয়া হচ্ছে না। অগ্রিম দেওয়ার আগে ব্যবসার পরিচয়, ঠিকানা, রিভিউ, গাড়ির নম্বর, মোট ভাড়া ও বাতিলের নিয়ম যাচাই করুন।':'No hotel or vehicle phone number is shown without verification. Before paying an advance, verify business identity, address, reviews, vehicle registration, total fare and cancellation terms.'}</p></div>
-              <div className="proposal-section"><h3>7. {lang==='bn'?'বাজেট মূল্যায়ন ও যাচাইয়ের তালিকা':'Budget assessment and booking checklist'}</h3><p className="proposal-muted">{lang==='bn'?'আপনার বাজেট সর্বোচ্চ সীমা। জরুরি সংরক্ষণ আলাদা রেখে বাকি অর্থের মধ্যে সব লিখিত কোটেশন মিলিয়ে পরিকল্পনা করুন।':'Your budget is a hard ceiling. Keep the emergency reserve separate and fit all written quotes within the remaining amount.'} Before booking: check train fare and seat availability on IRCTC for the chosen date; obtain written hotel quote including taxes; confirm shared/private transfer, luggage and waiting charges; check toy-train schedule and attraction opening days. {trip.startDate ? 'Departure date selected: '+trip.startDate+'.' : 'Departure date not selected; all rates and schedules remain date-dependent.'}</p></div>
-            </div>
-          })() : <div>
-            <div className="proposal-notice"><ShieldCheck size={17}/><span>{lang==='bn'?'এই গন্তব্যের জন্য পরিকল্পনা তৈরি করা হবে। নির্ভরযোগ্য তথ্য না পাওয়া পর্যন্ত ভাড়া, যোগাযোগ বা সময়সূচি অনুমান করে দেখানো হবে না।':'A destination-specific plan will be prepared. Fares, contacts and schedules will not be guessed when reliable information is unavailable.'}</span></div>
-            <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {trip.destination}</span><span><b>Duration</b>{trip.days} days / {Math.max(0,trip.days-1)} nights</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Departure date</b>{trip.startDate || 'Not selected'}</span><span><b>Budget ceiling</b>{currency.format(trip.budget)}</span></div></div>
-            <div className="proposal-section"><h3>2. Budget breakdown</h3><div className="proposal-costs">{['Intercity train / flight / bus','Hotel or homestay','Local transport and transfers','Food and refreshments','Entry fees and activities','Emergency reserve'].map(label=><div key={label}><span>{label}</span><b>{lang==='bn'?'তারিখ ও কোটেশন অনুযায়ী যাচাই হবে':'Date-specific quote required'}</b></div>)}</div></div>
-            <div className="proposal-section"><h3>3. Day-wise itinerary</h3><div className="proposal-days">{Array.from({length:trip.days},(_,i)=><div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{i===0?'Arrival, check-in and local orientation':i===trip.days-1?'Check-out and return journey':'Destination sightseeing, meals and rest'}</strong><p>{lang==='bn'?'নির্দিষ্ট দর্শনীয় স্থান, দূরত্ব, যাত্রার সময় ও খোলার সময় নির্ভরযোগ্য উৎস থেকে যাচাই করে যোগ করা হবে।':'Attractions, distances, travel times and opening hours will be added after checking reliable destination sources.'}</p></div></div>)}</div></div>
-<div className="proposal-section"><h3>{lang==='bn'?'প্রতিদিনের দর্শন ও যাতায়াত পরিকল্পনা':'Day-by-day sightseeing and local transport'}</h3>
-              <p className="proposal-muted">{lang==='bn'?'এটি একটি প্রাথমিক রুট সাজেশন। প্রতিটি দিনের জায়গা, দূরত্ব, ট্রাফিক ও খোলার সময় Maps ও স্থানীয় কর্তৃপক্ষের কাছে যাচাই করুন।':'This is a starter route, not a confirmed tour schedule. Check each stop, road distance, traffic and opening hours on Maps and with local operators.'}</p>
-              <div className="proposal-days">{Array.from({length:trip.days},(_,i)=>{const themes=[['Arrival, hotel check-in and nearby market','পৌঁছন, হোটেলে চেক-ইন ও কাছের বাজার'],['Main landmark and top-rated sights','প্রধান দর্শনীয় স্থান ও জনপ্রিয় আকর্ষণ'],['Culture, heritage and local food','সংস্কৃতি, ঐতিহ্য ও স্থানীয় খাবার'],['Nature, viewpoint or day excursion','প্রকৃতি, ভিউপয়েন্ট বা একদিনের ভ্রমণ'],['Flexible local exploration and shopping','নিজের মতো ঘোরা ও কেনাকাটা']];const item=i===0?themes[0]:i===trip.days-1?['Check-out and return / onward journey','হোটেল ছাড়ুন ও ফেরার / পরবর্তী যাত্রা']:themes[1+(i-1)%4];const q=encodeURIComponent(trip.destination+' '+(i===0?'hotel nearby market':i===trip.days-1?'attractions route back to '+trip.origin:item[0]));return <div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{lang==='bn'?item[1]:item[0]}</strong><p>{lang==='bn'?'এই দিনের কাছাকাছি দর্শনীয় স্থান, যাত্রাপথ ও সময় দেখতে Maps খুলুন।':'Open the map to choose nearby sights, arrange the route and check current journey times.'} <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noreferrer">{lang==='bn'?'এই দিনের জায়গা দেখুন ↗':'Explore this day on Maps ↗'}</a></p></div></div>})}</div>
-            </div>
-            <div className="proposal-section"><h3>{lang==='bn'?'কাছাকাছি হোটেল, ক্যাব ও গাড়ি':'Nearby hotels, cabs and car hire'}</h3>
-              <div className="proposal-guide">
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('hotels near '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'গন্তব্যের কাছাকাছি হোটেল ও হোমস্টে দেখুন ↗':'Find nearby hotels and homestays ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('taxi cab car rental near '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'কাছাকাছি ক্যাব, ট্যাক্সি ও গাড়ি ভাড়া দেখুন ↗':'Find nearby cabs, taxis and car rentals ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(trip.origin)}&destination=${encodeURIComponent(trip.destination)}&travelmode=driving`} target="_blank" rel="noreferrer">{lang==='bn'?'যাত্রার গাড়ির রুট ও ড্রাইভিং সময় দেখুন ↗':'Check driving route and travel time ↗'}</a></p>
-                <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('sightseeing tour operator '+trip.destination)}`} target="_blank" rel="noreferrer">{lang==='bn'?'স্থানীয় Sightseeing গাড়ি ও ট্যুর অপারেটর দেখুন ↗':'Find local sightseeing vehicles and tour operators ↗'}</a></p>
-              </div>
-              <p className="proposal-muted">{lang==='bn'?'এগুলি Maps-এর লাইভ সার্চ লিংক, যাচাইকৃত বুকিং নয়। হোটেলের দূরত্ব, রেটিং, খালি রুম, ক্যাবের ভাড়া, ড্রাইভারের নম্বর ও পারমিট সরাসরি যাচাই করে নেবেন।':'These are live Maps search links, not verified bookings. Confirm hotel distance, rating, room availability, cab fare, driver contact and permits directly before paying.'}</p>
-            </div>
-                        <div className="proposal-section"><h3>4. Attractions and unique experiences</h3>{destinationGuides[trip.destination.trim()] ? <div className="proposal-guide"><p><b>Attractions:</b> {destinationGuides[trip.destination.trim()].attractions}</p><p><b>Unique experiences:</b> {destinationGuides[trip.destination.trim()].experience}</p></div> : travelGuide ? <div className="proposal-guide"><p>{travelGuide.extract}</p><p><a href={travelGuide.url} target="_blank" rel="noreferrer">Travel guide source: {travelGuide.title} ↗</a></p></div> : <p className="proposal-muted">{guideStatus === 'loading' ? 'Searching a public travel guide…' : 'No travel guide result found for this destination.'}</p>}{research && <p className="proposal-muted"><a href={research.url} target="_blank" rel="noreferrer">General destination background ↗</a></p>}</div>
-            <div className="proposal-section"><h3>5. History, culture and local food</h3>{destinationGuides[trip.destination.trim()] ? <div className="proposal-guide"><p><b>History:</b> {destinationGuides[trip.destination.trim()].history}</p><p><b>Culture:</b> {destinationGuides[trip.destination.trim()].culture}</p><p><b>Local food:</b> {destinationGuides[trip.destination.trim()].food}</p></div> : <div className="proposal-guide">{research && <p><b>Background:</b> {research.extract}</p>}{travelGuide && <p><b>Travel, culture and local experiences:</b> {travelGuide.extract}</p>}<p className="proposal-muted">These are sourced public summaries, not independently verified local advice. Check local official sources for cultural etiquette, food recommendations and current visitor rules.</p>{research && <p><a href={research.url} target="_blank" rel="noreferrer">Background source ↗</a></p>}{travelGuide && <p><a href={travelGuide.url} target="_blank" rel="noreferrer">Travel guide source ↗</a></p>}{!research && !travelGuide && <p>{researchStatus === 'loading' || guideStatus === 'loading' ? 'Researching destination sources…' : 'No reliable source was found for this destination.'}</p>}</div>}</div>
-            <div className="proposal-section"><h3>Weather, map and route</h3>
-            {weather ? <div className="proposal-guide"><p><b>7-day forecast for {weather.place}</b></p><div className="proposal-costs">{weather.daily.time.map((day,i)=><div key={day}><span>{new Date(day+'T00:00:00').toLocaleDateString(lang==='bn'?'bn-IN':lang==='hi'?'hi-IN':'en-IN',{weekday:'short',day:'numeric',month:'short'})}</span><b>{weather.daily.temperature_2m_min[i]}°–{weather.daily.temperature_2m_max[i]}°C · Rain chance {weather.daily.precipitation_probability_max?.[i] ?? '—'}%</b></div>)}</div><p className="proposal-muted">Forecasts are available only for the next 7 days; longer-range trip dates are not forecast here. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo ↗</a>.</p></div> : <p className="proposal-muted">{weatherStatus==='loading'?'Finding destination and checking forecast…':'Weather forecast is unavailable for this destination right now.'}</p>}
-            {coordinates && <div className="proposal-guide"><p><b>Map: {coordinates.name}{coordinates.country ? ', '+coordinates.country : ''}</b></p><iframe title="Destination map" loading="lazy" width="100%" height="260" style={{border:0,borderRadius:12}} src={`https://www.openstreetmap.org/export/embed.html?bbox=${coordinates.lon-0.08}%2C${coordinates.lat-0.06}%2C${coordinates.lon+0.08}%2C${coordinates.lat+0.06}&layer=mapnik&marker=${coordinates.lat}%2C${coordinates.lon}`}></iframe><p><a href={`https://www.openstreetmap.org/?mlat=${coordinates.lat}&mlon=${coordinates.lon}#map=12/${coordinates.lat}/${coordinates.lon}`} target="_blank" rel="noreferrer">Open full map ↗</a> · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></p></div>}
-            <p className="proposal-muted">Route and driving directions: <a href={`https://www.google.com/maps/dir/${encodeURIComponent(trip.origin)}/${encodeURIComponent(trip.destination)}`} target="_blank" rel="noreferrer">Open route from {trip.origin} to {trip.destination} ↗</a>. Distances and travel times depend on the selected mode and live road conditions; confirm on the map before travel.</p>
-          </div><div className="proposal-section"><h3>6. Hotels, transport and contacts</h3><p className="proposal-muted">Live prices and availability are not supplied by the free background source. Open date-specific searches below and verify the final quote directly with the provider before booking.</p><div className="proposal-guide"><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' official tourism website attractions opening hours')}`} target="_blank" rel="noreferrer">Official tourism, attractions and opening hours search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.origin+' to '+trip.destination+' train flight bus fare '+(trip.startDate||'travel date'))}`} target="_blank" rel="noreferrer">Transport fares and schedules search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' hotels homestays prices '+(trip.startDate||'travel date')+' reviews')}`} target="_blank" rel="noreferrer">Hotels and homestays search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' local taxi sightseeing cab rates')}`} target="_blank" rel="noreferrer">Local taxi and sightseeing rates search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' local food culture history')}`} target="_blank" rel="noreferrer">Local culture and food research ↗</a></p></div><p className="proposal-muted">Search links open external websites. Search-result prices, phone numbers and availability must be checked on the provider's own page; they are not automatically verified or booked by this app.</p></div>
-            <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><div className="proposal-facts"><span><b>Budget per traveller</b>{currency.format(perPersonBudget)}</span><span><b>Average budget per day</b>{currency.format(perDayBudget)}</span><span><b>Suggested emergency reserve (10%)</b>{currency.format(reserveBudget)}</span><span><b>Core trip spending limit</b>{currency.format(usableBudget)}</span></div><p className="proposal-muted">Your total budget is a hard ceiling, not a spending target. Keep the reserve aside first; plan transport, stay, food and activities within the remaining amount. A confirmed surplus or shortfall cannot be calculated until date-specific transport fares and accommodation/local-transport quotes are researched. Do not book based on these planning limits alone.</p><p className="proposal-muted">Before booking: confirm travel date and live fares, obtain written hotel quotes including taxes, verify transfer rates and luggage terms, check attraction opening days/permits, and retain the emergency reserve.</p></div>
-          </div>}
-          <div className="modal-actions"><button className="button button-outline" onClick={() => setShowPlan(false)}>{t.edit}</button><button className="button button-primary" onClick={() => setShowPlan(false)}>{t.close}<Check size={16}/></button></div>
-        </section>
-      </div>}
+          </section>
+        </div>
+      )}
     </div>
   )
 }

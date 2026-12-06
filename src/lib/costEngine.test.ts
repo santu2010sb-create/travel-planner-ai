@@ -56,13 +56,15 @@ describe('exclusive travel modes', () => {
 
     expect(result.routeKmRoundTrip).toBe(370)
     expect(result.totalKm).toBe(505)
-    expect(result.lines.find((line) => line.key === 'intercity')!.amount).toEqual({
+    expect(
+      result.lines.find((line) => line.key === 'intercity')!.amount,
+    ).toEqual({
       low: 0,
       high: 0,
     })
-    expect(result.lines.find((line) => line.key === 'tollParking')!.amount.low).toBe(
-      550,
-    )
+    expect(
+      result.lines.find((line) => line.key === 'tollParking')!.amount.low,
+    ).toBe(550)
   })
 
   it('public transfer charges round-trip fares and local car only, no route toll/km', () => {
@@ -74,13 +76,15 @@ describe('exclusive travel modes', () => {
 
     expect(result.routeKmRoundTrip).toBe(0)
     expect(result.totalKm).toBe(135)
-    expect(result.lines.find((line) => line.key === 'intercity')!.amount).toEqual({
+    expect(
+      result.lines.find((line) => line.key === 'intercity')!.amount,
+    ).toEqual({
       low: 1000,
       high: 2800,
     })
-    expect(result.lines.find((line) => line.key === 'tollParking')!.amount.low).toBe(
-      300,
-    )
+    expect(
+      result.lines.find((line) => line.key === 'tollParking')!.amount.low,
+    ).toBe(300)
   })
 
   it('blocks full-route car hire when route is not road applicable', () => {
@@ -151,9 +155,9 @@ describe('rooms and child food share', () => {
     expect(
       reduced.lines.find((line) => line.key === 'food')!.amount.low,
     ).toBeLessThan(full.lines.find((line) => line.key === 'food')!.amount.low)
-    expect(
-      reduced.lines.find((line) => line.key === 'hotel')!.amount,
-    ).toEqual(full.lines.find((line) => line.key === 'hotel')!.amount)
+    expect(reduced.lines.find((line) => line.key === 'hotel')!.amount).toEqual(
+      full.lines.find((line) => line.key === 'hotel')!.amount,
+    )
   })
 
   it('has optional extra bed disabled by default', () => {
@@ -166,7 +170,9 @@ describe('rooms and child food share', () => {
       throw Error(result.error)
     }
 
-    expect(result.lines.find((line) => line.key === 'extraBed')!.amount).toEqual({
+    expect(
+      result.lines.find((line) => line.key === 'extraBed')!.amount,
+    ).toEqual({
       low: 0,
       high: 0,
     })
@@ -219,10 +225,12 @@ describe('seasonal adjustment settings', () => {
     }
 
     expect(rateData.costLineSeasonAdjusted.intercity).toBe(false)
-    expect(result.lines.find((line) => line.key === 'intercity')!.seasonAdjusted).toBe(
-      false,
-    )
-    expect(result.lines.find((line) => line.key === 'intercity')!.amount).toEqual({
+    expect(
+      result.lines.find((line) => line.key === 'intercity')!.seasonAdjusted,
+    ).toBe(false)
+    expect(
+      result.lines.find((line) => line.key === 'intercity')!.amount,
+    ).toEqual({
       low: 1000,
       high: 2800,
     })

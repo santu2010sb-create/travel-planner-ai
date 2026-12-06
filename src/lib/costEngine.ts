@@ -62,7 +62,8 @@ export type CostEstimate = {
 }
 
 export type CostError = {
-  error: 'origin-not-supported' | 'destination-not-found' | 'travel-mode-unavailable'
+  error:
+    'origin-not-supported' | 'destination-not-found' | 'travel-mode-unavailable'
   supportedOrigins: string[]
 }
 
@@ -86,7 +87,10 @@ const sum = (ranges: Range[]) =>
   })
 
 export function normalizeDestination(value: string): string | undefined {
-  const key = value.trim().toLowerCase().replace(/[^a-z]/g, '')
+  const key = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
   const aliases: Record<string, string> = {
     sikkim: 'gangtok',
     gangtoksikkim: 'gangtok',
@@ -105,9 +109,8 @@ export function getSupportedOrigins(): string[] {
     new Set(
       Object.keys(rateData.destinations).flatMap((key) =>
         Object.keys(
-          rateData.destinations[
-            key as keyof typeof rateData.destinations
-          ].routes,
+          rateData.destinations[key as keyof typeof rateData.destinations]
+            .routes,
         ),
       ),
     ),
@@ -117,7 +120,10 @@ export function getSupportedOrigins(): string[] {
 }
 
 export function normalizeOrigin(value: string): string | undefined {
-  const key = value.trim().toLowerCase().replace(/[^a-z]/g, '')
+  const key = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
 
   if (key === 'calcutta' && getSupportedOrigins().includes('Kolkata')) {
     return 'kolkata'
@@ -174,9 +180,7 @@ export function calculateTripCost(
   const days = Math.floor(input.days)
   const nights = Math.max(0, days - 1)
   const destination =
-    rateData.destinations[
-      destinationKey as keyof typeof rateData.destinations
-    ]
+    rateData.destinations[destinationKey as keyof typeof rateData.destinations]
   const route = destination.routes[origin as keyof typeof destination.routes]
 
   if (!route) {
