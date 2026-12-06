@@ -6,7 +6,7 @@ A free-first multilingual travel-planning application for travellers and Chauras
 
 ### Phase 1 — local pricing data and deterministic cost engine
 - Editable JSON pricing data for Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman.
-- Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.
+- Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.\n- Kolkata-origin route distance, round-trip intercity fare and route toll placeholders for all eight seeded destinations.\n- Route + local sightseeing kilometres for origin-based car hire; Andaman is explicitly marked as not road-connected for origin car hire.\n- Adult, child, under-age child and senior counts; configurable reduced child food/hotel shares.\n- Vehicle, hotel category and season are selectable in the planner; season multipliers apply only to car and hotel lines.
 - Low–high arithmetic for intercity transport, local vehicle hire, driver allowance, night halt, hotel, food, activities, permits, toll/parking and contingency.
 - Per-person and per-day ranges, budget comparison, season multipliers and a visible placeholder warning.
 - Vitest unit tests run in CI.
