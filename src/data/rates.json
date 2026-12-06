@@ -7,7 +7,6 @@
     "childPolicy": {
       "childUnderAge": 5,
       "foodShare": 0.5,
-      "hotelShare": 1,
       "notice": "Under-age children receive reduced food share only. All travellers count as people for room calculation. Optional extra-bed charge is disabled by default. Numeric values remain PLACEHOLDER.",
       "extraBed": {
         "enabled": false,
@@ -17,7 +16,8 @@
         },
         "status": "PLACEHOLDER"
       }
-    }
+    },
+    "drivingKmPerDayLimit": 500
   },
   "seasonMultipliers": {
     "offSeason": {
@@ -524,5 +524,15 @@
         }
       }
     }
+  },
+  "costLineSeasonAdjusted": {
+    "intercity": false,
+    "car": true,
+    "hotel": true,
+    "extraBed": false,
+    "food": false,
+    "activities": false,
+    "permits": false,
+    "tollParking": false
   }
 }
