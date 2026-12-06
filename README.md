@@ -1,74 +1,59 @@
 # Travel Planner AI
 
-A free-first, multilingual travel-planning PWA starter for India and international travellers, with a future agency portal.
+A free-first multilingual travel-planning application for travellers and Chaurasia Enterprise. The project is being upgraded in small, build-verified phases.
 
-## Phase 1 status
+## Current delivery status
 
-- React + TypeScript + Vite scaffold
-- Responsive travel-planning UI
-- English, Bengali and Hindi UI language switcher
-- Interactive trip form and illustrative itinerary preview
-- Illustrative budget breakdown
-- No API keys, paid services or backend required to run this phase
+### Phase 1 — local pricing data and deterministic cost engine
+- Editable JSON pricing data for Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman.
+- Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.
+- Low–high arithmetic for intercity transport, local vehicle hire, driver allowance, night halt, hotel, food, activities, permits, toll/parking and contingency.
+- Per-person and per-day ranges, budget comparison, season multipliers and a visible placeholder warning.
+- Vitest unit tests run in CI.
 
-## Requirements
+**Important:** Every seeded numeric rate is a `PLACEHOLDER`, not a verified quote or market rate. Do not use these values for customer quotations until the agency replaces them with verified rates.
 
-- Node.js 20.19+ or 22.12+
-- npm
-- VS Code (recommended)
+## How to update rates
+
+Edit `src/data/rates.json`:
+
+1. Update `_meta.lastUpdated` to the date the agency verified the data (YYYY-MM-DD).
+2. Replace each vehicle's `dayRate`, `includedKmPerDay`, `extraKmRate`, `driverAllowancePerDay` and `nightHaltPerNight`.
+3. For each destination, update `dailyKm`, hotel low/high ranges for Budget/Standard/Premium, food, intercity transport, activities, permits and toll/parking.
+4. Update seasonal low/high multipliers for off-season, normal, summer, Puja, Christmas/New Year and monsoon.
+5. Keep low <= high, use INR, and record the source/verification date in your own rate-maintenance process.
+6. Run `npm test` and `npm run build` before committing.
+
+Rates are currently sample placeholders. A displayed estimate label and last-updated date are shown beside the cost preview.
 
 ## Run locally
+
+Requires Node.js 20.19+ or 22.12+ and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
-
-## Production build
+## Verify
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
 
-The build output is in `dist/`.
+## Deployment
 
-## GitHub setup
+GitHub Actions builds, runs unit tests and deploys `dist/` to GitHub Pages on pushes to `main`.
 
-1. Create a new empty repository named `travel-planner-ai` in your GitHub account.
-2. Extract this ZIP and open the `travel-planner-ai` folder in VS Code.
-3. Open the VS Code terminal and run:
+## Roadmap
 
-```bash
-git init
-git add .
-git commit -m "Phase 1: initial Travel Planner AI UI"
-git branch -M main
-git remote add origin https://github.com/YOUR-GITHUB-USERNAME/travel-planner-ai.git
-git push -u origin main
-```
+- Phase 2: destination-driven day-wise itinerary data; remove legacy destination-specific hard-coding.
+- Phase 3: secure server-side AI parsing and chat responses (no browser API keys).
+- Phase 4: lead capture, WhatsApp, call and PDF export.
+- Phase 5: PWA, offline support, accessibility and performance hardening.
 
-Replace `YOUR-GITHUB-USERNAME` with your GitHub username.
+## Security
 
-## Cloudflare Pages
-
-After pushing to GitHub, create a Cloudflare Pages project and connect this repository.
-
-- Framework preset: Vite
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Environment variables: none required for Phase 1
-
-## Planned next phases
-
-- Phase 2: Supabase authentication, profiles, database schema and RLS
-- Phase 3: AI trip generation through a server-side/edge function
-- Phase 4: destination, hotel, transport and map integrations
-- Phase 5: travel agency portal, enquiries and admin tools
-- Phase 6: PWA installability, testing and launch hardening
-
-## Important
-
-Phase 1 itinerary and budget figures are sample UI content, not live travel prices or confirmed availability. Do not publish real API secrets in frontend code or GitHub. Supabase service-role keys and AI provider keys must only be used server-side.
+No AI provider key is required in Phase 1. Never put provider secrets in frontend code or commit them to this repository. Future AI calls must be proxied through a server-side function with secrets stored as environment variables.
