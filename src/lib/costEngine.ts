@@ -1,4 +1,7 @@
 import rateData from '../data/rates.json'
+import demoAgencyARates from '../data/rates/demo-agency-a.json'
+import demoAgencyBRates from '../data/rates/demo-agency-b.json'
+import { agencies as agencyRegistry, isValidAgency, isRateOutdated, type Agency } from './agencyRegistry'
 
 export type Range = {
   low: number
@@ -59,15 +62,44 @@ export type CostEstimate = {
   budgetStatus: 'within' | 'tight' | 'over' | 'not-provided'
   rateStatus: 'PLACEHOLDER'
   lastUpdated: string
+  rateSource: string
+  rateUpdatedAt: string
+  ratesMayBeOutdated: boolean
+  confirmBeforeBooking: true
+  rateStatus: 'PLACEHOLDER' | 'AGENCY'
 }
 
 export type CostError = {
   error:
-    'origin-not-supported' | 'destination-not-found' | 'travel-mode-unavailable'
+    | 'origin-not-supported'
+    | 'destination-not-found'
+    | 'travel-mode-unavailable'
+    | 'agency-not-found'
+    | 'agency-invalid'
+    | 'agency-not-verified'
+    | 'agency-rate-not-found'
+    | 'agency-destination-not-found'
+    | 'agency-route-not-found'
   supportedOrigins: string[]
 }
 
 const meta = rateData._meta
+
+export type AgencyRateData = typeof rateData
+export type CostDataSources = {
+  marketRates: AgencyRateData
+  agencies: Agency[]
+  agencyRates: Record<string, AgencyRateData>
+}
+
+export const defaultCostDataSources: CostDataSources = {
+  marketRates: rateData,
+  agencies: agencyRegistry,
+  agencyRates: {
+    'demo-agency-a': demoAgencyARates,
+    'demo-agency-b': demoAgencyBRates,
+  },
+}
 const round = (value: number) => Math.round(value)
 
 const multiply = (range: Range, factor: number): Range => ({
@@ -149,7 +181,38 @@ export function applySeasonMultiplier(
 
 export function calculateTripCost(
   input: CostInput,
+  agencyId?: string,
+  sources: CostDataSources = defaultCostDataSources,
 ): CostEstimate | CostError | null {
+  let selectedRates = sources.marketRates
+  let rateSource = 'Market reference – placeholder'
+  let rateUpdatedAt = selectedRates._meta.lastUpdated
+  let ratesMayBeOutdated = isRateOutdated(rateUpdatedAt)
+
+  if (agencyId) {
+    const agency = sources.agencies.find((item) => item.id === agencyId)
+
+    if (!agency) {
+      return { error: 'agency-not-found', supportedOrigins: getSupportedOrigins() }
+    }
+    if (!isValidAgency(agency)) {
+      return { error: 'agency-invalid', supportedOrigins: getSupportedOrigins() }
+    }
+    if (!agency.verified) {
+      return { error: 'agency-not-verified', supportedOrigins: getSupportedOrigins() }
+    }
+
+    const agencyRates = sources.agencyRates[agencyId]
+    if (!agencyRates || agencyRates._meta.agencyId !== agencyId) {
+      return { error: 'agency-rate-not-found', supportedOrigins: getSupportedOrigins() }
+    }
+
+    selectedRates = agencyRates
+    rateUpdatedAt = selectedRates._meta.lastUpdated
+    rateSource = `${agency.name} · updated ${rateUpdatedAt}`
+    ratesMayBeOutdated = isRateOutdated(rateUpdatedAt)
+  }
+
   const origin = normalizeOrigin(input.origin)
 
   if (!origin) {
@@ -179,13 +242,15 @@ export function calculateTripCost(
 
   const days = Math.floor(input.days)
   const nights = Math.max(0, days - 1)
-  const destination =
-    rateData.destinations[destinationKey as keyof typeof rateData.destinations]
+  const destination = selectedRates.destinations[destinationKey as keyof typeof selectedRates.destinations]
+  if (!destination) {
+    return { error: agencyId ? 'agency-destination-not-found' : 'destination-not-found', supportedOrigins: getSupportedOrigins() }
+  }
   const route = destination.routes[origin as keyof typeof destination.routes]
 
   if (!route) {
     return {
-      error: 'origin-not-supported',
+      error: agencyId ? 'agency-route-not-found' : 'origin-not-supported',
       supportedOrigins: getSupportedOrigins(),
     }
   }
@@ -197,8 +262,8 @@ export function calculateTripCost(
     }
   }
 
-  const vehicle = rateData.vehicles[input.vehicle ?? 'innova']
-  const season = rateData.seasonMultipliers[input.season ?? 'normal']
+  const vehicle = selectedRates.vehicles[input.vehicle ?? 'innova']
+  const season = selectedRates.seasonMultipliers[input.season ?? 'normal']
   const youngChildren = Math.min(
     children,
     Math.max(0, Math.floor(input.youngChildren ?? 0)),
@@ -208,7 +273,7 @@ export function calculateTripCost(
     seniors +
     children -
     youngChildren +
-    youngChildren * meta.childPolicy.foodShare
+    youngChildren * selectedRates._meta.childPolicy.foodShare
   const rooms = Math.max(1, Math.ceil(travellers / 2))
 
   const routeKmRoundTrip =
@@ -265,7 +330,7 @@ export function calculateTripCost(
     {
       key: 'intercity',
       amount: intercity,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.intercity,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.intercity,
     },
     {
       key: 'car',
@@ -315,7 +380,7 @@ export function calculateTripCost(
   }
   const total = add(subtotal, buffer)
   const averageRouteKmPerDay = routeKmRoundTrip / days
-  const drivingLimit = meta.drivingKmPerDayLimit
+  const drivingLimit = selectedRates._meta.drivingKmPerDayLimit
   const minimumRouteDays = Math.ceil(routeKmRoundTrip / drivingLimit)
   const budgetStatus =
     input.budget === undefined
@@ -361,8 +426,12 @@ export function calculateTripCost(
       high: round(total.high / days),
     },
     budgetStatus,
-    rateStatus: 'PLACEHOLDER',
-    lastUpdated: meta.lastUpdated,
+    rateStatus: agencyId ? 'AGENCY' : 'PLACEHOLDER',
+    lastUpdated: rateUpdatedAt,
+    rateSource,
+    rateUpdatedAt,
+    ratesMayBeOutdated,
+    confirmBeforeBooking: true,
   }
 }
 

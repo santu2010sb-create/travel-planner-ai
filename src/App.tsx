@@ -1170,11 +1170,25 @@ function App() {
                 </h3>
               </div>
               <span className="estimate-label">
-                PLACEHOLDER · {rateMetadata.lastUpdated}
+                {costEstimate?.rateSource ?? `Market reference – placeholder · ${rateMetadata.lastUpdated}`}
               </span>
             </div>
             {costEstimate ? (
               <>
+                <p className="cost-estimate-warning">
+                  {costEstimate.ratesMayBeOutdated
+                    ? 'These rates may be outdated. Please reconfirm before booking.'
+                    : costEstimate.confirmBeforeBooking
+                      ? (lang === 'bn'
+                          ? 'বুকিংয়ের আগে নির্বাচিত rate source-এর সঙ্গে মূল্য নিশ্চিত করুন।'
+                          : lang === 'hi'
+                            ? 'बुकिंग से पहले चुने गए rate source से कीमत की पुष्टि करें।'
+                            : 'Confirm the final price with the selected rate source before booking.')
+                      : ''}
+                </p>
+                {costEstimate.ratesMayBeOutdated && (
+                  <p className="cost-estimate-warning">May be outdated · {costEstimate.rateUpdatedAt}</p>
+                )}
                 <p className="cost-estimate-warning">
                   {lang === 'bn'
                     ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।'

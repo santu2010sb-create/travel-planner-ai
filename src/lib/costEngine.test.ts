@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import rateData from '../data/rates.json'
 import {
+  agencies,
+  isRateOutdated,
+  isValidAgency,
+  type Agency,
+} from './agencyRegistry'
+import type { CostDataSources } from './costEngine'
+import {
   applySeasonMultiplier,
   calculateTripCost,
   getSupportedOrigins,
   normalizeDestination,
   normalizeOrigin,
+  defaultCostDataSources,
 } from './costEngine'
 
 const calc = (
@@ -279,5 +287,102 @@ describe('seasonal adjustment settings', () => {
     }
 
     expect(result.rateStatus).toBe('PLACEHOLDER')
+  })
+})
+
+describe('agency rate source selection', () => {
+  const verifiedAgency: Agency = {
+    id: 'verified-demo-test',
+    name: 'Verified Test Agency',
+    city: 'Test City',
+    phone: '+91-11111-11111',
+    whatsapp: '+91-11111-11111',
+    email: 'test@example.invalid',
+    destinationsServed: ['digha'],
+    vehicleTypes: ['sedan', 'innova'],
+    verified: true,
+    lastUpdated: '2026-12-06',
+  }
+  const agencyRates = {
+    ...rateData,
+    _meta: { ...rateData._meta, agencyId: 'verified-demo-test', lastUpdated: '2026-12-06' },
+  }
+  const sources: CostDataSources = {
+    ...defaultCostDataSources,
+    agencies: [verifiedAgency],
+    agencyRates: { 'verified-demo-test': agencyRates },
+  }
+
+  it('uses market reference when no agency is selected', () => {
+    const result = calc()
+    if (!result || 'error' in result) throw Error('estimate expected')
+    expect(result.rateSource).toBe('Market reference – placeholder')
+    expect(result.rateStatus).toBe('PLACEHOLDER')
+    expect(result.confirmBeforeBooking).toBe(true)
+  })
+
+  it('uses the selected verified agency rates', () => {
+    const result = calculateTripCost(
+      {
+        origin: 'Kolkata',
+        destination: 'Digha',
+        days: 3,
+        adults: 2,
+        travelMode: 'public-to-hub',
+      },
+      'verified-demo-test',
+      sources,
+    )
+    if (!result || 'error' in result) throw Error('agency estimate expected')
+    expect(result.rateSource).toBe('Verified Test Agency · updated 2026-12-06')
+    expect(result.rateStatus).toBe('AGENCY')
+  })
+
+  it('does not silently fall back when the selected agency has no route', () => {
+    const result = calculateTripCost(
+      {
+        origin: 'Kolkata',
+        destination: 'Darjeeling',
+        days: 3,
+        adults: 2,
+        travelMode: 'public-to-hub',
+      },
+      'verified-demo-test',
+      sources,
+    )
+    expect(result).toMatchObject({ error: 'agency-route-not-found' })
+  })
+
+  it('rejects unknown, unverified and malformed agencies', () => {
+    expect(calc()).not.toBeNull()
+    expect(calculateTripCost(
+      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      'missing-agency',
+      sources,
+    )).toMatchObject({ error: 'agency-not-found' })
+    expect(agencies.every((agency) => agency.sample && !agency.verified)).toBe(true)
+    expect(isValidAgency({ ...verifiedAgency, destinationsServed: ['unknown-place'] })).toBe(false)
+    expect(isValidAgency({ ...verifiedAgency, verified: 'yes' })).toBe(false)
+    expect(isValidAgency({ ...verifiedAgency, sample: true })).toBe(false)
+  })
+
+  it('warns when rates are more than 90 days old', () => {
+    expect(isRateOutdated('2026-01-01', new Date('2026-04-02T00:00:00Z'))).toBe(true)
+    expect(isRateOutdated('2026-03-01', new Date('2026-04-02T00:00:00Z'))).toBe(false)
+    const oldRates = {
+      ...agencyRates,
+      _meta: { ...agencyRates._meta, lastUpdated: '2026-01-01' },
+    }
+    const oldSources: CostDataSources = {
+      ...sources,
+      agencyRates: { 'verified-demo-test': oldRates },
+    }
+    const result = calculateTripCost(
+      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      'verified-demo-test',
+      oldSources,
+    )
+    if (!result || 'error' in result) throw Error('agency estimate expected')
+    expect(result.ratesMayBeOutdated).toBe(true)
   })
 })
