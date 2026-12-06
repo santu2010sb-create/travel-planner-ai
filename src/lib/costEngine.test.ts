@@ -385,25 +385,26 @@ describe('agency rate source selection', () => {
         sources,
       ),
     ).toMatchObject({ error: 'agency-not-found' })
+    expect(agencies.every((agency) => agency.sample && !agency.verified)).toBe(
+      true,
+    )
     expect(
-      agencies.every((agency) => agency.sample && !agency.verified),
-    ).toBe(true)
-    expect(
-      isValidAgency({ ...verifiedAgency, destinationsServed: ['unknown-place'] }),
+      isValidAgency({
+        ...verifiedAgency,
+        destinationsServed: ['unknown-place'],
+      }),
     ).toBe(false)
-    expect(
-      isValidAgency({ ...verifiedAgency, verified: 'yes' }),
-    ).toBe(false)
+    expect(isValidAgency({ ...verifiedAgency, verified: 'yes' })).toBe(false)
     expect(isValidAgency({ ...verifiedAgency, sample: true })).toBe(false)
   })
 
   it('warns when rates are more than 90 days old', () => {
-    expect(
-      isRateOutdated('2026-01-01', new Date('2026-04-02T00:00:00Z')),
-    ).toBe(true)
-    expect(
-      isRateOutdated('2026-03-01', new Date('2026-04-02T00:00:00Z')),
-    ).toBe(false)
+    expect(isRateOutdated('2026-01-01', new Date('2026-04-02T00:00:00Z'))).toBe(
+      true,
+    )
+    expect(isRateOutdated('2026-03-01', new Date('2026-04-02T00:00:00Z'))).toBe(
+      false,
+    )
     const oldRates = {
       ...agencyRates,
       _meta: { ...agencyRates._meta, lastUpdated: '2026-01-01' },

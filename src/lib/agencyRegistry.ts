@@ -70,9 +70,7 @@ export function isValidAgency(value: unknown): value is Agency {
   )
 }
 
-export function getAgenciesServingDestination(
-  destination: string,
-): Agency[] {
+export function getAgenciesServingDestination(destination: string): Agency[] {
   return agencies
     .filter(
       (agency) =>

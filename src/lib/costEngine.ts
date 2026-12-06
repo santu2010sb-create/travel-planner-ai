@@ -280,9 +280,7 @@ export function calculateTripCost(
 
   if (!route) {
     return {
-      error: agencyId
-        ? 'agency-route-not-found'
-        : 'origin-not-supported',
+      error: agencyId ? 'agency-route-not-found' : 'origin-not-supported',
       supportedOrigins: getSupportedOrigins(),
     }
   }

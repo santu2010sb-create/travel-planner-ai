@@ -1170,8 +1170,7 @@ function App() {
                 </h3>
               </div>
               <span className="estimate-label">
-                {costEstimate?.rateSource ??
-                  'Market reference – placeholder'}
+                {costEstimate?.rateSource ?? 'Market reference – placeholder'}
               </span>
             </div>
             {costEstimate ? (
@@ -1206,15 +1205,19 @@ function App() {
                   <span>{ct.total}</span>
                   <strong>
                     {formatINRRange(costEstimate.total)}
-                    {costEstimate.rateStatus === 'PLACEHOLDER' && ' · PLACEHOLDER'}
+                    {costEstimate.rateStatus === 'PLACEHOLDER' &&
+                      ' · PLACEHOLDER'}
                   </strong>
                 </div>
                 <div className="cost-estimate-lines">
                   {costEstimate.lines.map((line) => (
                     <div key={line.key}>
                       <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
-                      <b>{formatINRRange(line.amount)}
-                        {costEstimate.rateStatus === 'PLACEHOLDER' && ' · PLACEHOLDER'}</b>
+                      <b>
+                        {formatINRRange(line.amount)}
+                        {costEstimate.rateStatus === 'PLACEHOLDER' &&
+                          ' · PLACEHOLDER'}
+                      </b>
                     </div>
                   ))}
                   <div>
