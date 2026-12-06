@@ -1,85 +1,27 @@
-import { describe, expect, it } from 'vitest'
-import { calculateTripCost, normalizeDestination, normalizeOrigin } from './costEngine'
-
-describe('destination and origin aliases', () => {
-  it('normalizes supported destinations and Kolkata aliases', () => {
-    expect(normalizeDestination('Gangtok / Sikkim')).toBe('gangtok')
-    expect(normalizeDestination('Andaman Islands')).toBe('andaman')
-    expect(normalizeOrigin('Kolkata')).toBe('kolkata')
-    expect(normalizeOrigin('Calcutta')).toBe('kolkata')
-  })
-  it('rejects unsupported destinations and origins', () => {
-    expect(normalizeDestination('Moon')).toBeUndefined()
-    expect(normalizeOrigin('Delhi')).toBeUndefined()
-  })
+import {describe,expect,it} from 'vitest'
+import {calculateTripCost,normalizeDestination,normalizeOrigin,getSupportedOrigins} from './costEngine'
+const calc=(o:Partial<Parameters<typeof calculateTripCost>[0]>={})=>calculateTripCost({origin:'Kolkata',destination:'Digha',days:3,adults:2,travelMode:'public-to-hub',...o})
+describe('city validation',()=>{
+ it('supports Kolkata aliases',()=>{expect(normalizeOrigin('Calcutta')).toBe('kolkata');expect(getSupportedOrigins()).toEqual(['Kolkata']);expect(normalizeDestination('Gangtok / Sikkim')).toBe('gangtok')})
+ it('returns unsupported-origin error separately',()=>{expect(calc({origin:'Delhi'})).toMatchObject({error:'origin-not-supported',supportedOrigins:['Kolkata']})})
+ it('returns destination-not-found separately',()=>{expect(calc({destination:'Moon'})).toMatchObject({error:'destination-not-found'})})
+ it('rejects invalid duration and travellers',()=>{expect(calc({days:0})).toBeNull();expect(calc({adults:0})).toBeNull()})
 })
-
-describe('route-aware cost calculation', () => {
-  it('includes round-trip route distance plus local sightseeing km', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Darjeeling', days: 4, adults: 2, vehicle: 'innova' })!
-    expect(result.routeKmRoundTrip).toBe(1240)
-    expect(result.localSightseeingKm).toBe(280)
-    expect(result.totalKm).toBe(1520)
-    expect(result.extraKm).toBe(1120)
-  })
-  it('calculates intercity fare as a round trip for each traveller', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 2 })!
-    expect(result.lines.find(line => line.key === 'intercity')!.amount).toEqual({ low: 1000, high: 2800 })
-  })
-  it('adds route toll to local toll and parking', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Puri', days: 2, adults: 1 })!
-    expect(result.lines.find(line => line.key === 'tollParking')!.amount).toEqual({ low: 1000, high: 2400 })
-  })
-  it('does not calculate a road hire route for island transfers', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Andaman', days: 3, adults: 2 })!
-    expect(result.routeKmRoundTrip).toBe(0)
-    expect(result.lines.find(line => line.key === 'intercity')!.amount.low).toBeGreaterThan(0)
-  })
-  it('applies vehicle-specific included km and extra km', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 2, vehicle: 'sedan' })!
-    expect(result.totalKm).toBe(460)
-    expect(result.extraKm).toBe(260)
-    expect(result.lines.find(line => line.key === 'car')!.amount.low).toBe(2 * 2200 + 2 * 300 + 260 * 12 + 1 * 250)
-  })
+describe('exclusive travel modes',()=>{
+ it('whole-route car charges route distance and toll, no per-person intercity fare',()=>{const r=calc({travelMode:'car-from-origin'})!;if('error'in r)throw Error(r.error);expect(r.routeKmRoundTrip).toBe(370);expect(r.totalKm).toBe(505);expect(r.lines.find(x=>x.key==='intercity')!.amount).toEqual({low:0,high:0});expect(r.lines.find(x=>x.key==='tollParking')!.amount.low).toBe(550)})
+ it('public transfer charges round-trip fares and local car only, no route toll/km',()=>{const r=calc({travelMode:'public-to-hub'})!;if('error'in r)throw Error(r.error);expect(r.routeKmRoundTrip).toBe(0);expect(r.totalKm).toBe(135);expect(r.lines.find(x=>x.key==='intercity')!.amount).toEqual({low:1000,high:2800});expect(r.lines.find(x=>x.key==='tollParking')!.amount.low).toBe(300)})
+ it('blocks full-route car hire when route is not road applicable',()=>{expect(calc({destination:'Andaman',travelMode:'car-from-origin'})).toMatchObject({error:'travel-mode-unavailable'})})
+ it('calculates extra kilometres using local distance only in public mode',()=>{const r=calc({travelMode:'public-to-hub',days:2,vehicle:'sedan'})!;if('error'in r)throw Error(r.error);expect(r.totalKm).toBe(90);expect(r.extraKm).toBe(0)})
 })
-
-describe('traveller mix and child share', () => {
-  it('calculates room equivalents and reduced food share for a young child', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, children: 1, seniors: 1, youngChildren: 1 })!
-    expect(result.travellers).toBe(4)
-    expect(result.rooms).toBe(2)
-    expect(result.lines.find(line => line.key === 'food')!.amount.low).toBe(3.5 * 3 * 300)
-  })
-  it('applies reduced shares only to the configured under-age child count', () => {
-    const oneYoung = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 2, youngChildren: 1 })!
-    const allFull = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 2, youngChildren: 0 })!
-    expect(oneYoung.lines.find(line => line.key === 'food')!.amount.low).toBeLessThan(allFull.lines.find(line => line.key === 'food')!.amount.low)
-    expect(oneYoung.rooms).toBe(2)
-  })
+describe('rooms and child food share',()=>{
+ it('counts all travellers for two people per room',()=>{const r=calc({adults:2,children:1,seniors:1,youngChildren:1})!;if('error'in r)throw Error(r.error);expect(r.travellers).toBe(4);expect(r.rooms).toBe(2);expect(r.lines.find(x=>x.key==='food')!.amount.low).toBe(3.5*3*300)})
+ it('young child reduces food only, not rooms or hotel cost',()=>{const a=calc({adults:1,children:2,youngChildren:1})!,b=calc({adults:1,children:2,youngChildren:0})!;if('error'in a||'error'in b)throw Error('estimate expected');expect(a.rooms).toBe(2);expect(b.rooms).toBe(2);expect(a.lines.find(x=>x.key==='food')!.amount.low).toBeLessThan(b.lines.find(x=>x.key==='food')!.amount.low);expect(a.lines.find(x=>x.key==='hotel')!.amount).toEqual(b.lines.find(x=>x.key==='hotel')!.amount)})
+ it('has optional extra bed disabled by default',()=>{const r=calc({children:1,youngChildren:1})!;if('error'in r)throw Error(r.error);expect(r.lines.find(x=>x.key==='extraBed')!.amount).toEqual({low:0,high:0})})
 })
-
-describe('season multipliers', () => {
-  it('adjusts only hotel and car hire lines', () => {
-    const normal = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, season: 'normal' })!
-    const puja = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, season: 'puja' })!
-    for (const key of ['intercity', 'food', 'activities', 'permits', 'tollParking']) {
-      expect(puja.lines.find(line => line.key === key)!.amount).toEqual(normal.lines.find(line => line.key === key)!.amount)
-    }
-    expect(puja.lines.find(line => line.key === 'hotel')!.amount.low).toBeGreaterThan(normal.lines.find(line => line.key === 'hotel')!.amount.low)
-    expect(puja.lines.find(line => line.key === 'car')!.amount.low).toBeGreaterThan(normal.lines.find(line => line.key === 'car')!.amount.low)
-  })
+describe('route feasibility',()=>{
+ it('warns above 500 round-trip route km per day and flags insufficient days',()=>{const r=calc({destination:'Darjeeling',travelMode:'car-from-origin',days:2})!;if('error'in r)throw Error(r.error);expect(r.averageRouteKmPerDay).toBe(620);expect(r.feasibilityWarning).toBe(true);expect(r.daysTooFewForRoute).toBe(true)})
+ it('does not issue route-driving warning for public transfer mode',()=>{const r=calc({destination:'Darjeeling',travelMode:'public-to-hub',days:2})!;if('error'in r)throw Error(r.error);expect(r.feasibilityWarning).toBe(false);expect(r.daysTooFewForRoute).toBe(false)})
 })
-
-describe('input validation and budget', () => {
-  it('returns null for unsupported route or invalid travellers', () => {
-    expect(calculateTripCost({ origin: 'Delhi', destination: 'Puri', days: 3, adults: 2 })).toBeNull()
-    expect(calculateTripCost({ origin: 'Kolkata', destination: 'Puri', days: 0, adults: 2 })).toBeNull()
-    expect(calculateTripCost({ origin: 'Kolkata', destination: 'Puri', days: 3, adults: 0 })).toBeNull()
-  })
-  it('returns a low-high total and budget status', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Darjeeling', days: 5, adults: 4, vehicle: 'innova', budget: 40000 })!
-    expect(result.total.high).toBeGreaterThan(result.total.low)
-    expect(result.budgetStatus).toBe('over')
-    expect(result.rateStatus).toBe('PLACEHOLDER')
-  })
+describe('season and placeholder values',()=>{
+ it('adjusts only car and hotel lines and keeps all outputs PLACEHOLDER',()=>{const a=calc({travelMode:'car-from-origin',season:'normal'})!,b=calc({travelMode:'car-from-origin',season:'puja'})!;if('error'in a||'error'in b)throw Error('estimate expected');for(const k of ['intercity','food','activities','permits','tollParking'])expect(b.lines.find(x=>x.key===k)!.amount).toEqual(a.lines.find(x=>x.key===k)!.amount);expect(b.lines.find(x=>x.key==='hotel')!.amount.low).toBeGreaterThan(a.lines.find(x=>x.key==='hotel')!.amount.low);expect(b.rateStatus).toBe('PLACEHOLDER')})
 })
