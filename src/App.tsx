@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { calculateTripCost, formatINRRange, rateMetadata } from './lib/costEngine'
 import {
   ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Compass,
   Globe2, MapPin, Menu, Search, ShieldCheck, Sparkles,
@@ -224,6 +225,7 @@ function App() {
 
   const currency = useMemo(() => new Intl.NumberFormat(lang === 'en' ? 'en-IN' : lang === 'bn' ? 'bn-IN' : 'hi-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }), [lang])
   const update = (key: keyof Trip, value: string | number) => setTrip(current => ({ ...current, [key]: value }))
+  const costEstimate = useMemo(() => calculateTripCost({ destination: trip.destination, days: trip.days, travellers: trip.travellers, vehicle: 'innova', hotelCategory: 'standard', season: 'normal', budget: trip.budget }), [trip.destination, trip.days, trip.travellers, trip.budget])
 
   // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
@@ -299,6 +301,19 @@ function App() {
               <span className="secure-note"><ShieldCheck size={15}/> Your trip details stay yours</span>
               <button className="button button-primary" onClick={() => setShowPlan(true)}>{t.generate}<Sparkles size={16}/></button>
             </div>
+          </div>
+          <div className="cost-estimate-card" aria-live="polite">
+            <div className="cost-estimate-heading">
+              <div><div className="kicker">DETERMINISTIC COST PREVIEW</div><h3>{lang === 'bn' ? 'প্রাথমিক খরচের হিসাব' : lang === 'hi' ? 'प्रारंभिक लागत अनुमान' : 'Starter cost estimate'}</h3></div>
+              <span className="estimate-label">PLACEHOLDER · {rateMetadata.lastUpdated}</span>
+            </div>
+            {costEstimate ? <>
+              <p className="cost-estimate-warning">{lang === 'bn' ? 'নিচের সব অঙ্ক সম্পাদনাযোগ্য নমুনা রেট—যাচাইকৃত বাজারদর নয়। গ্রাহককে কোট দেওয়ার আগে rates.json-এ প্রকৃত রেট বসান।' : lang === 'hi' ? 'सभी राशि संपादन योग्य नमूना दरें हैं, सत्यापित बाजार दरें नहीं। ग्राहक को कोट देने से पहले rates.json में वास्तविक दरें भरें।' : 'All figures are editable sample placeholders, not verified market rates. Replace rates.json with your confirmed rates before quoting customers.'}</p>
+              <div className="cost-estimate-total"><span>{lang === 'bn' ? 'সম্ভাব্য মোট খরচ' : lang === 'hi' ? 'अनुमानित कुल लागत' : 'Estimated total range'}</span><strong>{formatINRRange(costEstimate.total)}</strong></div>
+              <div className="cost-estimate-lines">{costEstimate.lines.map(line => <div key={line.key}><span>{line.label}</span><b>{formatINRRange(line.amount)}</b></div>)}<div><span>Season-adjusted subtotal</span><b>{formatINRRange(costEstimate.subtotal)}</b></div><div><span>Contingency buffer (10–15%)</span><b>{formatINRRange(costEstimate.buffer)}</b></div></div>
+              <div className="cost-estimate-meta"><span>{costEstimate.rooms} rooms · {costEstimate.nights} nights · {costEstimate.vehicle} · approx. {costEstimate.totalKm} km</span><span>Per person: {formatINRRange(costEstimate.perPerson)} · Per day: {formatINRRange(costEstimate.perDay)}</span></div>
+              <p className="cost-estimate-budget">{costEstimate.budgetStatus === 'over' ? 'Budget likely insufficient on current placeholder assumptions.' : costEstimate.budgetStatus === 'tight' ? 'Budget is tight against the current placeholder range.' : 'Budget covers the current placeholder range.'} This is not a booking quote.</p>
+            </> : <p className="cost-estimate-warning">{lang === 'bn' ? 'এই গন্তব্যের জন্য এখনও rate data যোগ করা হয়নি।' : lang === 'hi' ? 'इस जगह के लिए अभी दर डेटा उपलब्ध नहीं है।' : 'No local rate data is available for this destination yet.'}</p>}
           </div>
         </section>
 
