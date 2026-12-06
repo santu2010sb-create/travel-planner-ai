@@ -1,6 +1,6 @@
 # Travel Planner AI
 
-A free-first multilingual travel-planning application for travellers and Chaurasia Enterprise. The project is being upgraded in small, build-verified phases.
+A free-first multilingual travel-planning application for travellers and the operator. The project is being upgraded in small, build-verified phases.
 
 ## Current delivery status
 
@@ -11,13 +11,13 @@ A free-first multilingual travel-planning application for travellers and Chauras
 - Per-person and per-day ranges, budget comparison, season multipliers and a visible placeholder warning.
 - Vitest unit tests run in CI.
 
-**Important:** Every seeded numeric rate is a `PLACEHOLDER`, not a verified quote or market rate. Do not use these values for customer quotations until the agency replaces them with verified rates.
+**Important:** Every seeded numeric rate is a `PLACEHOLDER`, not a verified quote or market rate. Do not use these values for customer quotations until the operator replaces them with verified rates.
 
-## How to update rates
+- Travel mode exclusively selects whole-route car hire OR public transport to a hub plus local car hire; the same journey is never charged both ways.\n- Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.\n- Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.\n- Driving feasibility warnings flag round-trip route averages above 500 km/day and insufficient route days.\n- Cost labels and messages are maintained separately in English, Bengali and Hindi.\n\n## How to update rates
 
 Edit `src/data/rates.json`:
 
-1. Update `_meta.lastUpdated` to the date the agency verified the data (YYYY-MM-DD).
+1. Update `_meta.lastUpdated` to the date the operator verified the data (YYYY-MM-DD).
 2. Replace each vehicle's `dayRate`, `includedKmPerDay`, `extraKmRate`, `driverAllowancePerDay` and `nightHaltPerNight`.
 3. For each destination, update `dailyKm`, hotel low/high ranges for Budget/Standard/Premium, food, intercity transport, activities, permits and toll/parking.
 4. Update seasonal low/high multipliers for off-season, normal, summer, Puja, Christmas/New Year and monsoon.
