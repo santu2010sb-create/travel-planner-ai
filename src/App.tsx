@@ -1170,43 +1170,49 @@ function App() {
                 </h3>
               </div>
               <span className="estimate-label">
-                {costEstimate?.rateSource ?? `Market reference – placeholder · ${rateMetadata.lastUpdated}`}
+                {costEstimate?.rateSource ??
+                  `Market reference – placeholder · ${rateMetadata.lastUpdated}`}
               </span>
             </div>
             {costEstimate ? (
               <>
                 <p className="cost-estimate-warning">
-                  {costEstimate.ratesMayBeOutdated
-                    ? 'These rates may be outdated. Please reconfirm before booking.'
-                    : costEstimate.confirmBeforeBooking
-                      ? (lang === 'bn'
-                          ? 'বুকিংয়ের আগে নির্বাচিত rate source-এর সঙ্গে মূল্য নিশ্চিত করুন।'
-                          : lang === 'hi'
-                            ? 'बुकिंग से पहले चुने गए rate source से कीमत की पुष्टि करें।'
-                            : 'Confirm the final price with the selected rate source before booking.')
-                      : ''}
+                  {lang === 'bn'
+                    ? 'বুকিংয়ের আগে নির্বাচিত rate source-এর সঙ্গে চূড়ান্ত মূল্য নিশ্চিত করুন।'
+                    : lang === 'hi'
+                      ? 'बुकिंग से पहले चुने गए rate source से अंतिम कीमत की पुष्टि करें।'
+                      : 'Confirm the final price with the selected rate source before booking.'}
                 </p>
                 {costEstimate.ratesMayBeOutdated && (
-                  <p className="cost-estimate-warning">May be outdated · {costEstimate.rateUpdatedAt}</p>
+                  <p className="cost-estimate-warning">
+                    {lang === 'bn'
+                      ? 'রেট ৯০ দিনের বেশি পুরনো হতে পারে।'
+                      : lang === 'hi'
+                        ? 'दरें 90 दिनों से अधिक पुरानी हो सकती हैं।'
+                        : 'Rates may be outdated (older than 90 days).'}{' '}
+                    · {costEstimate.rateUpdatedAt}
+                  </p>
                 )}
-                <p className="cost-estimate-warning">
-                  {lang === 'bn'
-                    ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।'
-                    : lang === 'hi'
-                      ? 'सभी आंकड़े PLACEHOLDER हैं—सत्यापित बाजार दरें नहीं।'
-                      : 'Every figure is a PLACEHOLDER, not a verified market rate.'}
-                </p>
+                {costEstimate.rateStatus === 'PLACEHOLDER' && (
+                  <p className="cost-estimate-warning">
+                    {lang === 'bn'
+                      ? 'সমস্ত অঙ্ক PLACEHOLDER—যাচাইকৃত বাজারদর নয়।'
+                      : lang === 'hi'
+                        ? 'सभी आंकड़े PLACEHOLDER हैं—सत्यापित बाजार दरें नहीं।'
+                        : 'Every figure is a PLACEHOLDER, not a verified market rate.'}
+                  </p>
+                )}
                 <div className="cost-estimate-total">
                   <span>{ct.total}</span>
                   <strong>
-                    {formatINRRange(costEstimate.total)} · PLACEHOLDER
+                    {formatINRRange(costEstimate.total)}{costEstimate.rateStatus === 'PLACEHOLDER' ? ' · PLACEHOLDER' : ''}
                   </strong>
                 </div>
                 <div className="cost-estimate-lines">
                   {costEstimate.lines.map((line) => (
                     <div key={line.key}>
                       <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
-                      <b>{formatINRRange(line.amount)} · PLACEHOLDER</b>
+                      <b>{formatINRRange(line.amount)}{costEstimate.rateStatus === 'PLACEHOLDER' ? ' · PLACEHOLDER' : ''}</b>
                     </div>
                   ))}
                   <div>

@@ -305,7 +305,12 @@ describe('agency rate source selection', () => {
   }
   const agencyRates = {
     ...rateData,
-    _meta: { ...rateData._meta, agencyId: 'verified-demo-test', lastUpdated: '2026-12-06' },
+    _meta: {
+      ...rateData._meta,
+      agencyId: 'verified-demo-test',
+      lastUpdated: '2026-12-06',
+    },
+    destinations: { digha: rateData.destinations.digha },
   }
   const sources: CostDataSources = {
     ...defaultCostDataSources,
@@ -355,20 +360,34 @@ describe('agency rate source selection', () => {
 
   it('rejects unknown, unverified and malformed agencies', () => {
     expect(calc()).not.toBeNull()
-    expect(calculateTripCost(
-      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
-      'missing-agency',
-      sources,
-    )).toMatchObject({ error: 'agency-not-found' })
+    expect(
+      calculateTripCost(
+        {
+          origin: 'Kolkata',
+          destination: 'Digha',
+          days: 3,
+          adults: 2,
+          travelMode: 'public-to-hub',
+        },
+        'missing-agency',
+        sources,
+      ),
+    ).toMatchObject({ error: 'agency-not-found' })
     expect(agencies.every((agency) => agency.sample && !agency.verified)).toBe(true)
-    expect(isValidAgency({ ...verifiedAgency, destinationsServed: ['unknown-place'] })).toBe(false)
+    expect(
+      isValidAgency({ ...verifiedAgency, destinationsServed: ['unknown-place'] }),
+    ).toBe(false)
     expect(isValidAgency({ ...verifiedAgency, verified: 'yes' })).toBe(false)
     expect(isValidAgency({ ...verifiedAgency, sample: true })).toBe(false)
   })
 
   it('warns when rates are more than 90 days old', () => {
-    expect(isRateOutdated('2026-01-01', new Date('2026-04-02T00:00:00Z'))).toBe(true)
-    expect(isRateOutdated('2026-03-01', new Date('2026-04-02T00:00:00Z'))).toBe(false)
+    expect(
+      isRateOutdated('2026-01-01', new Date('2026-04-02T00:00:00Z')),
+    ).toBe(true)
+    expect(
+      isRateOutdated('2026-03-01', new Date('2026-04-02T00:00:00Z')),
+    ).toBe(false)
     const oldRates = {
       ...agencyRates,
       _meta: { ...agencyRates._meta, lastUpdated: '2026-01-01' },
@@ -378,7 +397,13 @@ describe('agency rate source selection', () => {
       agencyRates: { 'verified-demo-test': oldRates },
     }
     const result = calculateTripCost(
-      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      {
+        origin: 'Kolkata',
+        destination: 'Digha',
+        days: 3,
+        adults: 2,
+        travelMode: 'public-to-hub',
+      },
       'verified-demo-test',
       oldSources,
     )

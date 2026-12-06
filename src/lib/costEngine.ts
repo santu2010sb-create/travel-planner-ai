@@ -1,7 +1,12 @@
 import rateData from '../data/rates.json'
 import demoAgencyARates from '../data/rates/demo-agency-a.json'
 import demoAgencyBRates from '../data/rates/demo-agency-b.json'
-import { agencies as agencyRegistry, isValidAgency, isRateOutdated, type Agency } from './agencyRegistry'
+import {
+  agencies as agencyRegistry,
+  isRateOutdated,
+  isValidAgency,
+  type Agency,
+} from './agencyRegistry'
 
 export type Range = {
   low: number
@@ -60,7 +65,6 @@ export type CostEstimate = {
   perPerson: Range
   perDay: Range
   budgetStatus: 'within' | 'tight' | 'over' | 'not-provided'
-  rateStatus: 'PLACEHOLDER'
   lastUpdated: string
   rateSource: string
   rateUpdatedAt: string
@@ -193,18 +197,30 @@ export function calculateTripCost(
     const agency = sources.agencies.find((item) => item.id === agencyId)
 
     if (!agency) {
-      return { error: 'agency-not-found', supportedOrigins: getSupportedOrigins() }
+      return {
+        error: 'agency-not-found',
+        supportedOrigins: getSupportedOrigins(),
+      }
     }
     if (!isValidAgency(agency)) {
-      return { error: 'agency-invalid', supportedOrigins: getSupportedOrigins() }
+      return {
+        error: 'agency-invalid',
+        supportedOrigins: getSupportedOrigins(),
+      }
     }
     if (!agency.verified) {
-      return { error: 'agency-not-verified', supportedOrigins: getSupportedOrigins() }
+      return {
+        error: 'agency-not-verified',
+        supportedOrigins: getSupportedOrigins(),
+      }
     }
 
     const agencyRates = sources.agencyRates[agencyId]
     if (!agencyRates || agencyRates._meta.agencyId !== agencyId) {
-      return { error: 'agency-rate-not-found', supportedOrigins: getSupportedOrigins() }
+      return {
+        error: 'agency-rate-not-found',
+        supportedOrigins: getSupportedOrigins(),
+      }
     }
 
     selectedRates = agencyRates
@@ -242,15 +258,21 @@ export function calculateTripCost(
 
   const days = Math.floor(input.days)
   const nights = Math.max(0, days - 1)
-  const destination = selectedRates.destinations[destinationKey as keyof typeof selectedRates.destinations]
+  const destination =
+    selectedRates.destinations[destinationKey as keyof typeof selectedRates.destinations]
   if (!destination) {
-    return { error: agencyId ? 'agency-destination-not-found' : 'destination-not-found', supportedOrigins: getSupportedOrigins() }
+    return {
+      error: agencyId ? 'agency-destination-not-found' : 'destination-not-found',
+      supportedOrigins: getSupportedOrigins(),
+    }
   }
   const route = destination.routes[origin as keyof typeof destination.routes]
 
   if (!route) {
     return {
-      error: agencyId ? 'agency-route-not-found' : 'origin-not-supported',
+      error: agencyId
+        ? 'agency-route-not-found'
+        : 'origin-not-supported',
       supportedOrigins: getSupportedOrigins(),
     }
   }
