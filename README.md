@@ -14,7 +14,14 @@ A free-first multilingual travel-planning application for travellers and the ope
 
 **Important:** Every seeded numeric rate is a `PLACEHOLDER`, not a verified quote or market rate. Do not use these values for customer quotations until the operator replaces them with verified rates.
 
-- Travel mode exclusively selects whole-route car hire OR public transport to a hub plus local car hire; the same journey is never charged both ways.\n- Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.\n- Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.\n- Driving feasibility warnings flag round-trip route averages above 500 km/day and insufficient route days.\n- Cost labels and messages are maintained separately in English, Bengali and Hindi.\n\n## How to update rates
+- Travel mode exclusively selects whole-route car hire OR public transport to a hub plus local car hire; the same journey is never charged both ways.\n- Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.\n- Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.\n- Driving feasibility warnings flag round-trip route averages above 500 km/day and insufficient route days.\n- Cost labels and messages are maintained separately in English, Bengali and Hindi.\n\n## Formatting and checks
+
+- Run `npm run format` to format the source files with Prettier.
+- The Prettier rules are stored in `.prettierrc.json`.
+- Configure the driving feasibility threshold with `_meta.drivingKmPerDayLimit` in `src/data/rates.json`.
+- Configure seasonal price adjustments per cost line with `costLineSeasonAdjusted`; intercity fares default to `false`.
+
+## How to update rates
 
 Edit `src/data/rates.json`:
 
