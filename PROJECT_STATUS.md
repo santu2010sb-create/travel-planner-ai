@@ -8,9 +8,9 @@
 - [x] Unit tests for aliases, invalid inputs, totals and vehicle differences.
 - [x] CI runs unit tests and production build before deployment.\n- [x] Kolkata → eight-destination route data, round-trip transport fares and route toll placeholders.\n- [x] Route round-trip + local km car calculation and included/extra km handling.\n- [x] Form controls for vehicle, hotel category, season and adult/child/senior mix.\n- [x] Configurable child age threshold and reduced shares for under-age child count.\n- [x] Seasonal multipliers restricted to car and hotel lines.
 
-**Critical limitation:** All seeded rate numbers are PLACEHOLDERS and must be replaced with agency-verified values. They are not market quotes and must not be used for customer bookings.
+**Critical limitation:** All seeded rate numbers are PLACEHOLDERS and must be replaced with operator-verified values. They are not market quotes and must not be used for customer bookings.
 
-## Not yet implemented
+- [x] Mutually exclusive travel modes, person-based room count, separate origin/destination validation, driving feasibility warnings and EN/BN/HI cost translations.\n\n## Not yet implemented
 
 - AI parsing/chat/server-side provider integration
 - Data-driven destination-specific itineraries for all destinations
