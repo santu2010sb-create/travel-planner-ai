@@ -1,0 +1,52 @@
+{
+  "agencies": [
+    {
+      "id": "demo-agency-a",
+      "name": "Demo Agency A",
+      "city": "Sample City",
+      "phone": "+91-00000-00000",
+      "whatsapp": "+91-00000-00000",
+      "email": "demo-a@example.invalid",
+      "destinationsServed": [
+        "darjeeling",
+        "kalimpong",
+        "gangtok",
+        "digha",
+        "puri",
+        "sundarbans",
+        "kashmir",
+        "andaman"
+      ],
+      "vehicleTypes": [
+        "sedan",
+        "innova",
+        "tempoTraveller"
+      ],
+      "verified": false,
+      "lastUpdated": "2026-12-06",
+      "sample": true,
+      "sampleLabel": "SAMPLE — FICTIONAL, NOT A REAL AGENCY"
+    },
+    {
+      "id": "demo-agency-b",
+      "name": "Demo Agency B",
+      "city": "Sample City",
+      "phone": "+91-00000-00001",
+      "whatsapp": "+91-00000-00001",
+      "email": "demo-b@example.invalid",
+      "destinationsServed": [
+        "digha",
+        "puri",
+        "sundarbans"
+      ],
+      "vehicleTypes": [
+        "sedan",
+        "innova"
+      ],
+      "verified": false,
+      "lastUpdated": "2026-12-06",
+      "sample": true,
+      "sampleLabel": "SAMPLE — FICTIONAL, NOT A REAL AGENCY"
+    }
+  ]
+}
