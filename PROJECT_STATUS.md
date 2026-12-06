@@ -1,26 +1,24 @@
-# Project Status — Phase 1
+# Project Status
 
-## Completed in starter scaffold
-- React + TypeScript + Vite project structure
-- Premium responsive landing page
-- English / Bengali / Hindi language switching
-- Interactive trip input form
-- Budget allocation preview that recalculates from the entered budget
-- Sample itinerary and trip preview modal
-- Git ignore, environment example and deployment notes
+## Phase 1 — implemented in this commit series
 
-## Not connected yet
-- Supabase authentication/database
-- Real AI model/API
-- Live hotel/flight/train availability
-- Live weather, routing and payment integrations
-- Agency login and admin permissions
+- [x] Editable destination and vehicle rate data in `src/data/rates.json`.
+- [x] Deterministic TypeScript cost engine with low/high totals, per-person/per-day values, buffer and budget status.
+- [x] Visible estimate disclaimer and last-updated date in the planner.
+- [x] Unit tests for aliases, invalid inputs, totals and vehicle differences.
+- [x] CI runs unit tests and production build before deployment.
 
-## Acceptance checks for local run
-1. `npm install` completes.
-2. `npm run dev` opens the app.
-3. Language selector changes UI language.
-4. Trip form edits destination, days, travellers and budget.
-5. Budget allocation updates when budget changes.
-6. Generate button opens the trip preview.
-7. `npm run build` completes without TypeScript errors.
+**Critical limitation:** All seeded rate numbers are PLACEHOLDERS and must be replaced with agency-verified values. They are not market quotes and must not be used for customer bookings.
+
+## Not yet implemented
+
+- AI parsing/chat/server-side provider integration
+- Data-driven destination-specific itineraries for all destinations
+- Verified live hotel/transport inventory or booking
+- Lead capture and agency contact actions
+- PDF export and real PWA/offline support
+- Authentication and agency dashboard
+
+## Verification
+
+Run `npm test` and `npm run build`. GitHub Pages deploys only after the Actions workflow passes.
