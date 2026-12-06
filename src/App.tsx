@@ -228,6 +228,7 @@ function App() {
     const next = { ...current, [key]: value }
     if (key === 'adults' || key === 'children' || key === 'seniors') {
       next.travellers = Number(next.adults) + Number(next.children) + Number(next.seniors)
+      next.youngChildren = Math.min(Number(next.children), Number(next.youngChildren))
     }
     return next
   })
