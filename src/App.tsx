@@ -331,10 +331,38 @@ function App() {
               <div className="proposal-sources"><b>Reference notes</b><p>2026 budget cost guide: Himalaya Hives. Route and transfer ranges: Rome2Rio / published route listings. Train options and live booking: IRCTC. Hotel and operator contacts: local business directory listings.</p></div>
             </div>
           })() : <div>
-            <div className="proposal-notice"><ShieldCheck size={17}/><span>{lang==='bn'?'আপনার বাজেট সর্বোচ্চ সীমা। দার্জিলিংয়ের এই নমুনা হিসাব অন্য গন্তব্যে প্রয়োগ করা হবে না।':'Your budget is a ceiling. This Darjeeling sample estimate is not applied to other destinations.'}</span></div>
-            <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {trip.destination}</span><span><b>Duration</b>{trip.days} days</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Budget ceiling</b>{currency.format(trip.budget)}</span></div></div>
-            <div className="proposal-section"><h3>2–7. Destination-specific plan</h3><p className="proposal-muted">A complete costed itinerary, date-specific fares, opening hours and local contacts require destination-specific research. No generic prices or invented contacts are shown for this destination.</p></div>
-          </div>}
+            {(() => {
+              const key = Object.keys(destinationGuides).find(name => name.toLowerCase() === trip.destination.trim().toLowerCase());
+              const guide = key ? destinationGuides[key] : null;
+              const city = key || trip.destination.trim();
+              const plans: Record<string, string[]> = {
+                Goa: ['Arrive, check in and explore Panaji / Fontainhas','North Goa: Fort Aguada, Candolim and nearby beaches','Old Goa heritage churches, local food and relaxed afternoon','South Goa beaches and a slower coastal day','Check out and return journey'],
+                Jaipur: ['Arrive, check in and explore the old city bazaars','Amber Fort and nearby heritage sites','City Palace, Jantar Mantar and Hawa Mahal area','Craft markets, local food and optional museum visit','Check out and return journey'],
+                Kerala: ['Arrive in Kochi, check in and explore Fort Kochi','Fort Kochi heritage walk and local cultural sights','Transfer towards Munnar / chosen hill region; scenic stops','Nature, tea country or backwater activity based on selected base','Return transfer and departure']
+              };
+              const dayNames = plans[city] || [];
+              const daysList = Array.from({length:trip.days},(_,i)=>dayNames[i] || (i===0?'Arrival, check-in and local orientation':i===trip.days-1?'Check-out and return journey':'Flexible local sightseeing, meals and rest'));
+              const money = (v:number) => currency.format(v);
+              const perPersonRanges: Record<string,[number,number]> = { Goa:[5000,6500], Kerala:[8000,18000] };
+              const range = perPersonRanges[city];
+              const low = range ? range[0]*trip.travellers : null;
+              const high = range ? range[1]*trip.travellers : null;
+              return <div>
+                <div className="proposal-notice"><ShieldCheck size={17}/><span>{guide ? 'A destination-specific starter proposal is provided. Published cost benchmarks are indicative; this is not a final total without travel dates, transport tickets and supplier quotations.' : 'A verified guide is not available for this destination yet. Attractions, fares and contacts are not invented.'}</span></div>
+                <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {city}</span><span><b>Duration</b>{trip.days} days / {Math.max(0,trip.days-1)} nights (subject to transport schedule)</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Budget ceiling</b>{money(trip.budget)}</span></div></div>
+                <div className="proposal-section"><h3>2. Budget estimate and cost structure</h3>
+                  {range ? <><p className="proposal-muted">Published broad budget benchmark for {city}: {money(range[0])}–{money(range[1])} per person. For {trip.travellers} travellers: {money(low!)}–{money(high!)}. Origin-to-destination tickets may be extra.</p><div className="proposal-total"><span>Budget ceiling</span><b>{money(trip.budget)}</b></div><p className="proposal-muted">{trip.budget < low! ? 'Your budget is below the lower published benchmark; reduce nights, choose shared transport, or increase the budget.' : trip.budget >= high! ? 'Your budget may cover the broad destination benchmark, but intercity travel and date-specific quotes still need checking.' : 'Your budget is within the broad benchmark range; choose low-cost stays and shared transport to control spend.'}</p></> : <p className="proposal-muted">Destination cost estimate requires travel dates and current hotel / transport quotations. No invented amounts are shown.</p>}
+                  <div className="proposal-costs">{['Intercity train / flight / bus tickets','Accommodation','Local transport and transfers','Meals and drinking water','Attractions and activities','Emergency reserve'].map(label=><div key={label}><span>{label}</span><b>Date / quote dependent</b></div>)}</div>
+                </div>
+                <div className="proposal-section"><h3>3. Day-wise itinerary</h3><div className="proposal-days">{daysList.map((name,i)=><div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{name}</strong><p>{guide ? (i===0?'Allow time for arrival, check-in, meals and rest. Confirm transfer time for the chosen arrival point.':i===trip.days-1?'Keep a buffer for check-out and the onward journey; verify departure schedules before fixing sightseeing.':guide.attractions+' Plan one area at a time, with meal and rest breaks; verify current opening hours and local transfers.') : 'Exact sights, distances, travel time and opening hours need destination-specific research.'}</p></div></div>)}</div></div>
+                <div className="proposal-section"><h3>4. Attractions and unique experiences</h3>{guide ? <div className="proposal-guide"><p>{guide.attractions}</p><p>{guide.experience}</p></div> : <p className="proposal-muted">Not yet verified for this destination.</p>}</div>
+                <div className="proposal-section"><h3>5. History, culture and local food</h3>{guide ? <div className="proposal-guide"><p><b>History:</b> {guide.history}</p><p><b>Culture:</b> {guide.culture}</p><p><b>Food:</b> {guide.food}</p></div> : <p className="proposal-muted">A researched destination guide is required before these details can be supplied.</p>}</div>
+                <div className="proposal-section"><h3>6. Hotels, local transport and contacts</h3><p className="proposal-muted">Choose a central, well-connected stay area close to your itinerary. Hotel names, phone numbers and car operators will only be listed after checking current business records and availability. Request written quotes covering taxes, inclusions, cancellation terms, vehicle type and driver allowance.</p></div>
+                <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><p className="proposal-muted">Confirm travel dates and arrival station / airport; compare fares; request at least two stay quotations; confirm local transfer costs and sightseeing inclusions; verify attraction opening days and entry fees; keep an emergency reserve. Your budget is a ceiling, not a spending target.</p></div>
+                <div className="proposal-sources"><b>Research references</b><p>{city==='Goa'?'TravelBudgetly 2026–27 Goa cost guide (indicative budget ranges).':city==='Kerala'?'Bajaj Markets Kerala trip cost guide (indicative market benchmarks).':city==='Jaipur'?'Rajasthan Tourism official Jaipur guide (attraction information and selected published timings / fees).':'Destination guide is not yet sourced.'} Verify live fares and rates before booking.</p></div>
+              </div>
+            })()}
+          </div>
           <div className="modal-actions"><button className="button button-outline" onClick={() => setShowPlan(false)}>{t.edit}</button><button className="button button-primary" onClick={() => setShowPlan(false)}>{t.close}<Check size={16}/></button></div>
         </section>
       </div>}
