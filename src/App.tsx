@@ -340,7 +340,7 @@ function App() {
             <div className="proposal-section"><h3>5. History, culture and local food</h3><p className="proposal-muted">A researched destination guide will be added here.</p></div>
             <div className="proposal-section"><h3>6. Hotels, transport and contacts</h3><p className="proposal-muted">Only verified hotel, operator and contact information will be shown after research.</p></div>
             <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><p className="proposal-muted">Your budget is a ceiling. The plan must be checked against your selected date, live transport fares, stay quotes and local transfer costs before claiming it is within budget.</p></div>
-          </div>
+          </div>}
           <div className="modal-actions"><button className="button button-outline" onClick={() => setShowPlan(false)}>{t.edit}</button><button className="button button-primary" onClick={() => setShowPlan(false)}>{t.close}<Check size={16}/></button></div>
         </section>
       </div>}
