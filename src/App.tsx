@@ -145,7 +145,7 @@ function App() {
   const [weather, setWeather] = useState<{ place: string; daily: { time: string[]; temperature_2m_max: number[]; temperature_2m_min: number[]; precipitation_probability_max?: number[]; weather_code?: number[] } } | null>(null)
   const [weatherStatus, setWeatherStatus] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'error'>('idle')
   const [coordinates, setCoordinates] = useState<{ lat: number; lon: number; name: string; country?: string } | null>(null)
-  const [geoStatus, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  const [, setGeoStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [lang, setLang] = useState<Lang>('en')
   const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, budget: 30000, style: 'Balanced' })
   const [showPlan, setShowPlan] = useState(false)
