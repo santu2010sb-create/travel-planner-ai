@@ -17,11 +17,7 @@
         "kashmir",
         "andaman"
       ],
-      "vehicleTypes": [
-        "sedan",
-        "innova",
-        "tempoTraveller"
-      ],
+      "vehicleTypes": ["sedan", "innova", "tempoTraveller"],
       "verified": false,
       "lastUpdated": "2026-12-06",
       "sample": true,
@@ -34,15 +30,8 @@
       "phone": "+91-00000-00001",
       "whatsapp": "+91-00000-00001",
       "email": "demo-b@example.invalid",
-      "destinationsServed": [
-        "digha",
-        "puri",
-        "sundarbans"
-      ],
-      "vehicleTypes": [
-        "sedan",
-        "innova"
-      ],
+      "destinationsServed": ["digha", "puri", "sundarbans"],
+      "vehicleTypes": ["sedan", "innova"],
       "verified": false,
       "lastUpdated": "2026-12-06",
       "sample": true,
