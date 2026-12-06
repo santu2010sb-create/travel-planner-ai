@@ -45,15 +45,16 @@ describe('route-aware cost calculation', () => {
 
 describe('traveller mix and child share', () => {
   it('calculates room equivalents and reduced food share for a young child', () => {
-    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, children: 1, seniors: 1, childAge: 4 })!
+    const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, children: 1, seniors: 1, youngChildren: 1 })!
     expect(result.travellers).toBe(4)
     expect(result.rooms).toBe(2)
     expect(result.lines.find(line => line.key === 'food')!.amount.low).toBe(3 * 3 * 300)
   })
-  it('charges a child at full share at or above configured age', () => {
-    const young = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 1, childAge: 4 })!
-    const older = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 1, childAge: 5 })!
-    expect(older.lines.find(line => line.key === 'food')!.amount.low).toBeGreaterThan(young.lines.find(line => line.key === 'food')!.amount.low)
+  it('applies reduced shares only to the configured under-age child count', () => {
+    const oneYoung = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 2, youngChildren: 1 })!
+    const allFull = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 2, youngChildren: 0 })!
+    expect(oneYoung.lines.find(line => line.key === 'food')!.amount.low).toBeLessThan(allFull.lines.find(line => line.key === 'food')!.amount.low)
+    expect(oneYoung.rooms).toBe(2)
   })
 })
 
