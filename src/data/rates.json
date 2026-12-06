@@ -3,29 +3,518 @@
     "status": "PLACEHOLDER",
     "currency": "INR",
     "lastUpdated": "2026-12-06",
-    "notice": "All numeric values are editable sample placeholders, not verified market rates. Replace before showing estimates to customers."
+    "notice": "All numeric values including route distances are editable PLACEHOLDER assumptions, not verified fares, road distances or market rates. Replace and verify before customer quotations.",
+    "childPolicy": {
+      "childUnderAge": 5,
+      "foodShare": 0.5,
+      "hotelShare": 0.5,
+      "notice": "Children younger than this age use the configured reduced shares; verify supplier policies."
+    }
   },
   "seasonMultipliers": {
-    "offSeason": { "low": 1, "high": 1 },
-    "normal": { "low": 1, "high": 1 },
-    "summer": { "low": 1.1, "high": 1.25 },
-    "puja": { "low": 1.2, "high": 1.45 },
-    "christmasNewYear": { "low": 1.25, "high": 1.6 },
-    "monsoon": { "low": 0.9, "high": 1.05 }
+    "offSeason": {
+      "low": 1,
+      "high": 1
+    },
+    "normal": {
+      "low": 1,
+      "high": 1
+    },
+    "summer": {
+      "low": 1.1,
+      "high": 1.25
+    },
+    "puja": {
+      "low": 1.2,
+      "high": 1.45
+    },
+    "christmasNewYear": {
+      "low": 1.25,
+      "high": 1.6
+    },
+    "monsoon": {
+      "low": 0.9,
+      "high": 1.05
+    }
   },
   "vehicles": {
-    "sedan": { "label": "Sedan", "dayRate": { "low": 2200, "high": 3000 }, "includedKmPerDay": 100, "extraKmRate": { "low": 12, "high": 16 }, "driverAllowancePerDay": { "low": 300, "high": 500 }, "nightHaltPerNight": { "low": 250, "high": 400 } },
-    "innova": { "label": "Innova / Ertiga", "dayRate": { "low": 3000, "high": 4200 }, "includedKmPerDay": 100, "extraKmRate": { "low": 16, "high": 22 }, "driverAllowancePerDay": { "low": 400, "high": 600 }, "nightHaltPerNight": { "low": 300, "high": 500 } },
-    "tempoTraveller": { "label": "Tempo Traveller", "dayRate": { "low": 5500, "high": 7500 }, "includedKmPerDay": 100, "extraKmRate": { "low": 24, "high": 32 }, "driverAllowancePerDay": { "low": 500, "high": 800 }, "nightHaltPerNight": { "low": 400, "high": 700 } }
+    "sedan": {
+      "label": "Sedan",
+      "dayRate": {
+        "low": 2200,
+        "high": 3000
+      },
+      "includedKmPerDay": 100,
+      "extraKmRate": {
+        "low": 12,
+        "high": 16
+      },
+      "driverAllowancePerDay": {
+        "low": 300,
+        "high": 500
+      },
+      "nightHaltPerNight": {
+        "low": 250,
+        "high": 400
+      }
+    },
+    "innova": {
+      "label": "Innova / Ertiga",
+      "dayRate": {
+        "low": 3000,
+        "high": 4200
+      },
+      "includedKmPerDay": 100,
+      "extraKmRate": {
+        "low": 16,
+        "high": 22
+      },
+      "driverAllowancePerDay": {
+        "low": 400,
+        "high": 600
+      },
+      "nightHaltPerNight": {
+        "low": 300,
+        "high": 500
+      }
+    },
+    "tempoTraveller": {
+      "label": "Tempo Traveller",
+      "dayRate": {
+        "low": 5500,
+        "high": 7500
+      },
+      "includedKmPerDay": 100,
+      "extraKmRate": {
+        "low": 24,
+        "high": 32
+      },
+      "driverAllowancePerDay": {
+        "low": 500,
+        "high": 800
+      },
+      "nightHaltPerNight": {
+        "low": 400,
+        "high": 700
+      }
+    }
   },
   "destinations": {
-    "darjeeling": { "label": "Darjeeling", "dailyKm": 70, "hotelPerRoomNight": { "budget": { "low": 1200, "high": 2200 }, "standard": { "low": 2200, "high": 4000 }, "premium": { "low": 4500, "high": 8000 } }, "foodPerPersonDay": { "low": 350, "high": 700 }, "intercityPerPerson": { "low": 1200, "high": 3000 }, "activitiesPerPerson": { "low": 300, "high": 900 }, "permitPerPerson": { "low": 0, "high": 200 }, "tollParkingPerDay": { "low": 200, "high": 600 } },
-    "kalimpong": { "label": "Kalimpong", "dailyKm": 65, "hotelPerRoomNight": { "budget": { "low": 1000, "high": 1900 }, "standard": { "low": 1900, "high": 3500 }, "premium": { "low": 4000, "high": 7500 } }, "foodPerPersonDay": { "low": 300, "high": 650 }, "intercityPerPerson": { "low": 1000, "high": 2600 }, "activitiesPerPerson": { "low": 250, "high": 800 }, "permitPerPerson": { "low": 0, "high": 200 }, "tollParkingPerDay": { "low": 150, "high": 500 } },
-    "gangtok": { "label": "Gangtok / Sikkim", "dailyKm": 75, "hotelPerRoomNight": { "budget": { "low": 1300, "high": 2400 }, "standard": { "low": 2400, "high": 4500 }, "premium": { "low": 5000, "high": 9000 } }, "foodPerPersonDay": { "low": 350, "high": 750 }, "intercityPerPerson": { "low": 1500, "high": 3500 }, "activitiesPerPerson": { "low": 400, "high": 1200 }, "permitPerPerson": { "low": 0, "high": 800 }, "tollParkingPerDay": { "low": 250, "high": 700 } },
-    "digha": { "label": "Digha", "dailyKm": 45, "hotelPerRoomNight": { "budget": { "low": 900, "high": 1700 }, "standard": { "low": 1700, "high": 3200 }, "premium": { "low": 3500, "high": 6500 } }, "foodPerPersonDay": { "low": 300, "high": 650 }, "intercityPerPerson": { "low": 500, "high": 1500 }, "activitiesPerPerson": { "low": 150, "high": 500 }, "permitPerPerson": { "low": 0, "high": 0 }, "tollParkingPerDay": { "low": 100, "high": 350 } },
-    "puri": { "label": "Puri", "dailyKm": 55, "hotelPerRoomNight": { "budget": { "low": 1000, "high": 1900 }, "standard": { "low": 2000, "high": 3800 }, "premium": { "low": 4200, "high": 8500 } }, "foodPerPersonDay": { "low": 350, "high": 750 }, "intercityPerPerson": { "low": 900, "high": 2500 }, "activitiesPerPerson": { "low": 250, "high": 800 }, "permitPerPerson": { "low": 0, "high": 100 }, "tollParkingPerDay": { "low": 150, "high": 500 } },
-    "sundarbans": { "label": "Sundarbans", "dailyKm": 35, "hotelPerRoomNight": { "budget": { "low": 1500, "high": 2500 }, "standard": { "low": 2500, "high": 4500 }, "premium": { "low": 5000, "high": 9000 } }, "foodPerPersonDay": { "low": 400, "high": 850 }, "intercityPerPerson": { "low": 600, "high": 1800 }, "activitiesPerPerson": { "low": 1200, "high": 2800 }, "permitPerPerson": { "low": 200, "high": 700 }, "tollParkingPerDay": { "low": 150, "high": 450 } },
-    "kashmir": { "label": "Kashmir", "dailyKm": 85, "hotelPerRoomNight": { "budget": { "low": 1800, "high": 3200 }, "standard": { "low": 3200, "high": 6000 }, "premium": { "low": 6500, "high": 12000 } }, "foodPerPersonDay": { "low": 450, "high": 900 }, "intercityPerPerson": { "low": 5000, "high": 11000 }, "activitiesPerPerson": { "low": 1000, "high": 3500 }, "permitPerPerson": { "low": 0, "high": 500 }, "tollParkingPerDay": { "low": 300, "high": 900 } },
-    "andaman": { "label": "Andaman Islands", "dailyKm": 45, "hotelPerRoomNight": { "budget": { "low": 1800, "high": 3200 }, "standard": { "low": 3500, "high": 6500 }, "premium": { "low": 7000, "high": 14000 } }, "foodPerPersonDay": { "low": 500, "high": 1000 }, "intercityPerPerson": { "low": 9000, "high": 18000 }, "activitiesPerPerson": { "low": 1800, "high": 5000 }, "permitPerPerson": { "low": 0, "high": 300 }, "tollParkingPerDay": { "low": 100, "high": 400 } }
+    "darjeeling": {
+      "label": "Darjeeling",
+      "dailyKm": 70,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1200,
+          "high": 2200
+        },
+        "standard": {
+          "low": 2200,
+          "high": 4000
+        },
+        "premium": {
+          "low": 4500,
+          "high": 8000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 700
+      },
+      "intercityPerPerson": {
+        "low": 1200,
+        "high": 3000
+      },
+      "activitiesPerPerson": {
+        "low": 300,
+        "high": 900
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 200,
+        "high": 600
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 620,
+          "intercityFarePerPersonOneWay": {
+            "low": 600,
+            "high": 1800
+          },
+          "roundTripToll": {
+            "low": 500,
+            "high": 1000
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "kalimpong": {
+      "label": "Kalimpong",
+      "dailyKm": 65,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1000,
+          "high": 1900
+        },
+        "standard": {
+          "low": 1900,
+          "high": 3500
+        },
+        "premium": {
+          "low": 4000,
+          "high": 7500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 1000,
+        "high": 2600
+      },
+      "activitiesPerPerson": {
+        "low": 250,
+        "high": 800
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 150,
+        "high": 500
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 570,
+          "intercityFarePerPersonOneWay": {
+            "low": 550,
+            "high": 1600
+          },
+          "roundTripToll": {
+            "low": 450,
+            "high": 900
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "gangtok": {
+      "label": "Gangtok / Sikkim",
+      "dailyKm": 75,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1300,
+          "high": 2400
+        },
+        "standard": {
+          "low": 2400,
+          "high": 4500
+        },
+        "premium": {
+          "low": 5000,
+          "high": 9000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 750
+      },
+      "intercityPerPerson": {
+        "low": 1500,
+        "high": 3500
+      },
+      "activitiesPerPerson": {
+        "low": 400,
+        "high": 1200
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 800
+      },
+      "tollParkingPerDay": {
+        "low": 250,
+        "high": 700
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 675,
+          "intercityFarePerPersonOneWay": {
+            "low": 700,
+            "high": 2000
+          },
+          "roundTripToll": {
+            "low": 650,
+            "high": 1300
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "digha": {
+      "label": "Digha",
+      "dailyKm": 45,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 900,
+          "high": 1700
+        },
+        "standard": {
+          "low": 1700,
+          "high": 3200
+        },
+        "premium": {
+          "low": 3500,
+          "high": 6500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 500,
+        "high": 1500
+      },
+      "activitiesPerPerson": {
+        "low": 150,
+        "high": 500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 350
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 185,
+          "intercityFarePerPersonOneWay": {
+            "low": 250,
+            "high": 700
+          },
+          "roundTripToll": {
+            "low": 250,
+            "high": 500
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "puri": {
+      "label": "Puri",
+      "dailyKm": 55,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1000,
+          "high": 1900
+        },
+        "standard": {
+          "low": 2000,
+          "high": 3800
+        },
+        "premium": {
+          "low": 4200,
+          "high": 8500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 750
+      },
+      "intercityPerPerson": {
+        "low": 900,
+        "high": 2500
+      },
+      "activitiesPerPerson": {
+        "low": 250,
+        "high": 800
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 100
+      },
+      "tollParkingPerDay": {
+        "low": 150,
+        "high": 500
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 500,
+          "intercityFarePerPersonOneWay": {
+            "low": 500,
+            "high": 1500
+          },
+          "roundTripToll": {
+            "low": 700,
+            "high": 1400
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "sundarbans": {
+      "label": "Sundarbans",
+      "dailyKm": 35,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1500,
+          "high": 2500
+        },
+        "standard": {
+          "low": 2500,
+          "high": 4500
+        },
+        "premium": {
+          "low": 5000,
+          "high": 9000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 400,
+        "high": 850
+      },
+      "intercityPerPerson": {
+        "low": 600,
+        "high": 1800
+      },
+      "activitiesPerPerson": {
+        "low": 1200,
+        "high": 2800
+      },
+      "permitPerPerson": {
+        "low": 200,
+        "high": 700
+      },
+      "tollParkingPerDay": {
+        "low": 150,
+        "high": 450
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 110,
+          "intercityFarePerPersonOneWay": {
+            "low": 300,
+            "high": 900
+          },
+          "roundTripToll": {
+            "low": 100,
+            "high": 300
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "kashmir": {
+      "label": "Kashmir",
+      "dailyKm": 85,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1800,
+          "high": 3200
+        },
+        "standard": {
+          "low": 3200,
+          "high": 6000
+        },
+        "premium": {
+          "low": 6500,
+          "high": 12000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 450,
+        "high": 900
+      },
+      "intercityPerPerson": {
+        "low": 5000,
+        "high": 11000
+      },
+      "activitiesPerPerson": {
+        "low": 1000,
+        "high": 3500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 500
+      },
+      "tollParkingPerDay": {
+        "low": 300,
+        "high": 900
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 2300,
+          "intercityFarePerPersonOneWay": {
+            "low": 4500,
+            "high": 10000
+          },
+          "roundTripToll": {
+            "low": 1800,
+            "high": 3500
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "andaman": {
+      "label": "Andaman Islands",
+      "dailyKm": 45,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1800,
+          "high": 3200
+        },
+        "standard": {
+          "low": 3500,
+          "high": 6500
+        },
+        "premium": {
+          "low": 7000,
+          "high": 14000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 500,
+        "high": 1000
+      },
+      "intercityPerPerson": {
+        "low": 9000,
+        "high": 18000
+      },
+      "activitiesPerPerson": {
+        "low": 1800,
+        "high": 5000
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 300
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 400
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 2200,
+          "intercityFarePerPersonOneWay": {
+            "low": 7000,
+            "high": 16000
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": false
+        }
+      }
+    }
   }
 }
