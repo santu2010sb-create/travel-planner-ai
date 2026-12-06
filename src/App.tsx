@@ -33,8 +33,8 @@ const copy = {
     footer: 'Thoughtful trips begin with a good plan.', footerSub: 'Travel Planner AI · Plan smarter. Travel better.',
     result: 'Your trip idea is ready', resultSub: 'Here is a starter plan based on your inputs. This preview uses illustrative suggestions.',
     close: 'Close preview', edit: 'Edit trip', request: 'Create another plan',
-    destinations: ['Darjeeling', 'Goa', 'Jaipur', 'Kerala'],
-    destinationDesc: ['Tea gardens & Himalayan views', 'Sunlit beaches & slow days', 'Palaces, colour & heritage', 'Backwaters & green escapes'],
+    destinations: ['Darjeeling', 'Goa', 'Jaipur', 'Kerala', 'Shimla', 'Manali', 'Gangtok', 'Shillong', 'Varanasi', 'Agra', 'Delhi', 'Udaipur', 'Amritsar', 'Andaman Islands', 'Bangkok', 'Singapore', 'Dubai', 'Kathmandu'],
+    destinationDesc: ['Tea gardens & Himalayan views', 'Sunlit beaches & slow days', 'Palaces, colour & heritage', 'Backwaters & green escapes', 'Colonial hill town', 'Mountain adventure', 'Himalayan monasteries', 'Waterfalls & living roots', 'Ghats & Ganga Aarti', 'Taj Mahal & Mughal heritage', 'Capital city & monuments', 'Lakes & royal palaces', 'Golden Temple & Punjabi food', 'Tropical island escapes', 'Street food & temples', 'Gardens & modern skyline', 'Desert city & landmarks', 'Himalayan culture'],
     currency: 'INR'
   },
   bn: {
@@ -61,8 +61,8 @@ const copy = {
     footer: 'ভালো ভ্রমণ শুরু হয় ভালো পরিকল্পনায়।', footerSub: 'Travel Planner AI · পরিকল্পনা সহজ, ভ্রমণ সুন্দর।',
     result: 'আপনার ভ্রমণের ধারণা তৈরি', resultSub: 'আপনার দেওয়া তথ্যের ভিত্তিতে একটি প্রাথমিক পরিকল্পনা।',
     close: 'বন্ধ করুন', edit: 'পরিবর্তন করুন', request: 'নতুন পরিকল্পনা',
-    destinations: ['দার্জিলিং', 'গোয়া', 'জয়পুর', 'কেরালা'],
-    destinationDesc: ['চা বাগান ও হিমালয়ের দৃশ্য', 'রোদেলা সমুদ্রসৈকত', 'প্রাসাদ, রং ও ঐতিহ্য', 'ব্যাকওয়াটার ও সবুজ প্রকৃতি'],
+    destinations: ['দার্জিলিং', 'গোয়া', 'জয়পুর', 'কেরালা', 'শিমলা', 'মানালি', 'গ্যাংটক', 'শিলং', 'বারাণসী', 'আগ্রা', 'দিল্লি', 'উদয়পুর', 'অমৃতসর', 'আন্দামান দ্বীপপুঞ্জ', 'ব্যাংকক', 'সিঙ্গাপুর', 'দুবাই', 'কাঠমান্ডু'],
+    destinationDesc: ['চা বাগান ও হিমালয়ের দৃশ্য', 'রোদেলা সমুদ্রসৈকত', 'প্রাসাদ ও ঐতিহ্য', 'ব্যাকওয়াটার ও সবুজ প্রকৃতি', 'ঔপনিবেশিক পাহাড়ি শহর', 'পাহাড়ি অ্যাডভেঞ্চার', 'হিমালয়ের মঠ', 'ঝরনা ও প্রাকৃতিক সেতু', 'ঘাট ও গঙ্গা আরতি', 'তাজমহল ও মুঘল ঐতিহ্য', 'রাজধানী ও ঐতিহাসিক স্থাপনা', 'হ্রদ ও রাজপ্রাসাদ', 'স্বর্ণমন্দির ও পাঞ্জাবি খাবার', 'উষ্ণমণ্ডলীয় দ্বীপ', 'স্ট্রিট ফুড ও মন্দির', 'উদ্যান ও আধুনিক শহর', 'মরুশহর ও দর্শনীয় স্থান', 'হিমালয় ও সংস্কৃতি'],
     currency: 'INR'
   },
   hi: {
@@ -89,8 +89,8 @@ const copy = {
     footer: 'अच्छी यात्रा की शुरुआत अच्छी योजना से।', footerSub: 'Travel Planner AI · बेहतर योजना, बेहतर सफर।',
     result: 'आपकी यात्रा का विचार तैयार', resultSub: 'आपकी जानकारी पर आधारित एक शुरुआती योजना।',
     close: 'बंद करें', edit: 'बदलें', request: 'नई योजना',
-    destinations: ['दार्जिलिंग', 'गोवा', 'जयपुर', 'केरल'],
-    destinationDesc: ['चाय बागान और हिमालयी नज़ारे', 'धूप वाले समुद्र तट', 'महल, रंग और विरासत', 'बैकवॉटर और हरियाली'],
+    destinations: ['दार्जिलिंग', 'गोवा', 'जयपुर', 'केरल', 'शिमला', 'मनाली', 'गंगटोक', 'शिलांग', 'वाराणसी', 'आगरा', 'दिल्ली', 'उदयपुर', 'अमृतसर', 'अंडमान द्वीप', 'बैंकॉक', 'सिंगापुर', 'दुबई', 'काठमांडू'],
+    destinationDesc: ['चाय बागान और हिमालयी नज़ारे', 'धूप वाले समुद्र तट', 'महल और विरासत', 'बैकवॉटर और हरियाली', 'औपनिवेशिक पहाड़ी शहर', 'पहाड़ी रोमांच', 'हिमालयी मठ', 'झरने और प्राकृतिक पुल', 'घाट और गंगा आरती', 'ताजमहल और मुगल विरासत', 'राजधानी और स्मारक', 'झीलें और शाही महल', 'स्वर्ण मंदिर और पंजाबी भोजन', 'उष्णकटिबंधीय द्वीप', 'स्ट्रीट फूड और मंदिर', 'बगीचे और आधुनिक शहर', 'रेगिस्तानी शहर और स्थल', 'हिमालयी संस्कृति'],
     currency: 'INR'
   }
 }
@@ -100,6 +100,20 @@ const places = [
   { name: 'Goa', country: 'India', image: 'photo-1512343879784-a960bf40e7f2', icon: Palmtree, tag: 'Beach days' },
   { name: 'Jaipur', country: 'Rajasthan, India', image: 'photo-1599661046827-dacff0c0f09a', icon: Compass, tag: 'Culture & heritage' },
   { name: 'Kerala', country: 'India', image: 'photo-1602216056096-3b40cc0c9944', icon: Palmtree, tag: 'Nature & backwaters' },
+  { name: 'Shimla', country: 'Himachal Pradesh, India', image: 'photo-1597074866923-dc0589150358', icon: Mountain, tag: 'Hill station' },
+  { name: 'Manali', country: 'Himachal Pradesh, India', image: 'photo-1626621341517-bbf3d9990a23', icon: Mountain, tag: 'Mountain adventure' },
+  { name: 'Gangtok', country: 'Sikkim, India', image: 'photo-1605649487212-47bdab064df7', icon: Mountain, tag: 'Himalayan views' },
+  { name: 'Shillong', country: 'Meghalaya, India', image: 'photo-1623059508780-5b9a9b1b5f6d', icon: Mountain, tag: 'Green escapes' },
+  { name: 'Varanasi', country: 'Uttar Pradesh, India', image: 'photo-1561361513-2d000a50f0dc', icon: Compass, tag: 'Spiritual heritage' },
+  { name: 'Agra', country: 'Uttar Pradesh, India', image: 'photo-1564507592333-c60657eea523', icon: Compass, tag: 'World heritage' },
+  { name: 'Delhi', country: 'India', image: 'photo-1587474260584-136574528ed5', icon: Compass, tag: 'Capital landmarks' },
+  { name: 'Udaipur', country: 'Rajasthan, India', image: 'photo-1599661046827-dacff0c0f09a', icon: Palmtree, tag: 'City of lakes' },
+  { name: 'Amritsar', country: 'Punjab, India', image: 'photo-1514222134-b57cbb8ce073', icon: Compass, tag: 'Culture & food' },
+  { name: 'Andaman Islands', country: 'India', image: 'photo-1582972236019-ea9f7c0a5e72', icon: Palmtree, tag: 'Island escape' },
+  { name: 'Bangkok', country: 'Thailand', image: 'photo-1508009603885-50cf7c579365', icon: Compass, tag: 'City & culture' },
+  { name: 'Singapore', country: 'Singapore', image: 'photo-1525625293386-3f8f99389edd', icon: Compass, tag: 'Modern city break' },
+  { name: 'Dubai', country: 'United Arab Emirates', image: 'photo-1512453979798-5ea266f8880c', icon: Compass, tag: 'Desert & skyline' },
+  { name: 'Kathmandu', country: 'Nepal', image: 'photo-1544735716-392fe2489ffa', icon: Mountain, tag: 'Himalayan culture' },
 ]
 
 
