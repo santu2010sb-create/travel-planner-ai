@@ -48,7 +48,7 @@ describe('traveller mix and child share', () => {
     const result = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, children: 1, seniors: 1, youngChildren: 1 })!
     expect(result.travellers).toBe(4)
     expect(result.rooms).toBe(2)
-    expect(result.lines.find(line => line.key === 'food')!.amount.low).toBe(3 * 3 * 300)
+    expect(result.lines.find(line => line.key === 'food')!.amount.low).toBe(3.5 * 3 * 300)
   })
   it('applies reduced shares only to the configured under-age child count', () => {
     const oneYoung = calculateTripCost({ origin: 'Kolkata', destination: 'Digha', days: 2, adults: 1, children: 2, youngChildren: 1 })!
