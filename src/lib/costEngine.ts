@@ -89,7 +89,13 @@ export type CostError = {
 
 const meta = rateData._meta
 
-export type AgencyRateData = typeof rateData
+export type AgencyRateData = Omit<typeof rateData, '_meta'> & {
+  _meta: typeof rateData._meta & {
+    agencyId?: string
+    sample?: boolean
+    verified?: boolean
+  }
+}
 export type CostDataSources = {
   marketRates: AgencyRateData
   agencies: Agency[]
@@ -259,10 +265,14 @@ export function calculateTripCost(
   const days = Math.floor(input.days)
   const nights = Math.max(0, days - 1)
   const destination =
-    selectedRates.destinations[destinationKey as keyof typeof selectedRates.destinations]
+    selectedRates.destinations[
+      destinationKey as keyof typeof selectedRates.destinations
+    ]
   if (!destination) {
     return {
-      error: agencyId ? 'agency-destination-not-found' : 'destination-not-found',
+      error: agencyId
+        ? 'agency-destination-not-found'
+        : 'destination-not-found',
       supportedOrigins: getSupportedOrigins(),
     }
   }

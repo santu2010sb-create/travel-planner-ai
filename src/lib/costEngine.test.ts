@@ -311,7 +311,7 @@ describe('agency rate source selection', () => {
       lastUpdated: '2026-12-06',
     },
     destinations: { digha: rateData.destinations.digha },
-  }
+  } as typeof rateData
   const sources: CostDataSources = {
     ...defaultCostDataSources,
     agencies: [verifiedAgency],
@@ -369,15 +369,31 @@ describe('agency rate source selection', () => {
           adults: 2,
           travelMode: 'public-to-hub',
         },
+        'demo-agency-a',
+      ),
+    ).toMatchObject({ error: 'agency-not-verified' })
+    expect(
+      calculateTripCost(
+        {
+          origin: 'Kolkata',
+          destination: 'Digha',
+          days: 3,
+          adults: 2,
+          travelMode: 'public-to-hub',
+        },
         'missing-agency',
         sources,
       ),
     ).toMatchObject({ error: 'agency-not-found' })
-    expect(agencies.every((agency) => agency.sample && !agency.verified)).toBe(true)
+    expect(
+      agencies.every((agency) => agency.sample && !agency.verified),
+    ).toBe(true)
     expect(
       isValidAgency({ ...verifiedAgency, destinationsServed: ['unknown-place'] }),
     ).toBe(false)
-    expect(isValidAgency({ ...verifiedAgency, verified: 'yes' })).toBe(false)
+    expect(
+      isValidAgency({ ...verifiedAgency, verified: 'yes' }),
+    ).toBe(false)
     expect(isValidAgency({ ...verifiedAgency, sample: true })).toBe(false)
   })
 
