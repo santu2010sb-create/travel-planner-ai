@@ -1,142 +1,45 @@
 import rateData from '../data/rates.json'
-
-export type Range = { low: number; high: number }
-export type VehicleKey = keyof typeof rateData.vehicles
-export type HotelCategory = 'budget' | 'standard' | 'premium'
-export type SeasonKey = keyof typeof rateData.seasonMultipliers
-export type CostInput = {
-  origin: string
-  destination: string
-  days: number
-  adults: number
-  children?: number
-  seniors?: number
-  youngChildren?: number
-  vehicle?: VehicleKey
-  hotelCategory?: HotelCategory
-  season?: SeasonKey
-  budget?: number
+export type Range={low:number;high:number}
+export type VehicleKey=keyof typeof rateData.vehicles
+export type HotelCategory='budget'|'standard'|'premium'
+export type SeasonKey=keyof typeof rateData.seasonMultipliers
+export type TravelMode='car-from-origin'|'public-to-hub'
+export type CostInput={origin:string;destination:string;days:number;adults:number;children?:number;youngChildren?:number;seniors?:number;travelMode:TravelMode;vehicle?:VehicleKey;hotelCategory?:HotelCategory;season?:SeasonKey;budget?:number}
+export type CostLine={key:string;amount:Range;seasonAdjusted:boolean}
+export type CostEstimate={origin:string;destination:string;travelMode:TravelMode;adults:number;children:number;seniors:number;travellers:number;rooms:number;nights:number;vehicle:string;totalKm:number;routeKmRoundTrip:number;localSightseeingKm:number;extraKm:number;averageRouteKmPerDay:number;minimumRouteDays:number;feasibilityWarning:boolean;daysTooFewForRoute:boolean;lines:CostLine[];subtotal:Range;buffer:Range;total:Range;perPerson:Range;perDay:Range;budgetStatus:'within'|'tight'|'over'|'not-provided';rateStatus:'PLACEHOLDER';lastUpdated:string}
+export type CostError={error:'origin-not-supported'|'destination-not-found'|'travel-mode-unavailable';supportedOrigins:string[]}
+const meta=rateData._meta
+const round=(v:number)=>Math.round(v)
+const mul=(r:Range,n:number):Range=>({low:round(r.low*n),high:round(r.high*n)})
+const add=(a:Range,b:Range):Range=>({low:a.low+b.low,high:a.high+b.high})
+const sum=(xs:Range[])=>xs.reduce(add,{low:0,high:0})
+export function normalizeDestination(v:string):string|undefined{const k=v.trim().toLowerCase().replace(/[^a-z]/g,'');const a:Record<string,string>={sikkim:'gangtok',gangtoksikkim:'gangtok',andamanislands:'andaman',sundarban:'sundarbans'};const n=a[k]??k;return Object.prototype.hasOwnProperty.call(rateData.destinations,n)?n:undefined}
+export function getSupportedOrigins():string[]{return Array.from(new Set(Object.keys(rateData.destinations).flatMap(k=>Object.keys(rateData.destinations[k as keyof typeof rateData.destinations].routes)))).map(k=>k==='kolkata'?'Kolkata':k)}
+export function normalizeOrigin(v:string):string|undefined{const k=v.trim().toLowerCase().replace(/[^a-z]/g,'');return k==='calcutta'&&getSupportedOrigins().includes('Kolkata')?'kolkata':getSupportedOrigins().some(x=>x.toLowerCase()===k)?k:undefined}
+export function calculateTripCost(input:CostInput):CostEstimate|CostError|null{
+ const origin=normalizeOrigin(input.origin);if(!origin)return{error:'origin-not-supported',supportedOrigins:getSupportedOrigins()}
+ const dest=normalizeDestination(input.destination);if(!dest)return{error:'destination-not-found',supportedOrigins:getSupportedOrigins()}
+ const adults=Math.max(0,Math.floor(input.adults)),children=Math.max(0,Math.floor(input.children??0)),seniors=Math.max(0,Math.floor(input.seniors??0)),travellers=adults+children+seniors
+ if(!Number.isFinite(input.days)||input.days<1||travellers<1)return null
+ const days=Math.floor(input.days),nights=Math.max(0,days-1),d=rateData.destinations[dest as keyof typeof rateData.destinations],route=d.routes[origin as keyof typeof d.routes]
+ if(!route)return{error:'origin-not-supported',supportedOrigins:getSupportedOrigins()}
+ if(input.travelMode==='car-from-origin'&&!route.carHireRouteApplicable)return{error:'travel-mode-unavailable',supportedOrigins:getSupportedOrigins()}
+ const vehicle=rateData.vehicles[input.vehicle??'innova'],season=rateData.seasonMultipliers[input.season??'normal'],young=Math.min(children,Math.max(0,Math.floor(input.youngChildren??0)))
+ const foodUnits=adults+seniors+children-young+young*meta.childPolicy.foodShare,rooms=Math.max(1,Math.ceil(travellers/2))
+ const routeKmRoundTrip=input.travelMode==='car-from-origin'?route.distanceKmOneWay*2:0,localSightseeingKm=d.dailyKm*days,totalKm=routeKmRoundTrip+localSightseeingKm
+ const included=vehicle.includedKmPerDay*days,extraKm=Math.max(0,totalKm-included),localExtra=Math.max(0,localSightseeingKm-included)
+ const car=input.travelMode==='car-from-origin'?sum([mul(vehicle.dayRate,days),mul(vehicle.driverAllowancePerDay,days),mul(vehicle.extraKmRate,extraKm),mul(vehicle.nightHaltPerNight,nights)]):sum([mul(vehicle.dayRate,days),mul(vehicle.driverAllowancePerDay,days),mul(vehicle.extraKmRate,localExtra),mul(vehicle.nightHaltPerNight,nights)])
+ const hotel=mul(d.hotelPerRoomNight[input.hotelCategory??'standard'],rooms*nights),food=mul(d.foodPerPersonDay,foodUnits*days)
+ const intercity=input.travelMode==='public-to-hub'?mul(route.intercityFarePerPersonOneWay,travellers*2):{low:0,high:0}
+ const activities=mul(d.activitiesPerPerson,travellers),permits=mul(d.permitPerPerson,travellers),localToll=mul(d.tollParkingPerDay,days)
+ const toll=input.travelMode==='car-from-origin'?add(localToll,route.roundTripToll):localToll
+ const bedPolicy=meta.childPolicy.extraBed,extraBed=bedPolicy?.enabled?mul(bedPolicy.perNight,young*nights):{low:0,high:0}
+ const lines:CostLine[]=[{key:'intercity',amount:intercity,seasonAdjusted:false},{key:'car',amount:car,seasonAdjusted:true},{key:'hotel',amount:hotel,seasonAdjusted:true},{key:'extraBed',amount:extraBed,seasonAdjusted:false},{key:'food',amount:food,seasonAdjusted:false},{key:'activities',amount:activities,seasonAdjusted:false},{key:'permits',amount:permits,seasonAdjusted:false},{key:'tollParking',amount:toll,seasonAdjusted:false}]
+ const adjusted=lines.map(x=>({...x,amount:x.seasonAdjusted?{low:round(x.amount.low*season.low),high:round(x.amount.high*season.high)}:x.amount}))
+ const subtotal=sum(adjusted.map(x=>x.amount)),buffer={low:round(subtotal.low*.1),high:round(subtotal.high*.15)},total=add(subtotal,buffer)
+ const averageRouteKmPerDay=routeKmRoundTrip/days,minimumRouteDays=Math.ceil(routeKmRoundTrip/500)
+ const budgetStatus=input.budget===undefined?'not-provided':total.low>input.budget?'over':total.high>input.budget?'tight':'within'
+ return{origin:input.origin,destination:d.label,travelMode:input.travelMode,adults,children,seniors,travellers,rooms,nights,vehicle:vehicle.label,totalKm,routeKmRoundTrip,localSightseeingKm,extraKm,averageRouteKmPerDay,minimumRouteDays,feasibilityWarning:input.travelMode==='car-from-origin'&&averageRouteKmPerDay>500,daysTooFewForRoute:input.travelMode==='car-from-origin'&&days<minimumRouteDays,lines:adjusted,subtotal,buffer,total,perPerson:{low:round(total.low/travellers),high:round(total.high/travellers)},perDay:{low:round(total.low/days),high:round(total.high/days)},budgetStatus,rateStatus:'PLACEHOLDER',lastUpdated:meta.lastUpdated}
 }
-export type CostLine = { key: string; label: string; amount: Range; seasonAdjusted: boolean }
-export type CostEstimate = {
-  origin: string
-  destination: string
-  adults: number
-  children: number
-  seniors: number
-  travellers: number
-  rooms: number
-  nights: number
-  vehicle: string
-  totalKm: number
-  routeKmRoundTrip: number
-  localSightseeingKm: number
-  extraKm: number
-  lines: CostLine[]
-  subtotal: Range
-  buffer: Range
-  total: Range
-  perPerson: Range
-  perDay: Range
-  budgetStatus: 'within' | 'tight' | 'over' | 'not-provided'
-  rateStatus: 'PLACEHOLDER'
-  lastUpdated: string
-}
-
-const meta = rateData._meta
-const round = (value: number) => Math.round(value)
-const multiply = (range: Range, factor: number): Range => ({ low: round(range.low * factor), high: round(range.high * factor) })
-const plus = (a: Range, b: Range): Range => ({ low: a.low + b.low, high: a.high + b.high })
-const sumRanges = (ranges: Range[]) => ranges.reduce(plus, { low: 0, high: 0 })
-
-export function normalizeDestination(value: string): string | undefined {
-  const key = value.trim().toLowerCase().replace(/[^a-z]/g, '')
-  const aliases: Record<string, string> = { sikkim: 'gangtok', gangtoksikkim: 'gangtok', andamanislands: 'andaman', sundarban: 'sundarbans' }
-  const normalized = aliases[key] ?? key
-  return Object.prototype.hasOwnProperty.call(rateData.destinations, normalized) ? normalized : undefined
-}
-
-export function normalizeOrigin(value: string): string | undefined {
-  const key = value.trim().toLowerCase().replace(/[^a-z]/g, '')
-  return key === 'kolkata' || key === 'calcutta' ? 'kolkata' : undefined
-}
-
-export function calculateTripCost(input: CostInput): CostEstimate | null {
-  const destinationKey = normalizeDestination(input.destination)
-  const originKey = normalizeOrigin(input.origin)
-  const adults = Math.max(0, Math.floor(input.adults))
-  const children = Math.max(0, Math.floor(input.children ?? 0))
-  const seniors = Math.max(0, Math.floor(input.seniors ?? 0))
-  const travellers = adults + children + seniors
-  if (!destinationKey || !originKey || !Number.isFinite(input.days) || !Number.isFinite(travellers) || input.days < 1 || travellers < 1) return null
-
-  const days = Math.floor(input.days)
-  const nights = Math.max(0, days - 1)
-  const destination = rateData.destinations[destinationKey as keyof typeof rateData.destinations]
-  const route = destination.routes[originKey as keyof typeof destination.routes]
-  if (!route) return null
-  const vehicleKey = input.vehicle ?? 'innova'
-  const vehicle = rateData.vehicles[vehicleKey]
-  const hotelCategory = input.hotelCategory ?? 'standard'
-  const seasonKey = input.season ?? 'normal'
-  const season = rateData.seasonMultipliers[seasonKey]
-  const childPolicy = meta.childPolicy
-  const youngChildren = Math.min(children, Math.max(0, Math.floor(input.youngChildren ?? 0)))
-  const otherChildren = children - youngChildren
-  const foodUnits = adults + seniors + otherChildren + youngChildren * childPolicy.foodShare
-  const hotelUnits = adults + seniors + otherChildren + youngChildren * childPolicy.hotelShare
-  const rooms = Math.max(1, Math.ceil(hotelUnits / 2))
-
-  const routeKmRoundTrip = route.carHireRouteApplicable ? route.distanceKmOneWay * 2 : 0
-  const localSightseeingKm = destination.dailyKm * days
-  const totalKm = routeKmRoundTrip + localSightseeingKm
-  const includedKm = vehicle.includedKmPerDay * days
-  const extraKm = Math.max(0, totalKm - includedKm)
-  const vehicleBase = multiply(vehicle.dayRate, days)
-  const driver = multiply(vehicle.driverAllowancePerDay, days)
-  const extraKmCost = multiply(vehicle.extraKmRate, extraKm)
-  const nightHalt = multiply(vehicle.nightHaltPerNight, nights)
-  const car = sumRanges([vehicleBase, driver, extraKmCost, nightHalt])
-  const hotelBase = multiply(destination.hotelPerRoomNight[hotelCategory], rooms * nights)
-  const food = multiply(destination.foodPerPersonDay, foodUnits * days)
-  const intercity = multiply(route.intercityFarePerPersonOneWay, travellers * 2)
-  const activities = multiply(destination.activitiesPerPerson, travellers)
-  const permits = multiply(destination.permitPerPerson, travellers)
-  const localTollParking = multiply(destination.tollParkingPerDay, days)
-  const tollParking = plus(localTollParking, route.roundTripToll)
-
-  const lines: CostLine[] = [
-    { key: 'intercity', label: 'Intercity transport (round trip, per-person fare)', amount: intercity, seasonAdjusted: false },
-    { key: 'car', label: vehicle.label + ' hire incl. route + local km, driver allowance and night halt', amount: car, seasonAdjusted: true },
-    { key: 'hotel', label: 'Stay (' + rooms + ' rooms × ' + nights + ' nights)', amount: hotelBase, seasonAdjusted: true },
-    { key: 'food', label: 'Food and refreshments (' + foodUnits + ' adult-equivalent shares)', amount: food, seasonAdjusted: false },
-    { key: 'activities', label: 'Entry tickets and activities', amount: activities, seasonAdjusted: false },
-    { key: 'permits', label: 'Permits / local fees', amount: permits, seasonAdjusted: false },
-    { key: 'tollParking', label: 'Round-trip route toll + local toll and parking', amount: tollParking, seasonAdjusted: false },
-  ]
-  const adjustedLines = lines.map(line => ({
-    ...line,
-    amount: line.seasonAdjusted
-      ? { low: round(line.amount.low * season.low), high: round(line.amount.high * season.high) }
-      : line.amount,
-  }))
-  const subtotal = sumRanges(adjustedLines.map(line => line.amount))
-  const buffer = { low: round(subtotal.low * 0.10), high: round(subtotal.high * 0.15) }
-  const total = plus(subtotal, buffer)
-  const budgetStatus = input.budget === undefined ? 'not-provided' : total.low > input.budget ? 'over' : total.high > input.budget ? 'tight' : 'within'
-
-  return {
-    origin: input.origin, destination: destination.label, adults, children, seniors, travellers,
-    rooms, nights, vehicle: vehicle.label, totalKm, routeKmRoundTrip, localSightseeingKm, extraKm,
-    lines: adjustedLines, subtotal, buffer, total,
-    perPerson: { low: round(total.low / travellers), high: round(total.high / travellers) },
-    perDay: { low: round(total.low / days), high: round(total.high / days) },
-    budgetStatus, rateStatus: 'PLACEHOLDER', lastUpdated: meta.lastUpdated,
-  }
-}
-
-export const formatINRRange = (range: Range) => {
-  const format = (value: number) => '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(value)
-  return format(range.low) + ' – ' + format(range.high)
-}
-export const rateMetadata = { ...meta }
+export const formatINRRange=(r:Range)=>'₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(r.low)+' – ₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(r.high)
+export const rateMetadata={...meta}
