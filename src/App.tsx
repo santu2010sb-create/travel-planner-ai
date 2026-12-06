@@ -143,13 +143,18 @@ function App() {
   const currency = useMemo(() => new Intl.NumberFormat(lang === 'en' ? 'en-IN' : lang === 'bn' ? 'bn-IN' : 'hi-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }), [lang])
   const update = (key: keyof Trip, value: string | number) => setTrip(current => ({ ...current, [key]: value }))
 
+  // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
     { label: t.transport, amount: Math.round(trip.budget * .30), icon: TrainFront },
-    { label: t.stay, amount: Math.round(trip.budget * .34), icon: Hotel },
+    { label: t.stay, amount: Math.round(trip.budget * .32), icon: Hotel },
     { label: t.food, amount: Math.round(trip.budget * .15), icon: Wallet },
-    { label: t.activities, amount: Math.round(trip.budget * .14), icon: Compass },
-    { label: t.buffer, amount: Math.round(trip.budget * .07), icon: ShieldCheck },
+    { label: t.activities, amount: Math.round(trip.budget * .13), icon: Compass },
+    { label: t.buffer, amount: trip.budget - Math.round(trip.budget * .90), icon: ShieldCheck },
   ]
+  const reserveBudget = Math.max(0, trip.budget - Math.round(trip.budget * .90))
+  const usableBudget = Math.max(0, trip.budget - reserveBudget)
+  const perPersonBudget = trip.travellers > 0 ? trip.budget / trip.travellers : trip.budget
+  const perDayBudget = trip.days > 0 ? trip.budget / trip.days : trip.budget
 
   return (
     <div className="app-shell">
@@ -278,7 +283,7 @@ function App() {
 
         <section className="budget-section section-wrap">
           <div className="budget-card">
-            <div className="budget-copy"><div className="kicker"><Wallet size={14}/> PLAN WITH CLARITY</div><h2>{t.estimated}</h2><p>Build a trip that feels right for you, with a clear view of where your budget could go.</p><strong className="budget-total">{currency.format(trip.budget)}</strong><small>Sample allocation · editable in the trip builder</small></div>
+            <div className="budget-copy"><div className="kicker"><Wallet size={14}/> PLAN WITH CLARITY</div><h2>{t.estimated}</h2><p>Build a trip that feels right for you, with a clear view of where your budget could go.</p><strong className="budget-total">{currency.format(trip.budget)}</strong><small>Illustrative budget envelope · not market prices</small></div>
             <div className="budget-breakdown">
               {budgetRows.map(row => <div className="budget-row" key={row.label}><div className="budget-label"><span><row.icon size={16}/>{row.label}</span><b>{currency.format(row.amount)}</b></div><div className="bar-track"><i style={{ width: `${trip.budget ? row.amount / trip.budget * 100 : 0}%` }}/></div></div>)}
             </div>
@@ -339,7 +344,7 @@ function App() {
             <div className="proposal-section"><h3>4. Attractions and unique experiences</h3><p className="proposal-muted">Destination-specific research required; unverified details are not displayed.</p></div>
             <div className="proposal-section"><h3>5. History, culture and local food</h3><p className="proposal-muted">A researched destination guide will be added here.</p></div>
             <div className="proposal-section"><h3>6. Hotels, transport and contacts</h3><p className="proposal-muted">Only verified hotel, operator and contact information will be shown after research.</p></div>
-            <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><p className="proposal-muted">Your budget is a ceiling. The plan must be checked against your selected date, live transport fares, stay quotes and local transfer costs before claiming it is within budget.</p></div>
+            <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><div className="proposal-facts"><span><b>Budget per traveller</b>{currency.format(perPersonBudget)}</span><span><b>Average budget per day</b>{currency.format(perDayBudget)}</span><span><b>Suggested emergency reserve (10%)</b>{currency.format(reserveBudget)}</span><span><b>Core trip spending limit</b>{currency.format(usableBudget)}</span></div><p className="proposal-muted">Your total budget is a hard ceiling, not a spending target. Keep the reserve aside first; plan transport, stay, food and activities within the remaining amount. A confirmed surplus or shortfall cannot be calculated until date-specific transport fares and accommodation/local-transport quotes are researched. Do not book based on these planning limits alone.</p><p className="proposal-muted">Before booking: confirm travel date and live fares, obtain written hotel quotes including taxes, verify transfer rates and luggage terms, check attraction opening days/permits, and retain the emergency reserve.</p></div>
           </div>}
           <div className="modal-actions"><button className="button button-outline" onClick={() => setShowPlan(false)}>{t.edit}</button><button className="button button-primary" onClick={() => setShowPlan(false)}>{t.close}<Check size={16}/></button></div>
         </section>
