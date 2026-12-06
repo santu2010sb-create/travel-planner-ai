@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Compass,
   Globe2, MapPin, Menu, Search, ShieldCheck, Sparkles,
@@ -134,12 +134,39 @@ const destinationGuides: Record<string, { history: string; culture: string; food
   }
 }
 
+type DestinationResearch = { title: string; extract: string; url: string; description?: string }
+
 function App() {
+  const [research, setResearch] = useState<DestinationResearch | null>(null)
+  const [researchStatus, setResearchStatus] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'error'>('idle')
   const [lang, setLang] = useState<Lang>('en')
   const [trip, setTrip] = useState<Trip>({ origin: 'Kolkata', destination: 'Darjeeling', startDate: '', days: 5, travellers: 2, budget: 30000, style: 'Balanced' })
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
+
+  // Free, keyless destination research from Wikipedia's public REST summary API.
+  // This provides sourced background, not live fares, inventory or booking availability.
+  useEffect(() => {
+    const destination = trip.destination.trim()
+    if (!destination) { setResearch(null); setResearchStatus('idle'); return }
+    const controller = new AbortController()
+    setResearch(null)
+    setResearchStatus('loading')
+    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(destination.replace(/ /g, '_'))}`, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Destination page not found')
+        return response.json()
+      })
+      .then(data => {
+        if (data?.extract && data?.content_urls?.desktop?.page) {
+          setResearch({ title: data.title || destination, extract: data.extract, url: data.content_urls.desktop.page, description: data.description })
+          setResearchStatus('ready')
+        } else { setResearchStatus('missing') }
+      })
+      .catch(error => { if (error.name !== 'AbortError') setResearchStatus('error') })
+    return () => controller.abort()
+  }, [trip.destination])
   const currency = useMemo(() => new Intl.NumberFormat(lang === 'en' ? 'en-IN' : lang === 'bn' ? 'bn-IN' : 'hi-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }), [lang])
   const update = (key: keyof Trip, value: string | number) => setTrip(current => ({ ...current, [key]: value }))
 
@@ -340,9 +367,9 @@ function App() {
             <div className="proposal-section"><h3>1. Trip summary</h3><div className="proposal-facts"><span><b>Route</b>{trip.origin} → {trip.destination}</span><span><b>Duration</b>{trip.days} days / {Math.max(0,trip.days-1)} nights</span><span><b>Travellers</b>{trip.travellers}</span><span><b>Departure date</b>{trip.startDate || 'Not selected'}</span><span><b>Budget ceiling</b>{currency.format(trip.budget)}</span></div></div>
             <div className="proposal-section"><h3>2. Budget breakdown</h3><div className="proposal-costs">{['Intercity train / flight / bus','Hotel or homestay','Local transport and transfers','Food and refreshments','Entry fees and activities','Emergency reserve'].map(label=><div key={label}><span>{label}</span><b>{lang==='bn'?'তারিখ ও কোটেশন অনুযায়ী যাচাই হবে':'Date-specific quote required'}</b></div>)}</div></div>
             <div className="proposal-section"><h3>3. Day-wise itinerary</h3><div className="proposal-days">{Array.from({length:trip.days},(_,i)=><div className="proposal-day" key={i}><b>Day {i+1}</b><div><strong>{i===0?'Arrival, check-in and local orientation':i===trip.days-1?'Check-out and return journey':'Destination sightseeing, meals and rest'}</strong><p>{lang==='bn'?'নির্দিষ্ট দর্শনীয় স্থান, দূরত্ব, যাত্রার সময় ও খোলার সময় নির্ভরযোগ্য উৎস থেকে যাচাই করে যোগ করা হবে।':'Attractions, distances, travel times and opening hours will be added after checking reliable destination sources.'}</p></div></div>)}</div></div>
-            <div className="proposal-section"><h3>4. Attractions and unique experiences</h3>{destinationGuides[trip.destination.trim()] ? <div className="proposal-guide"><p><b>Attractions:</b> {destinationGuides[trip.destination.trim()].attractions}</p><p><b>Unique experiences:</b> {destinationGuides[trip.destination.trim()].experience}</p></div> : <p className="proposal-muted">Destination-specific research required; unverified details are not displayed.</p>}</div>
+            <div className="proposal-section"><h3>4. Attractions and unique experiences</h3>{destinationGuides[trip.destination.trim()] ? <div className="proposal-guide"><p><b>Attractions:</b> {destinationGuides[trip.destination.trim()].attractions}</p><p><b>Unique experiences:</b> {destinationGuides[trip.destination.trim()].experience}</p></div> : research ? <div className="proposal-guide"><p><b>{research.title}:</b> {research.extract}</p><p><a href={research.url} target="_blank" rel="noreferrer">Read destination background source ↗</a></p></div> : <p className="proposal-muted">{researchStatus === 'loading' ? 'Searching the public destination knowledge source…' : 'No reliable destination summary was returned. Search official tourism sources before adding attractions or experiences.'}</p>}</div>
             <div className="proposal-section"><h3>5. History, culture and local food</h3>{destinationGuides[trip.destination.trim()] ? <div className="proposal-guide"><p><b>History:</b> {destinationGuides[trip.destination.trim()].history}</p><p><b>Culture:</b> {destinationGuides[trip.destination.trim()].culture}</p><p><b>Local food:</b> {destinationGuides[trip.destination.trim()].food}</p></div> : <p className="proposal-muted">A researched destination guide will be added after checking reliable sources; no unsupported details are invented.</p>}</div>
-            <div className="proposal-section"><h3>6. Hotels, transport and contacts</h3><p className="proposal-muted">Only verified hotel, operator and contact information will be shown after research.</p></div>
+            <div className="proposal-section"><h3>6. Hotels, transport and contacts</h3><p className="proposal-muted">Live prices and availability are not supplied by the free background source. Open date-specific searches below and verify the final quote directly with the provider before booking.</p><div className="proposal-guide"><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' official tourism website attractions opening hours')}`} target="_blank" rel="noreferrer">Official tourism, attractions and opening hours search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.origin+' to '+trip.destination+' train flight bus fare '+(trip.startDate||'travel date'))}`} target="_blank" rel="noreferrer">Transport fares and schedules search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' hotels homestays prices '+(trip.startDate||'travel date')+' reviews')}`} target="_blank" rel="noreferrer">Hotels and homestays search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' local taxi sightseeing cab rates')}`} target="_blank" rel="noreferrer">Local taxi and sightseeing rates search ↗</a></p><p><a href={`https://www.google.com/search?q=${encodeURIComponent(trip.destination+' local food culture history')}`} target="_blank" rel="noreferrer">Local culture and food research ↗</a></p></div><p className="proposal-muted">Search links open external websites. Search-result prices, phone numbers and availability must be checked on the provider's own page; they are not automatically verified or booked by this app.</p></div>
             <div className="proposal-section"><h3>7. Budget assessment and booking checklist</h3><div className="proposal-facts"><span><b>Budget per traveller</b>{currency.format(perPersonBudget)}</span><span><b>Average budget per day</b>{currency.format(perDayBudget)}</span><span><b>Suggested emergency reserve (10%)</b>{currency.format(reserveBudget)}</span><span><b>Core trip spending limit</b>{currency.format(usableBudget)}</span></div><p className="proposal-muted">Your total budget is a hard ceiling, not a spending target. Keep the reserve aside first; plan transport, stay, food and activities within the remaining amount. A confirmed surplus or shortfall cannot be calculated until date-specific transport fares and accommodation/local-transport quotes are researched. Do not book based on these planning limits alone.</p><p className="proposal-muted">Before booking: confirm travel date and live fares, obtain written hotel quotes including taxes, verify transfer rates and luggage terms, check attraction opening days/permits, and retain the emergency reserve.</p></div>
           </div>}
           <div className="modal-actions"><button className="button button-outline" onClick={() => setShowPlan(false)}>{t.edit}</button><button className="button button-primary" onClick={() => setShowPlan(false)}>{t.close}<Check size={16}/></button></div>
