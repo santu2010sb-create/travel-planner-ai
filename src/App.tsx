@@ -1157,7 +1157,7 @@ function App() {
             </div>
           </div>
           <div className="cost-estimate-card" aria-live="polite">
-            \n <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
+            <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
             <div className="cost-estimate-heading">
               <div>
                 <div className="kicker">DETERMINISTIC COST PREVIEW</div>
