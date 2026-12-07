@@ -1,4 +1,5 @@
 name: Deploy Travel Planner AI to GitHub Pages
+# Free-first frontend validation and GitHub Pages deployment
 
 on:
   push:
