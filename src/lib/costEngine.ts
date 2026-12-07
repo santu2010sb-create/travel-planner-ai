@@ -1,6 +1,4 @@
 import rateData from '../data/rates.json'
-import demoAgencyARates from '../data/rates/demo-agency-a.json'
-import demoAgencyBRates from '../data/rates/demo-agency-b.json'
 import {
   agencies as agencyRegistry,
   isRateOutdated,
@@ -69,6 +67,7 @@ export type CostEstimate = {
   rateSource: string
   rateUpdatedAt: string
   ratesMayBeOutdated: boolean
+  agencySample: boolean
   confirmBeforeBooking: true
   rateStatus: 'PLACEHOLDER' | 'AGENCY'
 }
@@ -84,6 +83,8 @@ export type CostError = {
     | 'agency-rate-not-found'
     | 'agency-destination-not-found'
     | 'agency-route-not-found'
+    | 'agency-does-not-serve-destination'
+    | 'agency-does-not-offer-vehicle'
   supportedOrigins: string[]
 }
 
@@ -102,13 +103,59 @@ export type CostDataSources = {
   agencyRates: Record<string, AgencyRateData>
 }
 
+const agencyRateModules = import.meta.glob('../data/rates/*.json', {
+  eager: true,
+}) as Record<string, { default: AgencyRateData }>
+
+const agencyRatesById = Object.values(agencyRateModules).reduce<
+  Record<string, AgencyRateData>
+>((rates, module) => {
+  const agencyId = module.default._meta.agencyId
+  if (agencyId) rates[agencyId] = module.default
+  return rates
+}, {})
+
 export const defaultCostDataSources: CostDataSources = {
   marketRates: rateData,
   agencies: agencyRegistry,
-  agencyRates: {
-    'demo-agency-a': demoAgencyARates,
-    'demo-agency-b': demoAgencyBRates,
-  },
+  agencyRates: agencyRatesById,
+}
+
+export function getAgencyRateConsistencyIssues(
+  sources: CostDataSources = defaultCostDataSources,
+): string[] {
+  const issues: string[] = []
+  const agencyIds = new Set(sources.agencies.map((agency) => agency.id))
+  const rateIds = new Set(Object.keys(sources.agencyRates))
+
+  for (const agency of sources.agencies) {
+    const rates = sources.agencyRates[agency.id]
+    if (!rates) {
+      issues.push(`Missing rate file for ${agency.id}`)
+      continue
+    }
+    if (rates._meta.agencyId !== agency.id) {
+      issues.push(`Rate file ID mismatch for ${agency.id}`)
+    }
+    if (
+      JSON.stringify([...agency.destinationsServed].sort()) !==
+      JSON.stringify(Object.keys(rates.destinations).sort())
+    ) {
+      issues.push(`Destination mismatch for ${agency.id}`)
+    }
+    if (
+      JSON.stringify([...agency.vehicleTypes].sort()) !==
+      JSON.stringify(Object.keys(rates.vehicles).sort())
+    ) {
+      issues.push(`Vehicle mismatch for ${agency.id}`)
+    }
+  }
+
+  for (const rateId of rateIds) {
+    if (!agencyIds.has(rateId)) issues.push(`Rate file has no agency: ${rateId}`)
+  }
+
+  return issues
 }
 const round = (value: number) => Math.round(value)
 
@@ -214,7 +261,7 @@ export function calculateTripCost(
         supportedOrigins: getSupportedOrigins(),
       }
     }
-    if (!agency.verified) {
+    if (!agency.verified && agency.sample !== true) {
       return {
         error: 'agency-not-verified',
         supportedOrigins: getSupportedOrigins(),
@@ -264,6 +311,22 @@ export function calculateTripCost(
 
   const days = Math.floor(input.days)
   const nights = Math.max(0, days - 1)
+  if (agencyId) {
+    const agency = sources.agencies.find((item) => item.id === agencyId)!
+    if (!agency.destinationsServed.includes(destinationKey)) {
+      return {
+        error: 'agency-does-not-serve-destination',
+        supportedOrigins: getSupportedOrigins(),
+      }
+    }
+    if (!agency.vehicleTypes.includes(input.vehicle ?? 'innova')) {
+      return {
+        error: 'agency-does-not-offer-vehicle',
+        supportedOrigins: getSupportedOrigins(),
+      }
+    }
+  }
+
   const destination =
     selectedRates.destinations[
       destinationKey as keyof typeof selectedRates.destinations
@@ -348,7 +411,7 @@ export function calculateTripCost(
     input.travelMode === 'car-from-origin'
       ? add(localToll, route.roundTripToll)
       : localToll
-  const extraBedPolicy = meta.childPolicy.extraBed
+  const extraBedPolicy = selectedRates._meta.childPolicy.extraBed
   const extraBed = extraBedPolicy?.enabled
     ? multiply(extraBedPolicy.perNight, youngChildren * nights)
     : {
@@ -365,7 +428,7 @@ export function calculateTripCost(
     {
       key: 'car',
       amount: car,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.car,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.car,
     },
     {
       key: 'hotel',
@@ -461,6 +524,7 @@ export function calculateTripCost(
     rateSource,
     rateUpdatedAt,
     ratesMayBeOutdated,
+    agencySample: Boolean(agencyId && selectedRates._meta.sample),
     confirmBeforeBooking: true,
   }
 }

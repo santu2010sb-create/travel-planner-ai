@@ -14,6 +14,7 @@ import {
   normalizeDestination,
   normalizeOrigin,
   defaultCostDataSources,
+  getAgencyRateConsistencyIssues,
 } from './costEngine'
 
 const calc = (
@@ -318,12 +319,36 @@ describe('agency rate source selection', () => {
     agencyRates: { 'verified-demo-test': agencyRates },
   }
 
+  it('checks registry and rate file consistency', () => {
+    expect(getAgencyRateConsistencyIssues()).toEqual([])
+  })
+
   it('uses market reference when no agency is selected', () => {
     const result = calc()
     if (!result || 'error' in result) throw Error('estimate expected')
     expect(result.rateSource).toBe('Market reference – placeholder')
     expect(result.rateStatus).toBe('PLACEHOLDER')
     expect(result.confirmBeforeBooking).toBe(true)
+  })
+
+  it('allows sample agencies to calculate and labels the result as sample', () => {
+    const result = calculateTripCost(
+      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      'demo-agency-a',
+    )
+    if (!result || 'error' in result) throw Error('sample estimate expected')
+    expect(result.agencySample).toBe(true)
+  })
+
+  it('rejects agency destinations and vehicles outside its profile', () => {
+    expect(calculateTripCost(
+      { origin: 'Kolkata', destination: 'Darjeeling', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      'demo-agency-b',
+    )).toMatchObject({ error: 'agency-does-not-serve-destination' })
+    expect(calculateTripCost(
+      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub', vehicle: 'tempoTraveller' },
+      'demo-agency-b',
+    )).toMatchObject({ error: 'agency-does-not-offer-vehicle' })
   })
 
   it('uses the selected verified agency rates', () => {
@@ -341,6 +366,7 @@ describe('agency rate source selection', () => {
     if (!result || 'error' in result) throw Error('agency estimate expected')
     expect(result.rateSource).toBe('Verified Test Agency · updated 2026-12-06')
     expect(result.rateStatus).toBe('AGENCY')
+    expect(result.agencySample).toBe(false)
   })
 
   it('does not silently fall back when the selected agency has no route', () => {

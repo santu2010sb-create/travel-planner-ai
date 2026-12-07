@@ -71,11 +71,22 @@ export function isValidAgency(value: unknown): value is Agency {
 }
 
 export function getAgenciesServingDestination(destination: string): Agency[] {
+  const normalizedDestination = destination
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
+  const aliases: Record<string, string> = {
+    sikkim: 'gangtok',
+    gangtoksikkim: 'gangtok',
+    andamanislands: 'andaman',
+    sundarban: 'sundarbans',
+  }
+  const destinationKey = aliases[normalizedDestination] ?? normalizedDestination
+
   return agencies
     .filter(
       (agency) =>
         isValidAgency(agency) &&
-        agency.destinationsServed.includes(destination.toLowerCase()),
+        agency.destinationsServed.includes(destinationKey),
     )
     .sort((left, right) => Number(right.verified) - Number(left.verified))
 }

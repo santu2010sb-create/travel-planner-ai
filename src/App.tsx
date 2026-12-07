@@ -7,6 +7,7 @@ import {
   type CostEstimate,
 } from './lib/costEngine'
 import { costCopy } from './costI18n'
+import { getAgenciesServingDestination } from './lib/agencyRegistry'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -618,6 +619,7 @@ function App() {
     budget: 30000,
     style: 'Balanced',
   })
+  const [selectedAgencyId, setSelectedAgencyId] = useState('')
   const [showPlan, setShowPlan] = useState(false)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
@@ -770,8 +772,9 @@ function App() {
         hotelCategory: trip.hotelCategory,
         season: trip.season,
         budget: trip.budget,
-      }),
+      }, selectedAgencyId || undefined),
     [
+      selectedAgencyId,
       trip.origin,
       trip.destination,
       trip.travelMode,
@@ -790,6 +793,7 @@ function App() {
   const costEstimate =
     costResult && !('error' in costResult) ? (costResult as CostEstimate) : null
   const costError = costResult && 'error' in costResult ? costResult : null
+  const destinationAgencies = getAgenciesServingDestination(trip.destination)
 
   // Planning envelope only: these are adjustable budget ceilings, not market quotes.
   const budgetRows = [
@@ -1076,6 +1080,23 @@ function App() {
               </label>
               <label className="field">
                 <span>
+                  <Users size={15} />
+                  {ct.agency}
+                </span>
+                <select
+                  value={selectedAgencyId}
+                  onChange={(e) => setSelectedAgencyId(e.target.value)}
+                >
+                  <option value="">{ct.marketReference}</option>
+                  {destinationAgencies.map((agency) => (
+                    <option key={agency.id} value={agency.id}>
+                      {agency.name}{agency.sample ? ' · SAMPLE' : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>
                   <Hotel size={15} />
                   {ct.hotel}
                 </span>
@@ -1182,6 +1203,16 @@ function App() {
                       ? 'बुकिंग से पहले चुने गए rate source से अंतिम कीमत की पुष्टि करें।'
                       : 'Confirm the final price with the selected rate source before booking.'}
                 </p>
+                {costEstimate.agencySample && (
+                  <p className="cost-estimate-warning" role="status">
+                    <strong>{ct.sampleAgency}</strong>
+                  </p>
+                )}
+                {costEstimate.rateStatus === 'AGENCY' && (
+                  <p className="cost-estimate-warning">
+                    {ct.rateUpdated}: {costEstimate.rateUpdatedAt}
+                  </p>
+                )}
                 {costEstimate.ratesMayBeOutdated && (
                   <p className="cost-estimate-warning">
                     {lang === 'bn'
@@ -1265,7 +1296,15 @@ function App() {
                   ? ct.originError
                   : costError?.error === 'travel-mode-unavailable'
                     ? ct.modeError
-                    : ct.destinationError}
+                    : costError?.error === 'agency-does-not-serve-destination'
+                      ? ct.agencyDestinationError
+                      : costError?.error === 'agency-does-not-offer-vehicle'
+                        ? ct.agencyVehicleError
+                        : costError?.error === 'agency-not-verified'
+                          ? ct.agencyNotVerifiedError
+                          : costError?.error === 'agency-not-found'
+                            ? ct.agencyNotFoundError
+                            : ct.destinationError}
               </p>
             )}
           </div>
