@@ -759,20 +759,23 @@ function App() {
     })
   const costResult = useMemo(
     () =>
-      calculateTripCost({
-        origin: trip.origin,
-        destination: trip.destination,
-        days: trip.days,
-        travelMode: trip.travelMode,
-        adults: trip.adults,
-        children: trip.children,
-        youngChildren: trip.youngChildren,
-        seniors: trip.seniors,
-        vehicle: trip.vehicle,
-        hotelCategory: trip.hotelCategory,
-        season: trip.season,
-        budget: trip.budget,
-      }, selectedAgencyId || undefined),
+      calculateTripCost(
+        {
+          origin: trip.origin,
+          destination: trip.destination,
+          days: trip.days,
+          travelMode: trip.travelMode,
+          adults: trip.adults,
+          children: trip.children,
+          youngChildren: trip.youngChildren,
+          seniors: trip.seniors,
+          vehicle: trip.vehicle,
+          hotelCategory: trip.hotelCategory,
+          season: trip.season,
+          budget: trip.budget,
+        },
+        selectedAgencyId || undefined,
+      ),
     [
       selectedAgencyId,
       trip.origin,
@@ -1090,7 +1093,8 @@ function App() {
                   <option value="">{ct.marketReference}</option>
                   {destinationAgencies.map((agency) => (
                     <option key={agency.id} value={agency.id}>
-                      {agency.name}{agency.sample ? ' · SAMPLE' : ''}
+                      {agency.name}
+                      {agency.sample ? ' · SAMPLE' : ''}
                     </option>
                   ))}
                 </select>

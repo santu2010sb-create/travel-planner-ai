@@ -3,12 +3,17 @@ export const costCopy = {
     demoBanner: 'Demo – sample rates, not real prices',
     agency: 'Rate source',
     marketReference: 'Market reference (placeholder)',
-    sampleAgency: 'SAMPLE – fictional agency. Not a real provider or quotation.',
+    sampleAgency:
+      'SAMPLE – fictional agency. Not a real provider or quotation.',
     rateUpdated: 'Agency rates last updated',
-    agencyDestinationError: 'This agency does not serve the selected destination. Choose another agency or Market reference.',
-    agencyVehicleError: 'This agency does not offer the selected vehicle type. Choose an offered vehicle or another rate source.',
-    agencyNotVerifiedError: 'This agency is not verified and cannot provide a live estimate.',
-    agencyNotFoundError: 'The selected agency could not be found. Please choose another rate source.',
+    agencyDestinationError:
+      'This agency does not serve the selected destination. Choose another agency or Market reference.',
+    agencyVehicleError:
+      'This agency does not offer the selected vehicle type. Choose an offered vehicle or another rate source.',
+    agencyNotVerifiedError:
+      'This agency is not verified and cannot provide a live estimate.',
+    agencyNotFoundError:
+      'The selected agency could not be found. Please choose another rate source.',
     travelMode: 'Travel mode',
     carMode: 'Hire a car from the origin for the whole route',
     publicMode: 'Train / bus / flight to the nearest hub, then local car hire',
@@ -56,11 +61,15 @@ export const costCopy = {
     demoBanner: 'ডেমো – নমুনা রেট, প্রকৃত মূল্য নয়',
     agency: 'রেটের উৎস',
     marketReference: 'বাজারের রেফারেন্স (নমুনা)',
-    sampleAgency: 'SAMPLE – কাল্পনিক এজেন্সি। এটি বাস্তব পরিষেবা প্রদানকারী বা কোটেশন নয়।',
+    sampleAgency:
+      'SAMPLE – কাল্পনিক এজেন্সি। এটি বাস্তব পরিষেবা প্রদানকারী বা কোটেশন নয়।',
     rateUpdated: 'এজেন্সির রেট আপডেটের তারিখ',
-    agencyDestinationError: 'এই এজেন্সি নির্বাচিত গন্তব্যে পরিষেবা দেয় না। অন্য এজেন্সি অথবা বাজারের রেফারেন্স বেছে নিন।',
-    agencyVehicleError: 'এই এজেন্সি নির্বাচিত গাড়ির ধরন দেয় না। তাদের দেওয়া গাড়ি অথবা অন্য রেটের উৎস বেছে নিন।',
-    agencyNotVerifiedError: 'এই এজেন্সি যাচাইকৃত নয়, তাই এর লাইভ হিসাব ব্যবহার করা যাবে না।',
+    agencyDestinationError:
+      'এই এজেন্সি নির্বাচিত গন্তব্যে পরিষেবা দেয় না। অন্য এজেন্সি অথবা বাজারের রেফারেন্স বেছে নিন।',
+    agencyVehicleError:
+      'এই এজেন্সি নির্বাচিত গাড়ির ধরন দেয় না। তাদের দেওয়া গাড়ি অথবা অন্য রেটের উৎস বেছে নিন।',
+    agencyNotVerifiedError:
+      'এই এজেন্সি যাচাইকৃত নয়, তাই এর লাইভ হিসাব ব্যবহার করা যাবে না।',
     agencyNotFoundError: 'নির্বাচিত এজেন্সি পাওয়া যায়নি। অন্য রেটের উৎস বেছে নিন।',
     travelMode: 'যাতায়াতের পদ্ধতি',
     carMode: 'শুরু থেকে পুরো রুটে গাড়ি ভাড়া',
@@ -107,11 +116,15 @@ export const costCopy = {
     demoBanner: 'डेमो – नमूना दरें, वास्तविक कीमतें नहीं',
     agency: 'दर का स्रोत',
     marketReference: 'बाज़ार संदर्भ (प्लेसहोल्डर)',
-    sampleAgency: 'SAMPLE – काल्पनिक एजेंसी। यह वास्तविक सेवा प्रदाता या कोटेशन नहीं है।',
+    sampleAgency:
+      'SAMPLE – काल्पनिक एजेंसी। यह वास्तविक सेवा प्रदाता या कोटेशन नहीं है।',
     rateUpdated: 'एजेंसी दरें अपडेट होने की तारीख',
-    agencyDestinationError: 'यह एजेंसी चुने गए गंतव्य पर सेवा नहीं देती। दूसरी एजेंसी या बाज़ार संदर्भ चुनें।',
-    agencyVehicleError: 'यह एजेंसी चुना गया वाहन उपलब्ध नहीं कराती। उपलब्ध वाहन या दूसरा दर स्रोत चुनें।',
-    agencyNotVerifiedError: 'यह एजेंसी सत्यापित नहीं है, इसलिए इसका लाइव अनुमान उपलब्ध नहीं है।',
+    agencyDestinationError:
+      'यह एजेंसी चुने गए गंतव्य पर सेवा नहीं देती। दूसरी एजेंसी या बाज़ार संदर्भ चुनें।',
+    agencyVehicleError:
+      'यह एजेंसी चुना गया वाहन उपलब्ध नहीं कराती। उपलब्ध वाहन या दूसरा दर स्रोत चुनें।',
+    agencyNotVerifiedError:
+      'यह एजेंसी सत्यापित नहीं है, इसलिए इसका लाइव अनुमान उपलब्ध नहीं है।',
     agencyNotFoundError: 'चुनी गई एजेंसी नहीं मिली। कृपया दूसरा दर स्रोत चुनें।',
     travelMode: 'यात्रा का तरीका',
     carMode: 'शुरुआत से पूरे रूट के लिए कार किराए पर लें',

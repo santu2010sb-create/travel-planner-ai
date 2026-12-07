@@ -71,9 +71,7 @@ export function isValidAgency(value: unknown): value is Agency {
 }
 
 export function getAgenciesServingDestination(destination: string): Agency[] {
-  const normalizedDestination = destination
-    .toLowerCase()
-    .replace(/[^a-z]/g, '')
+  const normalizedDestination = destination.toLowerCase().replace(/[^a-z]/g, '')
   const aliases: Record<string, string> = {
     sikkim: 'gangtok',
     gangtoksikkim: 'gangtok',

@@ -152,7 +152,8 @@ export function getAgencyRateConsistencyIssues(
   }
 
   for (const rateId of rateIds) {
-    if (!agencyIds.has(rateId)) issues.push(`Rate file has no agency: ${rateId}`)
+    if (!agencyIds.has(rateId))
+      issues.push(`Rate file has no agency: ${rateId}`)
   }
 
   return issues

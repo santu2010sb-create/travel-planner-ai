@@ -333,7 +333,13 @@ describe('agency rate source selection', () => {
 
   it('allows sample agencies to calculate and labels the result as sample', () => {
     const result = calculateTripCost(
-      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub' },
+      {
+        origin: 'Kolkata',
+        destination: 'Digha',
+        days: 3,
+        adults: 2,
+        travelMode: 'public-to-hub',
+      },
       'demo-agency-a',
     )
     if (!result || 'error' in result) throw Error('sample estimate expected')
@@ -341,14 +347,31 @@ describe('agency rate source selection', () => {
   })
 
   it('rejects agency destinations and vehicles outside its profile', () => {
-    expect(calculateTripCost(
-      { origin: 'Kolkata', destination: 'Darjeeling', days: 3, adults: 2, travelMode: 'public-to-hub' },
-      'demo-agency-b',
-    )).toMatchObject({ error: 'agency-does-not-serve-destination' })
-    expect(calculateTripCost(
-      { origin: 'Kolkata', destination: 'Digha', days: 3, adults: 2, travelMode: 'public-to-hub', vehicle: 'tempoTraveller' },
-      'demo-agency-b',
-    )).toMatchObject({ error: 'agency-does-not-offer-vehicle' })
+    expect(
+      calculateTripCost(
+        {
+          origin: 'Kolkata',
+          destination: 'Darjeeling',
+          days: 3,
+          adults: 2,
+          travelMode: 'public-to-hub',
+        },
+        'demo-agency-b',
+      ),
+    ).toMatchObject({ error: 'agency-does-not-serve-destination' })
+    expect(
+      calculateTripCost(
+        {
+          origin: 'Kolkata',
+          destination: 'Digha',
+          days: 3,
+          adults: 2,
+          travelMode: 'public-to-hub',
+          vehicle: 'tempoTraveller',
+        },
+        'demo-agency-b',
+      ),
+    ).toMatchObject({ error: 'agency-does-not-offer-vehicle' })
   })
 
   it('uses the selected verified agency rates', () => {
