@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Bot, Send, Sparkles } from 'lucide-react'
+import { Bot, Compass, Send, Sparkles, UserRound } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
 
 type ChatMessage = {
@@ -32,6 +32,9 @@ const labels = {
     error: 'The travel assistant could not respond. Please try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
+    online: 'TRAVEL INTELLIGENCE',
+    quick: ['Plan a 3-day trip', 'Local food to try', 'Best places for families'],
+    character: 'characters',
   },
   bn: {
     title: 'আপনার AI Travel Planner-কে জিজ্ঞাসা করুন',
@@ -46,6 +49,9 @@ const labels = {
     error: 'Travel Assistant উত্তর দিতে পারেনি। আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
+    online: 'ভ্রমণ সহায়ক',
+    quick: ['৩ দিনের ভ্রমণ পরিকল্পনা', 'স্থানীয় খাবারের পরামর্শ', 'পরিবারের জন্য সেরা জায়গা'],
+    character: 'অক্ষর',
   },
   hi: {
     title: 'अपने AI Travel Planner से पूछें',
@@ -59,6 +65,9 @@ const labels = {
     error: 'Travel Assistant जवाब नहीं दे पाया। कृपया फिर कोशिश करें।',
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
+    online: 'यात्रा सहायक',
+    quick: ['3 दिन की यात्रा योजना', 'स्थानीय भोजन', 'परिवार के लिए अच्छी जगहें'],
+    character: 'अक्षर',
   },
 }
 
@@ -99,7 +108,7 @@ export default function TravelChat({
     try {
       const response = await fetch(TRAVEL_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           destination,
           origin,
@@ -171,7 +180,7 @@ export default function TravelChat({
         ))}
         {loading && <p className="travel-chat-loading">{t.researching}</p>}
       </div>
-      {notice && (
+      {messages.length === 1 && !loading && (\n        <div className="travel-chat-quick-prompts" aria-label={t.quick.join(', ')}>\n          {t.quick.map((prompt) => <button type="button" key={prompt} onClick={() => setDraft(prompt)}>{prompt}<span>↗</span></button>)}\n        </div>\n      )}\n      {notice && (
         <p className="travel-chat-notice" role="status">
           {notice}
         </p>
