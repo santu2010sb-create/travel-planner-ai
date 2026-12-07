@@ -392,7 +392,7 @@ describe('agency rate source selection', () => {
     expect(result.agencySample).toBe(false)
   })
 
-  it('does not silently fall back when the selected agency has no route', () => {
+  it('rejects a destination the agency does not serve', () => {
     const result = calculateTripCost(
       {
         origin: 'Kolkata',
@@ -404,7 +404,40 @@ describe('agency rate source selection', () => {
       'verified-demo-test',
       sources,
     )
-    expect(result).toMatchObject({ error: 'agency-destination-not-found' })
+    expect(result).toMatchObject({
+      error: 'agency-does-not-serve-destination',
+    })
+  })
+
+  it('does not silently fall back when a served destination has no rate data', () => {
+    const ratesWithoutDigha = structuredClone(agencyRates)
+    delete (
+      ratesWithoutDigha.destinations as Partial<
+        typeof agencyRates.destinations
+      >
+    ).digha
+
+    const sourcesWithoutDighaRates: CostDataSources = {
+      ...sources,
+      agencyRates: {
+        'verified-demo-test': ratesWithoutDigha,
+      },
+    }
+
+    const result = calculateTripCost(
+      {
+        origin: 'Kolkata',
+        destination: 'Digha',
+        days: 3,
+        adults: 2,
+        travelMode: 'public-to-hub',
+      },
+      'verified-demo-test',
+      sourcesWithoutDighaRates,
+    )
+    expect(result).toMatchObject({
+      error: 'agency-destination-not-found',
+    })
   })
 
   it('rejects unknown, unverified and malformed agencies', () => {
