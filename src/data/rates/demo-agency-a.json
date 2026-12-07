@@ -3,7 +3,7 @@
     "status": "SAMPLE",
     "currency": "INR",
     "lastUpdated": "2026-12-06",
-    "notice": "FICTIONAL SAMPLE DATA ONLY. Not a real agency rate or quote. This sample agency is unverified and cannot be selected for live calculations.",
+    "notice": "FICTIONAL SAMPLE DATA ONLY. This sample agency is unverified. Estimates are illustrative and are not a verified booking quotation.",
     "childPolicy": {
       "childUnderAge": 5,
       "foodShare": 0.5,

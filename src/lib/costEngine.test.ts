@@ -381,11 +381,29 @@ describe('agency rate source selection', () => {
       'verified-demo-test',
       sources,
     )
-    expect(result).toMatchObject({ error: 'agency-route-not-found' })
+    expect(result).toMatchObject({ error: 'agency-destination-not-found' })
   })
 
   it('rejects unknown, unverified and malformed agencies', () => {
     expect(calc()).not.toBeNull()
+    const unverifiedAgency = {
+      ...verifiedAgency,
+      id: 'unverified-test-agency',
+      verified: false,
+    }
+    const unverifiedSources: CostDataSources = {
+      ...sources,
+      agencies: [unverifiedAgency],
+      agencyRates: {
+        'unverified-test-agency': {
+          ...agencyRates,
+          _meta: {
+            ...agencyRates._meta,
+            agencyId: 'unverified-test-agency',
+          },
+        },
+      },
+    }
     expect(
       calculateTripCost(
         {
@@ -395,7 +413,8 @@ describe('agency rate source selection', () => {
           adults: 2,
           travelMode: 'public-to-hub',
         },
-        'demo-agency-a',
+        'unverified-test-agency',
+        unverifiedSources,
       ),
     ).toMatchObject({ error: 'agency-not-verified' })
     expect(
