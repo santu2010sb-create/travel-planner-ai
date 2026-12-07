@@ -312,7 +312,7 @@ describe('agency rate source selection', () => {
       lastUpdated: '2026-12-06',
     },
     destinations: { digha: rateData.destinations.digha },
-  } as typeof rateData
+  } as unknown as typeof rateData
   const sources: CostDataSources = {
     ...defaultCostDataSources,
     agencies: [verifiedAgency],
