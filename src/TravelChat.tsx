@@ -180,7 +180,15 @@ export default function TravelChat({
         ))}
         {loading && <p className="travel-chat-loading">{t.researching}</p>}
       </div>
-      {messages.length === 1 && !loading && (\n        <div className="travel-chat-quick-prompts" aria-label={t.quick.join(', ')}>\n          {t.quick.map((prompt) => <button type="button" key={prompt} onClick={() => setDraft(prompt)}>{prompt}<span>↗</span></button>)}\n        </div>\n      )}\n      {notice && (
+      {messages.length === 1 && !loading && (
+        <div className="travel-chat-quick-prompts" aria-label={t.quick.join(', ')}>
+          {t.quick.map((prompt) => (
+            <button type="button" key={prompt} onClick={() => setDraft(prompt)}>
+              {prompt}<span>↗</span>
+            </button>
+          ))}
+        </div>
+      )}\n      {notice && (
         <p className="travel-chat-notice" role="status">
           {notice}
         </p>
