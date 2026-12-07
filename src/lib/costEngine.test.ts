@@ -412,9 +412,7 @@ describe('agency rate source selection', () => {
   it('does not silently fall back when a served destination has no rate data', () => {
     const ratesWithoutDigha = structuredClone(agencyRates)
     delete (
-      ratesWithoutDigha.destinations as Partial<
-        typeof agencyRates.destinations
-      >
+      ratesWithoutDigha.destinations as Partial<typeof agencyRates.destinations>
     ).digha
 
     const sourcesWithoutDighaRates: CostDataSources = {
