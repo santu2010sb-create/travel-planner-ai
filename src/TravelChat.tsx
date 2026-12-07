@@ -33,7 +33,11 @@ const labels = {
     researching: 'Researching your trip…',
     sources: 'Research sources',
     online: 'TRAVEL INTELLIGENCE',
-    quick: ['Plan a 3-day trip', 'Local food to try', 'Best places for families'],
+    quick: [
+      'Plan a 3-day trip',
+      'Local food to try',
+      'Best places for families',
+    ],
     character: 'characters',
   },
   bn: {
@@ -50,7 +54,11 @@ const labels = {
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
     online: 'ভ্রমণ সহায়ক',
-    quick: ['৩ দিনের ভ্রমণ পরিকল্পনা', 'স্থানীয় খাবারের পরামর্শ', 'পরিবারের জন্য সেরা জায়গা'],
+    quick: [
+      '৩ দিনের ভ্রমণ পরিকল্পনা',
+      'স্থানীয় খাবারের পরামর্শ',
+      'পরিবারের জন্য সেরা জায়গা',
+    ],
     character: 'অক্ষর',
   },
   hi: {
@@ -181,14 +189,20 @@ export default function TravelChat({
         {loading && <p className="travel-chat-loading">{t.researching}</p>}
       </div>
       {messages.length === 1 && !loading && (
-        <div className="travel-chat-quick-prompts" aria-label={t.quick.join(', ')}>
+        <div
+          className="travel-chat-quick-prompts"
+          aria-label={t.quick.join(', ')}
+        >
           {t.quick.map((prompt) => (
             <button type="button" key={prompt} onClick={() => setDraft(prompt)}>
-              {prompt}<span>↗</span>
+              {prompt}
+              <span>↗</span>
             </button>
           ))}
         </div>
-      )}\n      {notice && (
+      )}
+      \n{' '}
+      {notice && (
         <p className="travel-chat-notice" role="status">
           {notice}
         </p>

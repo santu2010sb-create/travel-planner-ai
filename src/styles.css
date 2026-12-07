@@ -1631,7 +1631,7 @@ a {
   border: 1px solid #e5e2d8;
   border-radius: 16px;
   background: linear-gradient(145deg, #fffefa 0%, #f7f8f3 100%);
-  box-shadow: 0 18px 48px rgba(24, 54, 45, .075);
+  box-shadow: 0 18px 48px rgba(24, 54, 45, 0.075);
 }
 .travel-chat::before {
   position: absolute;
@@ -1660,9 +1660,12 @@ a {
 }
 .travel-chat-language {
   color: #7b8981;
-  letter-spacing: .8px;
+  letter-spacing: 0.8px;
 }
-.travel-chat-heading { gap: 14px; margin-bottom: 20px; }
+.travel-chat-heading {
+  gap: 14px;
+  margin-bottom: 20px;
+}
 .travel-chat-icon {
   width: 48px;
   height: 48px;
@@ -1671,8 +1674,13 @@ a {
   background: linear-gradient(145deg, #eaf1e9, #f8f4e9);
   color: #245545;
 }
-.travel-chat-heading h3 { font-size: 22px; letter-spacing: -.35px; }
-.travel-chat-heading p { font-size: 11px; }
+.travel-chat-heading h3 {
+  font-size: 22px;
+  letter-spacing: -0.35px;
+}
+.travel-chat-heading p {
+  font-size: 11px;
+}
 .travel-chat-messages {
   max-height: 460px;
   min-height: 168px;
@@ -1680,10 +1688,15 @@ a {
   padding: 16px 12px;
   border: 1px solid #e9ece5;
   border-radius: 12px;
-  background: rgba(255,255,255,.72);
+  background: rgba(255, 255, 255, 0.72);
 }
-.travel-chat-message { align-items: flex-end; gap: 8px; }
-.travel-chat-message.user { flex-direction: row-reverse; }
+.travel-chat-message {
+  align-items: flex-end;
+  gap: 8px;
+}
+.travel-chat-message.user {
+  flex-direction: row-reverse;
+}
 .travel-chat-avatar {
   display: grid;
   width: 28px;
@@ -1706,15 +1719,18 @@ a {
   border: 1px solid #e8ebe4;
   border-radius: 14px 14px 14px 4px;
   background: #f6f7f2;
-  box-shadow: 0 3px 12px rgba(28,53,43,.035);
+  box-shadow: 0 3px 12px rgba(28, 53, 43, 0.035);
 }
 .travel-chat-message.user .travel-chat-bubble {
   border-color: #315b4b;
   border-radius: 14px 14px 4px 14px;
   background: linear-gradient(135deg, #315b4b, #21483c);
-  box-shadow: 0 5px 16px rgba(31,76,60,.14);
+  box-shadow: 0 5px 16px rgba(31, 76, 60, 0.14);
 }
-.travel-chat-bubble p { font-size: 12px; line-height: 1.85; }
+.travel-chat-bubble p {
+  font-size: 12px;
+  line-height: 1.85;
+}
 .travel-chat-quick-prompts {
   display: flex;
   flex-wrap: wrap;
@@ -1732,7 +1748,7 @@ a {
   color: #53675c;
   font-size: 10px;
   cursor: pointer;
-  transition: .2s ease;
+  transition: 0.2s ease;
 }
 .travel-chat-quick-prompts button:hover {
   border-color: #b99a66;
@@ -1740,7 +1756,9 @@ a {
   color: #765d35;
   transform: translateY(-1px);
 }
-.travel-chat-quick-prompts button span { color: #aa8b59; }
+.travel-chat-quick-prompts button span {
+  color: #aa8b59;
+}
 .travel-chat-form {
   align-items: stretch;
   margin-top: 13px;
@@ -1748,7 +1766,7 @@ a {
   border: 1px solid #e2e7df;
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 5px 18px rgba(26,52,43,.045);
+  box-shadow: 0 5px 18px rgba(26, 52, 43, 0.045);
 }
 .travel-chat-form textarea {
   min-height: 48px;
@@ -1764,7 +1782,7 @@ a {
   align-self: flex-end;
   border-radius: 9px;
   background: linear-gradient(135deg, #315d4c, #1e463a);
-  box-shadow: 0 5px 12px rgba(31,76,60,.15);
+  box-shadow: 0 5px 12px rgba(31, 76, 60, 0.15);
 }
 .travel-chat-input-meta {
   display: flex;
@@ -1782,16 +1800,40 @@ a {
   border-radius: 50%;
   background: #b69a67;
 }
-.travel-chat-disclaimer { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e8ebe4; }
-.travel-chat-sources { border-color: #e4e8df; }
-.travel-chat-sources a { font-weight: 600; }
-@media (max-width: 600px) {
-  .travel-chat { padding: 21px 13px 15px; border-radius: 13px; }
-  .travel-chat-heading { align-items: flex-start; }
-  .travel-chat-heading h3 { font-size: 19px; }
-  .travel-chat-messages { min-height: 150px; padding: 12px 8px; }
-  .travel-chat-bubble { max-width: calc(100% - 36px); padding: 11px 12px; }
-  .travel-chat-input-meta { font-size: 8px; }
-  .travel-chat-form button { min-height: 43px; }
+.travel-chat-disclaimer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e8ebe4;
 }
-
+.travel-chat-sources {
+  border-color: #e4e8df;
+}
+.travel-chat-sources a {
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .travel-chat {
+    padding: 21px 13px 15px;
+    border-radius: 13px;
+  }
+  .travel-chat-heading {
+    align-items: flex-start;
+  }
+  .travel-chat-heading h3 {
+    font-size: 19px;
+  }
+  .travel-chat-messages {
+    min-height: 150px;
+    padding: 12px 8px;
+  }
+  .travel-chat-bubble {
+    max-width: calc(100% - 36px);
+    padding: 11px 12px;
+  }
+  .travel-chat-input-meta {
+    font-size: 8px;
+  }
+  .travel-chat-form button {
+    min-height: 43px;
+  }
+}
