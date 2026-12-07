@@ -1,0 +1,7 @@
+name = "travel-planner-ai-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-07"
+
+[vars]
+# Set this to a Gemini model that is currently available on the free tier in AI Studio.
+GEMINI_MODEL = "SET_FREE_MODEL_IN_AI_STUDIO"
