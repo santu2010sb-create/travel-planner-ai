@@ -20,11 +20,15 @@ type Props = {
 const labels = {
   en: {
     title: 'Ask your AI travel planner',
-    subtitle: 'Research a destination and build two trip budgets through conversation.',
-    placeholder: 'Ask about attractions, local food, culture or your travel plan…',
+    subtitle:
+      'Research a destination and build two trip budgets through conversation.',
+    placeholder:
+      'Ask about attractions, local food, culture or your travel plan…',
     send: 'Send',
-    welcome: 'Hello! Tell me what kind of trip you want. I can research the destination and prepare a day-wise plan with Pocket Friendly and Luxury budget options.',
-    setup: 'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
+    welcome:
+      'Hello! Tell me what kind of trip you want. I can research the destination and prepare a day-wise plan with Pocket Friendly and Luxury budget options.',
+    setup:
+      'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
     error: 'The travel assistant could not respond. Please try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
@@ -32,10 +36,13 @@ const labels = {
   bn: {
     title: 'আপনার AI Travel Planner-কে জিজ্ঞাসা করুন',
     subtitle: 'কথোপকথনের মাধ্যমে গন্তব্য সম্পর্কে তথ্য ও দুটি ভ্রমণ বাজেট তৈরি করুন।',
-    placeholder: 'দর্শনীয় স্থান, স্থানীয় খাবার, সংস্কৃতি বা ভ্রমণ পরিকল্পনা সম্পর্কে লিখুন…',
+    placeholder:
+      'দর্শনীয় স্থান, স্থানীয় খাবার, সংস্কৃতি বা ভ্রমণ পরিকল্পনা সম্পর্কে লিখুন…',
     send: 'পাঠান',
-    welcome: 'নমস্কার! কী ধরনের ভ্রমণ চান বলুন। আমি গন্তব্য সম্পর্কে তথ্য খুঁজে দিনভিত্তিক পরিকল্পনা এবং Pocket Friendly ও Luxury—দুটি বাজেট সাজাতে সাহায্য করব।',
-    setup: 'AI পরিষেবা এখনও সংযুক্ত হয়নি। আগে নিরাপদ Free-tier backend deploy করে তার public endpoint src/config.ts-এ যোগ করতে হবে। API key এই অ্যাপে রাখা যাবে না।',
+    welcome:
+      'নমস্কার! কী ধরনের ভ্রমণ চান বলুন। আমি গন্তব্য সম্পর্কে তথ্য খুঁজে দিনভিত্তিক পরিকল্পনা এবং Pocket Friendly ও Luxury—দুটি বাজেট সাজাতে সাহায্য করব।',
+    setup:
+      'AI পরিষেবা এখনও সংযুক্ত হয়নি। আগে নিরাপদ Free-tier backend deploy করে তার public endpoint src/config.ts-এ যোগ করতে হবে। API key এই অ্যাপে রাখা যাবে না।',
     error: 'Travel Assistant উত্তর দিতে পারেনি। আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
@@ -45,8 +52,10 @@ const labels = {
     subtitle: 'बातचीत के जरिए गंतव्य की जानकारी और दो यात्रा बजट तैयार करें।',
     placeholder: 'दर्शनीय स्थल, स्थानीय भोजन, संस्कृति या यात्रा योजना के बारे में पूछें…',
     send: 'भेजें',
-    welcome: 'नमस्ते! बताइए आप कैसी यात्रा चाहते हैं। मैं गंतव्य की जानकारी खोजकर दिनवार योजना और Pocket Friendly तथा Luxury—दो बजट बनाने में मदद करूँगा।',
-    setup: 'AI सेवा अभी जुड़ी नहीं है। पहले सुरक्षित Free-tier backend deploy करके उसका public endpoint src/config.ts में जोड़ना होगा। API key इस ऐप में नहीं रखी जा सकती।',
+    welcome:
+      'नमस्ते! बताइए आप कैसी यात्रा चाहते हैं। मैं गंतव्य की जानकारी खोजकर दिनवार योजना और Pocket Friendly तथा Luxury—दो बजट बनाने में मदद करूँगा।',
+    setup:
+      'AI सेवा अभी जुड़ी नहीं है। पहले सुरक्षित Free-tier backend deploy करके उसका public endpoint src/config.ts में जोड़ना होगा। API key इस ऐप में नहीं रखी जा सकती।',
     error: 'Travel Assistant जवाब नहीं दे पाया। कृपया फिर कोशिश करें।',
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
@@ -78,7 +87,10 @@ export default function TravelChat({
       return
     }
 
-    const nextMessages = [...messages, { role: 'user' as const, content: message }]
+    const nextMessages = [
+      ...messages,
+      { role: 'user' as const, content: message },
+    ]
     setMessages(nextMessages)
     setDraft('')
     setNotice(t.researching)
@@ -143,7 +155,12 @@ export default function TravelChat({
                 <div className="travel-chat-sources">
                   <b>{t.sources}</b>
                   {item.sources.map((source) => (
-                    <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      key={source.url}
+                    >
                       {source.title} ↗
                     </a>
                   ))}
@@ -154,7 +171,11 @@ export default function TravelChat({
         ))}
         {loading && <p className="travel-chat-loading">{t.researching}</p>}
       </div>
-      {notice && <p className="travel-chat-notice" role="status">{notice}</p>}
+      {notice && (
+        <p className="travel-chat-notice" role="status">
+          {notice}
+        </p>
+      )}
       <form className="travel-chat-form" onSubmit={sendMessage}>
         <textarea
           value={draft}
@@ -170,7 +191,8 @@ export default function TravelChat({
         </button>
       </form>
       <p className="travel-chat-disclaimer">
-        AI-generated planning guidance only. Prices, schedules and availability must be verified before booking.
+        AI-generated planning guidance only. Prices, schedules and availability
+        must be verified before booking.
       </p>
     </section>
   )
