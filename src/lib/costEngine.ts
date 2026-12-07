@@ -433,32 +433,32 @@ export function calculateTripCost(
     {
       key: 'hotel',
       amount: hotel,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.hotel,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.hotel,
     },
     {
       key: 'extraBed',
       amount: extraBed,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.extraBed,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.extraBed,
     },
     {
       key: 'food',
       amount: food,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.food,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.food,
     },
     {
       key: 'activities',
       amount: activities,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.activities,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.activities,
     },
     {
       key: 'permits',
       amount: permits,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.permits,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.permits,
     },
     {
       key: 'tollParking',
       amount: toll,
-      seasonAdjusted: rateData.costLineSeasonAdjusted.tollParking,
+      seasonAdjusted: selectedRates.costLineSeasonAdjusted.tollParking,
     },
   ]
 
