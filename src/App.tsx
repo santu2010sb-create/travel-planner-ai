@@ -7,6 +7,7 @@ import {
   type CostEstimate,
 } from './lib/costEngine'
 import { costCopy } from './costI18n'
+import TravelChat from './TravelChat'
 import { getAgenciesServingDestination } from './lib/agencyRegistry'
 import {
   ArrowRight,
@@ -1181,6 +1182,14 @@ function App() {
               </button>
             </div>
           </div>
+          <TravelChat
+            lang={lang}
+            destination={trip.destination}
+            origin={trip.origin}
+            startDate={trip.startDate}
+            days={trip.days}
+            travellers={trip.travellers}
+          />
           <div className="cost-estimate-card" aria-live="polite">
             <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
             <div className="cost-estimate-heading">

@@ -1475,3 +1475,149 @@ a {
   font-size: 12px;
   font-weight: 700;
 }
+
+.travel-chat {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #dce7dc;
+  border-radius: 9px;
+  background: #fbfcf9;
+}
+.travel-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.travel-chat-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f1e9;
+  color: #3d6c55;
+}
+.travel-chat-heading h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.travel-chat-heading p,
+.travel-chat-disclaimer {
+  margin: 0;
+  color: #78867d;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.travel-chat-sparkle {
+  margin-left: auto;
+  color: #a17f4b;
+}
+.travel-chat-messages {
+  display: flex;
+  max-height: 430px;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 4px 0 14px;
+}
+.travel-chat-message {
+  display: flex;
+}
+.travel-chat-message.user {
+  justify-content: flex-end;
+}
+.travel-chat-bubble {
+  max-width: 92%;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #f0f3ed;
+  color: #42594e;
+}
+.travel-chat-message.user .travel-chat-bubble {
+  background: #315a49;
+  color: #fff;
+}
+.travel-chat-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.travel-chat-sources {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dce5dc;
+  font-size: 11px;
+}
+.travel-chat-sources a {
+  color: #8a6b3d;
+  overflow-wrap: anywhere;
+}
+.travel-chat-loading,
+.travel-chat-notice {
+  margin: 8px 0;
+  color: #80653d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.travel-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e4eae2;
+}
+.travel-chat-form textarea {
+  min-width: 0;
+  flex: 1;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #dce5dc;
+  border-radius: 7px;
+  background: #fff;
+  color: #33483e;
+  font: inherit;
+  font-size: 12px;
+}
+.travel-chat-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: #315a49;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.travel-chat-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.travel-chat-disclaimer {
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .travel-chat {
+    padding: 16px 13px;
+  }
+  .travel-chat-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .travel-chat-form button {
+    justify-content: center;
+  }
+  .travel-chat-bubble {
+    max-width: 100%;
+  }
+}
