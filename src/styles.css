@@ -1837,3 +1837,58 @@ a {
     min-height: 43px;
   }
 }
+
+
+/* Readable Markdown in AI chat responses */
+
+.travel-chat-markdown {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.travel-chat-markdown p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.travel-chat-markdown h4,
+.travel-chat-markdown h5,
+.travel-chat-markdown h6 {
+  margin: 7px 0 0;
+  color: #315b4b;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.travel-chat-markdown h4 { font-size: 14px; }
+.travel-chat-markdown h5 { font-size: 13px; }
+.travel-chat-markdown h6 { font-size: 12px; }
+.travel-chat-markdown ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+.travel-chat-markdown li {
+  padding-left: 2px;
+  line-height: 1.75;
+}
+.travel-chat-markdown hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #dce5dc;
+}
+.travel-chat-markdown strong { font-weight: 700; }
+.travel-chat-markdown code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #e9eee7;
+  font-size: 0.92em;
+}
+.travel-chat-message.user .travel-chat-markdown h4,
+.travel-chat-message.user .travel-chat-markdown h5,
+.travel-chat-message.user .travel-chat-markdown h6 {
+  color: #fff;
+}
+.travel-chat-message.user .travel-chat-markdown code {
+  background: rgba(255,255,255,0.16);
+}
