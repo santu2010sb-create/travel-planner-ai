@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { Bot, FileDown, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
 import type { CostEstimate } from './lib/costEngine'
@@ -233,11 +234,20 @@ export default function TravelChat({
         .trim()
         .replace(/[^a-z0-9]+/gi, '-')
         .replace(/^-|-$/g, '') || 'trip'
-    document.title = `${safeDestination}-travel-itinerary`
-    window.print()
-    window.setTimeout(() => {
+    const restorePrintState = () => {
       document.title = previousTitle
-    }, 1000)
+      document.body.classList.remove('travel-pdf-print-mode')
+      window.removeEventListener('afterprint', restorePrintState)
+    }
+
+    document.title = `${safeDestination}-travel-itinerary`
+    document.body.classList.add('travel-pdf-print-mode')
+    window.addEventListener('afterprint', restorePrintState, { once: true })
+
+    // Allow the browser one paint to apply the isolated print layout.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => window.print())
+    })
   }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -408,8 +418,9 @@ export default function TravelChat({
         AI-generated planning guidance only. Prices, schedules and availability
         must be verified before booking.
       </p>
-      {latestPlan && (
-        <article className="travel-pdf-document" aria-hidden="true">
+      {latestPlan &&
+        createPortal(
+          <article className="travel-pdf-document" aria-hidden="true">
           <header className="travel-pdf-cover">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
@@ -513,8 +524,9 @@ export default function TravelChat({
               Cover image: Darjeeling tea plantation · Wikimedia Commons
             </small>
           </footer>
-        </article>
-      )}
+          </article>,
+          document.body,
+        )}
     </section>
   )
 }
