@@ -9,7 +9,6 @@ type ChatMessage = {
   sources?: { title: string; url: string }[]
 }
 
-
 function renderInlineMarkdown(text: string) {
   return text
     .split(/(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/g)
@@ -29,7 +28,12 @@ function renderInlineMarkdown(text: string) {
 
 function MarkdownMessage({ content }: { content: string }) {
   const lines = content.replace(/\r/g, '').split('\n')
-  const blocks: Array<{ type: 'paragraph' | 'heading' | 'list' | 'rule'; level?: number; items?: string[]; text?: string }> = []
+  const blocks: Array<{
+    type: 'paragraph' | 'heading' | 'list' | 'rule'
+    level?: number
+    items?: string[]
+    text?: string
+  }> = []
   let paragraph: string[] = []
   let list: string[] = []
 
@@ -63,7 +67,11 @@ function MarkdownMessage({ content }: { content: string }) {
     if (heading) {
       flushParagraph()
       flushList()
-      blocks.push({ type: 'heading', level: heading[1].length, text: heading[2] })
+      blocks.push({
+        type: 'heading',
+        level: heading[1].length,
+        text: heading[2],
+      })
       return
     }
     if (/^([-*+]\s+|\d+[.)]\s+)/.test(line)) {
