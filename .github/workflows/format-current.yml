@@ -1,0 +1,38 @@
+name: Format current source
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/config.ts'
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format
+      - name: Commit formatter output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/config.ts
+          if git diff --cached --quiet; then
+            echo "No formatting changes"
+          else
+            git commit -m "Apply Prettier formatting to API config"
+            git push
+          fi
+      - name: Remove temporary workflow
+        if: always()
+        run: |
+          git rm .github/workflows/format-current.yml || true
+          git commit -m "Remove temporary formatting workflow" || true
+          git push || true
