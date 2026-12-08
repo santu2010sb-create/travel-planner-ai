@@ -29,6 +29,12 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm ci
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Full dependency audit summary
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e "const a = require('/tmp/npm-audit.json'); console.log('Dependency vulnerability summary:', a.metadata && a.metadata.vulnerabilities); console.log(Object.entries(a.vulnerabilities || {}).map(([name, item]) => ({ name, severity: item.severity, range: item.range, fixAvailable: item.fixAvailable })))"
       - name: Format check
         run: npm run format:check
       - name: Unit tests
