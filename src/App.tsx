@@ -1204,6 +1204,7 @@ function App() {
             season={trip.season}
             travelMode={trip.travelMode}
             style={trip.style}
+            costEstimate={costEstimate}
           />
           <div className="cost-estimate-card" aria-live="polite">
             <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
