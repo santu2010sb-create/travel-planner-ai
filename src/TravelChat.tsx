@@ -412,7 +412,7 @@ export default function TravelChat({
         <article className="travel-pdf-document" aria-hidden="true">
           <header className="travel-pdf-cover">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1600px-Tea_plantation_Darjeeling.JPG"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
               alt="Darjeeling tea gardens"
             />
             <div className="travel-pdf-cover-shade" />
