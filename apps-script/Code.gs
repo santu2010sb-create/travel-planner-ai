@@ -86,7 +86,7 @@ function validateInput(value) {
   if (typeof value.destination !== 'string' || !value.destination.trim() || value.destination.length > 100) return 'Please enter a destination under 100 characters.';
   if (typeof value.origin !== 'string' || !value.origin.trim() || value.origin.length > 100) return 'Please enter a starting city under 100 characters.';
   if (typeof value.startDate !== 'string' || value.startDate.length > 30) return 'Travel date is invalid.';
-  if (value.startDate && (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value.startDate) || isNaN(new Date(value.startDate + 'T12:00:00Z').getTime()))) return 'Choose a valid calendar travel date.';
+  if (value.startDate) {\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value.startDate)) return 'Choose a valid calendar travel date.';\n    var dateParts = value.startDate.split('-').map(Number);\n    var parsedDate = new Date(Date.UTC(dateParts[0], dateParts[1] - 1, dateParts[2]));\n    if (parsedDate.getUTCFullYear() !== dateParts[0] || parsedDate.getUTCMonth() !== dateParts[1] - 1 || parsedDate.getUTCDate() !== dateParts[2]) return 'Choose a valid calendar travel date.';\n  }
   if (!Number.isInteger(value.days) || value.days < 1 || value.days > 30) return 'Trip duration must be 1–30 days.';
   if (!Number.isInteger(value.travellers) || value.travellers < 1 || value.travellers > 20) return 'Traveller count must be 1–20.';
   var counts = ['adults', 'children', 'youngChildren', 'seniors'];
