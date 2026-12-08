@@ -3,7 +3,7 @@ name: Deploy Travel Planner AI to GitHub Pages
 
 on:
   push:
-    branches: [main, upgrade/production-readiness]
+    branches: [main, upgrade/production-readiness, feature/date-aware-itinerary-premium-pdf]
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -75,7 +75,8 @@ The AI backend is deployed separately as a Google Apps Script web app. See [Apps
 
 - Phase 2: destination-driven day-wise itinerary data; remove legacy destination-specific hard-coding.
 - Phase 3: structured itinerary output and destination-specific transport/hotel data with verified sources.
-- Phase 4: lead capture, WhatsApp, call and PDF export.
+- Premium trip PDF export is available from the AI itinerary card. On Android, tap Download PDF, then choose Save as PDF in the browser print sheet; desktop browsers can print or save as PDF.
+- Phase 4: lead capture, WhatsApp, call and agency fulfilment.
 - Phase 5: user accounts, saved trips, PWA, offline support, accessibility and performance hardening.
 
 ## Security

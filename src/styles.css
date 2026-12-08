@@ -1899,3 +1899,239 @@ a {
 .travel-chat-message.user .travel-chat-markdown code {
   background: rgba(255, 255, 255, 0.16);
 }
+
+/* Premium trip PDF export: Android and desktop print-to-PDF layout */
+.travel-chat-export-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.travel-chat-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: 1px solid #c9b27f;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #f6edda, #e7d2a4);
+  color: #24483b;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(88, 66, 28, 0.1);
+}
+.travel-chat-export-row span {
+  color: #8b8069;
+  font-size: 10px;
+}
+.travel-pdf-document {
+  display: none;
+}
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #243c32 !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .travel-pdf-document,
+  .travel-pdf-document * {
+    visibility: visible !important;
+  }
+  .travel-pdf-document {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    color: #263b32 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.55 !important;
+  }
+  .travel-pdf-cover {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1e493c;
+    color: #fff;
+    break-inside: avoid;
+  }
+  .travel-pdf-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .travel-pdf-cover-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(8, 35, 28, 0.82),
+      rgba(8, 35, 28, 0.08)
+    );
+  }
+  .travel-pdf-cover-copy {
+    position: absolute;
+    left: 28px;
+    right: 24px;
+    bottom: 28px;
+    color: white;
+  }
+  .travel-pdf-cover-copy span,
+  .travel-pdf-section-kicker {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #d7bd81;
+  }
+  .travel-pdf-cover-copy h1 {
+    margin: 8px 0;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 36pt;
+    line-height: 1.05;
+  }
+  .travel-pdf-cover-copy p {
+    color: #fff;
+    font-size: 12pt;
+  }
+  .travel-pdf-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e1e6dd;
+  }
+  .travel-pdf-summary div {
+    padding: 10px 12px;
+    background: #f4f6ef;
+    border-radius: 8px;
+  }
+  .travel-pdf-summary small {
+    display: block;
+    color: #8c7953;
+    font-size: 7pt;
+    letter-spacing: 1.3px;
+  }
+  .travel-pdf-summary strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 10pt;
+  }
+  .travel-pdf-budget,
+  .travel-pdf-itinerary {
+    padding: 18px 0;
+  }
+  .travel-pdf-budget h2 {
+    margin: 6px 0;
+    font:
+      22pt Georgia,
+      serif;
+    color: #214b3d;
+  }
+  .travel-pdf-total {
+    color: #a47e3f;
+    font:
+      24pt Georgia,
+      serif;
+  }
+  .travel-pdf-budget p {
+    color: #796b50;
+    font-size: 8pt;
+  }
+  .travel-pdf-cost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 12px;
+  }
+  .travel-pdf-cost-grid div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    background: #f7f7f2;
+    border-radius: 6px;
+    font-size: 8pt;
+  }
+  .travel-pdf-itinerary {
+    border-top: 2px solid #d7bd81;
+  }
+  .travel-pdf-itinerary .travel-chat-markdown {
+    display: block;
+  }
+  .travel-pdf-itinerary h4 {
+    margin: 16px 0 7px;
+    color: #245443;
+    font:
+      bold 15pt Georgia,
+      serif;
+    break-after: avoid;
+  }
+  .travel-pdf-itinerary h5 {
+    margin: 12px 0 6px;
+    color: #896d3f;
+    font-size: 11pt;
+    break-after: avoid;
+  }
+  .travel-pdf-itinerary h6 {
+    color: #315b4b;
+    font-size: 10pt;
+    break-after: avoid;
+  }
+  .travel-pdf-itinerary p,
+  .travel-pdf-itinerary li {
+    font-size: 9pt;
+    line-height: 1.6;
+  }
+  .travel-pdf-itinerary ul {
+    padding-left: 18px;
+  }
+  .travel-pdf-itinerary li {
+    margin: 4px 0;
+  }
+  .travel-pdf-sources {
+    border-top: 1px solid #e2e7df;
+    padding: 12px 0;
+    font-size: 8pt;
+    overflow-wrap: anywhere;
+  }
+  .travel-pdf-footer {
+    margin-top: 18px;
+    padding: 16px;
+    background: #214b3d;
+    color: #fff;
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .travel-pdf-footer strong {
+    font:
+      18pt Georgia,
+      serif;
+  }
+  .travel-pdf-footer span {
+    float: right;
+    color: #e0c88f;
+  }
+  .travel-pdf-footer p,
+  .travel-pdf-footer small {
+    display: block;
+    color: #edf0e8;
+    font-size: 7pt;
+  }
+  .travel-pdf-itinerary h4,
+  .travel-pdf-itinerary h5,
+  .travel-pdf-itinerary h6 {
+    page-break-after: avoid;
+  }
+}
