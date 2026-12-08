@@ -162,6 +162,9 @@ export default function TravelChat({
                 perPerson: costEstimate.perPerson,
                 perDay: costEstimate.perDay,
                 rateStatus: costEstimate.rateStatus,
+                agencySample: costEstimate.agencySample,
+                ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
+                confirmBeforeBooking: costEstimate.confirmBeforeBooking,
                 rateSource: costEstimate.rateSource,
                 rateUpdatedAt: costEstimate.rateUpdatedAt,
                 lines: costEstimate.lines.map((line) => ({
