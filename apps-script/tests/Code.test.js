@@ -7,7 +7,13 @@ const source = readFileSync(new URL('../Code.gs', import.meta.url), 'utf8')
 const context = {
   console,
   LockService: {},
-  ContentService: {},\n  Utilities: {\n    formatDate(date, timezone, pattern) {\n      if (pattern === 'EEEE') return new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(date);\n      return date.toISOString().slice(0, 10);\n    },\n  },
+  ContentService: {},
+  Utilities: {
+    formatDate(date, timezone, pattern) {
+      if (pattern === 'EEEE') return new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(date)
+      return date.toISOString().slice(0, 10)
+    },
+  },
 }
 vm.createContext(context)
 vm.runInContext(source, context)
