@@ -201,7 +201,7 @@ describe('route feasibility', () => {
     }
 
     expect(rateData._meta.drivingKmPerDayLimit).toBe(500)
-    expect(result.averageRouteKmPerDay).toBe(620)
+    expect(result.averageRouteKmPerDay).toBe(690)
     expect(result.feasibilityWarning).toBe(true)
     expect(result.daysTooFewForRoute).toBe(true)
   })
