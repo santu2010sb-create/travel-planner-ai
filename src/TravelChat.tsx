@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Bot, Compass, Send, Sparkles, UserRound } from 'lucide-react'
+import { Bot, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
 
 type ChatMessage = {
