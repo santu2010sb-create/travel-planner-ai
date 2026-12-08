@@ -24,12 +24,7 @@ type Props = {
   vehicle: 'sedan' | 'innova' | 'tempoTraveller'
   hotelCategory: 'budget' | 'standard' | 'premium'
   season:
-    | 'offSeason'
-    | 'normal'
-    | 'summer'
-    | 'puja'
-    | 'christmasNewYear'
-    | 'monsoon'
+    'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'
   travelMode: 'car-from-origin' | 'public-to-hub'
   style: string
   costEstimate: CostEstimate | null

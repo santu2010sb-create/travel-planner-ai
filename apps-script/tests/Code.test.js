@@ -71,26 +71,23 @@ test('rejects malformed deterministic cost estimate', () => {
   )
 })
 
-test(
-  'builds prompt with every selected trip preference and estimate provenance',
-  () => {
-    const estimate = {
-      total: { low: 45000, high: 60000 },
-      perPerson: { low: 11250, high: 15000 },
-      rateStatus: 'PLACEHOLDER',
-      agencySample: false,
-      ratesMayBeOutdated: false,
-      rateSource: 'Market reference – placeholder',
-      lines: [],
-    }
-    const prompt = context.buildPrompt_(
-      { ...validInput, costEstimate: estimate },
-      [],
-    )
-    assert.match(prompt, /totalBudgetINR/)
-    assert.match(prompt, /passengerCounts/)
-    assert.match(prompt, /travelMode/)
-    assert.match(prompt, /appCostEstimate/)
-    assert.match(prompt, /45000/)
-  },
-)
+test('builds prompt with every selected trip preference and estimate provenance', () => {
+  const estimate = {
+    total: { low: 45000, high: 60000 },
+    perPerson: { low: 11250, high: 15000 },
+    rateStatus: 'PLACEHOLDER',
+    agencySample: false,
+    ratesMayBeOutdated: false,
+    rateSource: 'Market reference – placeholder',
+    lines: [],
+  }
+  const prompt = context.buildPrompt_(
+    { ...validInput, costEstimate: estimate },
+    [],
+  )
+  assert.match(prompt, /totalBudgetINR/)
+  assert.match(prompt, /passengerCounts/)
+  assert.match(prompt, /travelMode/)
+  assert.match(prompt, /appCostEstimate/)
+  assert.match(prompt, /45000/)
+})
