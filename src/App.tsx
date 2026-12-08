@@ -1189,6 +1189,16 @@ function App() {
             startDate={trip.startDate}
             days={trip.days}
             travellers={trip.travellers}
+            adults={trip.adults}
+            children={trip.children}
+            youngChildren={trip.youngChildren}
+            seniors={trip.seniors}
+            budget={trip.budget}
+            vehicle={trip.vehicle}
+            hotelCategory={trip.hotelCategory}
+            season={trip.season}
+            travelMode={trip.travelMode}
+            style={trip.style}
           />
           <div className="cost-estimate-card" aria-live="polite">
             <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
