@@ -28,6 +28,7 @@
 ## Verification
 
 The latest successful GitHub Actions run performs:
+
 1. Production dependency audit (`npm audit --omit=dev --audit-level=high`).
 2. Full dependency audit summary.
 3. Prettier format check.
