@@ -45,7 +45,7 @@ export const costCopy = {
     budgetWithin: 'Budget covers the current PLACEHOLDER range.',
     notQuote: 'This is not a booking quote.',
     feasibility:
-      'Driving feasibility warning: the round-trip route averages over 500 km per day. Consider more days or public transport.',
+      'Driving feasibility warning: the complete driven distance (route plus local sightseeing) averages over 500 km per day. Consider more days or public transport.',
     tooFew:
       'The selected trip duration is too short for this route at the 500 km/day planning limit.',
     total: 'Estimated total range',
@@ -100,7 +100,7 @@ export const costCopy = {
     budgetWithin: 'বর্তমান PLACEHOLDER হিসাব অনুযায়ী বাজেট যথেষ্ট।',
     notQuote: 'এটি বুকিং কোটেশন নয়।',
     feasibility:
-      'ড্রাইভিং সতর্কতা: রুটের যাতায়াতের গড় দূরত্ব দৈনিক ৫০০ কিমির বেশি। বেশি দিন বা গণপরিবহন বিবেচনা করুন।',
+      'ড্রাইভিং সতর্কতা: রুট ও স্থানীয় দর্শনীয় স্থান মিলিয়ে গাড়ির দৈনিক গড় দূরত্ব ৫০০ কিমির বেশি। বেশি দিন বা গণপরিবহন বিবেচনা করুন।',
     tooFew:
       'দৈনিক ৫০০ কিমি পরিকল্পনা সীমা অনুযায়ী এই রুটের জন্য নির্বাচিত দিন যথেষ্ট নয়।',
     total: 'সম্ভাব্য মোট খরচ',
@@ -156,7 +156,7 @@ export const costCopy = {
     budgetWithin: 'मौजूदा PLACEHOLDER सीमा के अनुसार बजट पर्याप्त है।',
     notQuote: 'यह बुकिंग कोटेशन नहीं है।',
     feasibility:
-      'ड्राइविंग चेतावनी: राउंड-ट्रिप रूट का औसत प्रतिदिन 500 किमी से अधिक है। अधिक दिन या सार्वजनिक परिवहन पर विचार करें।',
+      'ड्राइविंग चेतावनी: रूट और स्थानीय दर्शनीय स्थलों सहित दैनिक औसत ड्राइविंग दूरी 500 किमी से अधिक है। अधिक दिन या सार्वजनिक परिवहन पर विचार करें।',
     tooFew:
       '500 किमी/दिन की योजना सीमा के अनुसार इस रूट के लिए चुने गए दिन बहुत कम हैं।',
     total: 'अनुमानित कुल सीमा',
