@@ -749,6 +749,11 @@ function App() {
     setTrip((current) => {
       const next = { ...current, [key]: value }
       if (key === 'adults' || key === 'children' || key === 'seniors') {
+        const otherTravellers =
+          (key === 'adults' ? 0 : Number(next.adults)) +
+          (key === 'children' ? 0 : Number(next.children)) +
+          (key === 'seniors' ? 0 : Number(next.seniors))
+        next[key] = Math.min(20 - otherTravellers, Math.max(0, Number(value)))
         next.travellers =
           Number(next.adults) + Number(next.children) + Number(next.seniors)
         next.youngChildren = Math.min(
