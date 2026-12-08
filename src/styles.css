@@ -1940,31 +1940,42 @@ a {
     background: #fff !important;
     color: #243c32 !important;
   }
-  body * {
-    visibility: hidden !important;
+  body.travel-pdf-print-mode {
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  .travel-pdf-document,
-  .travel-pdf-document * {
-    visibility: visible !important;
+  /* The PDF is portalled directly into body. Hide the app shell completely,
+     rather than using visibility:hidden (which preserves its empty layout). */
+  body.travel-pdf-print-mode > *:not(.travel-pdf-document) {
+    display: none !important;
   }
-  .travel-pdf-document {
+  body.travel-pdf-print-mode > .travel-pdf-document {
     display: block !important;
-    position: absolute !important;
-    inset: 0 auto auto 0 !important;
-    width: 100% !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     color: #263b32 !important;
     font-family: Arial, sans-serif !important;
     font-size: 10pt !important;
     line-height: 1.55 !important;
+    visibility: visible !important;
+  }
+  .travel-pdf-document * {
+    visibility: visible !important;
+    box-sizing: border-box !important;
   }
   .travel-pdf-cover {
     position: relative;
-    height: 245px;
+    height: 225px;
     overflow: hidden;
     border-radius: 16px;
     background: #1e493c;
     color: #fff;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
   .travel-pdf-cover img {
     width: 100%;
@@ -2007,6 +2018,8 @@ a {
   }
   .travel-pdf-summary {
     display: grid;
+    break-inside: avoid;
+    page-break-inside: avoid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     padding: 18px 0;
