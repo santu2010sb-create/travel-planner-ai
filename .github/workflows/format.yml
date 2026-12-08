@@ -2,7 +2,7 @@ name: Format source files
 
 on:
   push:
-    branches: [main, upgrade/production-readiness, feature/date-aware-itinerary-premium-pdf]
+    branches: [main, upgrade/production-readiness, feature/date-aware-itinerary-premium-pdf, fix/mobile-pdf-pagination]
   workflow_dispatch:
 
 permissions:
