@@ -15,6 +15,16 @@ type Props = {
   startDate: string
   days: number
   travellers: number
+  adults: number
+  children: number
+  youngChildren: number
+  seniors: number
+  budget: number
+  vehicle: 'sedan' | 'innova' | 'tempoTraveller'
+  hotelCategory: 'budget' | 'standard' | 'premium'
+  season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'
+  travelMode: 'car-from-origin' | 'public-to-hub'
+  style: string
 }
 
 const labels = {
@@ -86,6 +96,16 @@ export default function TravelChat({
   startDate,
   days,
   travellers,
+  adults,
+  children,
+  youngChildren,
+  seniors,
+  budget,
+  vehicle,
+  hotelCategory,
+  season,
+  travelMode,
+  style,
 }: Props) {
   const t = labels[lang]
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -123,6 +143,16 @@ export default function TravelChat({
           startDate,
           days,
           travellers,
+          adults,
+          children,
+          youngChildren,
+          seniors,
+          budget,
+          vehicle,
+          hotelCategory,
+          season,
+          travelMode,
+          style,
           language: lang,
           message,
           history: messages.slice(-8).map(({ role, content }) => ({
