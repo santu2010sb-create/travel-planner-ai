@@ -2136,7 +2136,6 @@ a {
   }
 }
 
-
 /* Reliable print root: detach the brochure from scroll/overflow containers. */
 @media print {
   @page {

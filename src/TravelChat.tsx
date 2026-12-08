@@ -444,7 +444,8 @@ export default function TravelChat({
           <header className="travel-pdf-cover">
             <img
               src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=88"
-              alt="Himalayan mountain landscape near Darjeeling" loading="eager"
+              alt="Himalayan mountain landscape near Darjeeling"
+              loading="eager"
             />
             <div className="travel-pdf-cover-shade" />
             <div className="travel-pdf-cover-copy">
