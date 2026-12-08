@@ -442,7 +442,7 @@ export default function TravelChat({
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
                 alt="Darjeeling tea gardens"
-              loading="eager"
+                loading="eager"
               />
               <div className="travel-pdf-cover-shade" />
               <div className="travel-pdf-cover-copy">
