@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Bot, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
+import type { CostEstimate } from './lib/costEngine'
 
 type ChatMessage = {
   role: 'user' | 'assistant'
@@ -25,6 +26,7 @@ type Props = {
   season: 'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'
   travelMode: 'car-from-origin' | 'public-to-hub'
   style: string
+  costEstimate: CostEstimate | null
 }
 
 const labels = {
@@ -106,6 +108,7 @@ export default function TravelChat({
   season,
   travelMode,
   style,
+  costEstimate,
 }: Props) {
   const t = labels[lang]
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -153,6 +156,20 @@ export default function TravelChat({
           season,
           travelMode,
           style,
+          costEstimate: costEstimate
+            ? {
+                total: costEstimate.total,
+                perPerson: costEstimate.perPerson,
+                perDay: costEstimate.perDay,
+                rateStatus: costEstimate.rateStatus,
+                rateSource: costEstimate.rateSource,
+                rateUpdatedAt: costEstimate.rateUpdatedAt,
+                lines: costEstimate.lines.map((line) => ({
+                  key: line.key,
+                  amount: line.amount,
+                })),
+              }
+            : null,
           language: lang,
           message,
           history: messages.slice(-6).map(({ role, content }) => ({
