@@ -3,3 +3,4 @@
 export const TRAVEL_API_URL =
   "https://script.google.com/macros/s/" +
   "AKfycby6HM4GPrTKDxy_J1mKU-td-SBt18TRQHIof3V6AOpXOiBF3Dr68dDXJNynLybtyN-33w/exec";
+
