@@ -9,6 +9,99 @@ type ChatMessage = {
   sources?: { title: string; url: string }[]
 }
 
+
+function renderInlineMarkdown(text: string) {
+  return text
+    .split(/(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g)
+    .map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>
+      }
+      if (part.startsWith('*') && part.endsWith('*')) {
+        return <em key={index}>{part.slice(1, -1)}</em>
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return <code key={index}>{part.slice(1, -1)}</code>
+      }
+      return part
+    })
+}
+
+function MarkdownMessage({ content }: { content: string }) {
+  const lines = content.replace(/\\r/g, '').split('\\n')
+  const blocks: Array<{ type: 'paragraph' | 'heading' | 'list' | 'rule'; level?: number; items?: string[]; text?: string }> = []
+  let paragraph: string[] = []
+  let list: string[] = []
+
+  const flushParagraph = () => {
+    if (paragraph.length) {
+      blocks.push({ type: 'paragraph', text: paragraph.join(' ') })
+      paragraph = []
+    }
+  }
+  const flushList = () => {
+    if (list.length) {
+      blocks.push({ type: 'list', items: list })
+      list = []
+    }
+  }
+
+  lines.forEach((rawLine) => {
+    const line = rawLine.trim()
+    if (!line) {
+      flushParagraph()
+      flushList()
+      return
+    }
+    if (/^([-*_])\\1{2,}$/.test(line)) {
+      flushParagraph()
+      flushList()
+      blocks.push({ type: 'rule' })
+      return
+    }
+    const heading = line.match(/^(#{1,4})\\s+(.+)$/)
+    if (heading) {
+      flushParagraph()
+      flushList()
+      blocks.push({ type: 'heading', level: heading[1].length, text: heading[2] })
+      return
+    }
+    if (/^([-*+]\\s+|\\d+[.)]\\s+)/.test(line)) {
+      flushParagraph()
+      list.push(line.replace(/^([-*+]\\s+|\\d+[.)]\\s+)/, ''))
+      return
+    }
+    flushList()
+    paragraph.push(line)
+  })
+  flushParagraph()
+  flushList()
+
+  return (
+    <div className="travel-chat-markdown">
+      {blocks.map((block, index) => {
+        if (block.type === 'rule') return <hr key={index} />
+        if (block.type === 'heading') {
+          const headingText = renderInlineMarkdown(block.text || '')
+          if (block.level === 1) return <h4 key={index}>{headingText}</h4>
+          if (block.level === 2) return <h5 key={index}>{headingText}</h5>
+          return <h6 key={index}>{headingText}</h6>
+        }
+        if (block.type === 'list') {
+          return (
+            <ul key={index}>
+              {block.items?.map((item, itemIndex) => (
+                <li key={itemIndex}>{renderInlineMarkdown(item)}</li>
+              ))}
+            </ul>
+          )
+        }
+        return <p key={index}>{renderInlineMarkdown(block.text || '')}</p>
+      })}
+    </div>
+  )
+}
+
 type Props = {
   lang: 'en' | 'bn' | 'hi'
   destination: string
@@ -218,7 +311,7 @@ export default function TravelChat({
         {messages.map((item, index) => (
           <article className={`travel-chat-message ${item.role}`} key={index}>
             <div className="travel-chat-bubble">
-              <p>{item.content}</p>
+              <MarkdownMessage content={item.content} />
               {item.sources && item.sources.length > 0 && (
                 <div className="travel-chat-sources">
                   <b>{t.sources}</b>
