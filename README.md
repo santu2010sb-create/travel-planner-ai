@@ -63,6 +63,8 @@ npm run build
 npm run preview
 ```
 
+The `npm test` command runs both the Vitest cost-engine suite and Node-based Apps Script request/prompt validation tests.
+
 ## Deployment
 
 GitHub Actions runs format checks, unit tests and a production build. It deploys `dist/` to GitHub Pages only from `main`; pull requests and the isolated upgrade branch are validation-only.
