@@ -12,7 +12,7 @@ type ChatMessage = {
 
 function renderInlineMarkdown(text: string) {
   return text
-    .split(/(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g)
+    .split(/(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/g)
     .map((part, index) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return <strong key={index}>{part.slice(2, -2)}</strong>
@@ -28,7 +28,7 @@ function renderInlineMarkdown(text: string) {
 }
 
 function MarkdownMessage({ content }: { content: string }) {
-  const lines = content.replace(/\\r/g, '').split('\\n')
+  const lines = content.replace(/\r/g, '').split('\n')
   const blocks: Array<{ type: 'paragraph' | 'heading' | 'list' | 'rule'; level?: number; items?: string[]; text?: string }> = []
   let paragraph: string[] = []
   let list: string[] = []
@@ -53,22 +53,22 @@ function MarkdownMessage({ content }: { content: string }) {
       flushList()
       return
     }
-    if (/^([-*_])\\1{2,}$/.test(line)) {
+    if (/^([-*_])\1{2,}$/.test(line)) {
       flushParagraph()
       flushList()
       blocks.push({ type: 'rule' })
       return
     }
-    const heading = line.match(/^(#{1,4})\\s+(.+)$/)
+    const heading = line.match(/^(#{1,4})\s+(.+)$/)
     if (heading) {
       flushParagraph()
       flushList()
       blocks.push({ type: 'heading', level: heading[1].length, text: heading[2] })
       return
     }
-    if (/^([-*+]\\s+|\\d+[.)]\\s+)/.test(line)) {
+    if (/^([-*+]\s+|\d+[.)]\s+)/.test(line)) {
       flushParagraph()
-      list.push(line.replace(/^([-*+]\\s+|\\d+[.)]\\s+)/, ''))
+      list.push(line.replace(/^([-*+]\s+|\d+[.)]\s+)/, ''))
       return
     }
     flushList()
