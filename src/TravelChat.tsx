@@ -251,7 +251,6 @@ export default function TravelChat({
           ))}
         </div>
       )}
-      \n{' '}
       {notice && (
         <p className="travel-chat-notice" role="status">
           {notice}
