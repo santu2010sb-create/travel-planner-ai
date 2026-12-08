@@ -44,8 +44,22 @@ function doPost(e) {
     const status = response.getResponseCode();
     const body = response.getContentText();
     if (status < 200 || status >= 300) {
-      console.error('Gemini provider error ' + status + ': ' + body.slice(0, 400));
-      return jsonOutput({ error: 'ai-provider-error', message: 'AI provider request failed. Check the selected free model and API quota.', providerStatus: status });
+      let providerMessage = 'The Gemini API rejected the request.';
+      let providerCode = '';
+      try {
+        const providerError = JSON.parse(body).error || {};
+        providerMessage = String(providerError.message || providerMessage).slice(0, 500);
+        providerCode = String(providerError.status || '');
+      } catch (parseError) {
+        providerMessage = body.slice(0, 300) || providerMessage;
+      }
+      console.error('Gemini provider error ' + status + ' (' + providerCode + '): ' + providerMessage);
+      return jsonOutput({
+        error: 'ai-provider-error',
+        message: 'Gemini API error (' + status + '): ' + providerMessage,
+        providerStatus: status,
+        providerCode: providerCode
+      });
     }
     const result = JSON.parse(body);
     const answer = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || [])
