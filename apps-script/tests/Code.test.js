@@ -10,7 +10,11 @@ const context = {
   ContentService: {},
   Utilities: {
     formatDate(date, timezone, pattern) {
-      if (pattern === 'EEEE') return new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(date)
+      if (pattern === 'EEEE')
+        return new Intl.DateTimeFormat('en-US', {
+          weekday: 'long',
+          timeZone: 'UTC',
+        }).format(date)
       return date.toISOString().slice(0, 10)
     },
   },
@@ -97,7 +101,6 @@ test('builds prompt with every selected trip preference and estimate provenance'
   assert.match(prompt, /appCostEstimate/)
   assert.match(prompt, /45000/)
 })
-
 
 test('rejects impossible calendar dates', () => {
   assert.match(
