@@ -749,6 +749,17 @@ function App() {
     setTrip((current) => {
       const next = { ...current, [key]: value }
       if (key === 'adults' || key === 'children' || key === 'seniors') {
+        const otherTravellers =
+          (key === 'adults' ? 0 : Number(next.adults)) +
+          (key === 'children' ? 0 : Number(next.children)) +
+          (key === 'seniors' ? 0 : Number(next.seniors))
+        const selectedCount = Math.min(
+          20 - otherTravellers,
+          Math.max(0, Number(value)),
+        )
+        if (key === 'adults') next.adults = selectedCount
+        if (key === 'children') next.children = selectedCount
+        if (key === 'seniors') next.seniors = selectedCount
         next.travellers =
           Number(next.adults) + Number(next.children) + Number(next.seniors)
         next.youngChildren = Math.min(
@@ -1189,6 +1200,17 @@ function App() {
             startDate={trip.startDate}
             days={trip.days}
             travellers={trip.travellers}
+            adults={trip.adults}
+            children={trip.children}
+            youngChildren={trip.youngChildren}
+            seniors={trip.seniors}
+            budget={trip.budget}
+            vehicle={trip.vehicle}
+            hotelCategory={trip.hotelCategory}
+            season={trip.season}
+            travelMode={trip.travelMode}
+            style={trip.style}
+            costEstimate={costEstimate}
           />
           <div className="cost-estimate-card" aria-live="polite">
             <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>

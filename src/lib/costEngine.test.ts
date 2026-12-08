@@ -51,7 +51,12 @@ describe('city validation', () => {
 
   it('rejects invalid duration and travellers', () => {
     expect(calc({ days: 0 })).toBeNull()
+    expect(calc({ days: 1.5 })).toBeNull()
     expect(calc({ adults: 0 })).toBeNull()
+    expect(calc({ children: -1 })).toBeNull()
+    expect(calc({ adults: Number.NaN })).toBeNull()
+    expect(calc({ vehicle: 'unknown' as never })).toBeNull()
+    expect(calc({ hotelCategory: 'unknown' as never })).toBeNull()
   })
 })
 
@@ -201,7 +206,7 @@ describe('route feasibility', () => {
     }
 
     expect(rateData._meta.drivingKmPerDayLimit).toBe(500)
-    expect(result.averageRouteKmPerDay).toBe(620)
+    expect(result.averageDrivenKmPerDay).toBe(690)
     expect(result.feasibilityWarning).toBe(true)
     expect(result.daysTooFewForRoute).toBe(true)
   })

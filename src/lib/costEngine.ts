@@ -52,7 +52,7 @@ export type CostEstimate = {
   routeKmRoundTrip: number
   localSightseeingKm: number
   extraKm: number
-  averageRouteKmPerDay: number
+  averageDrivenKmPerDay: number
   minimumRouteDays: number
   feasibilityWarning: boolean
   daysTooFewForRoute: boolean
@@ -301,16 +301,31 @@ export function calculateTripCost(
     }
   }
 
-  const adults = Math.max(0, Math.floor(input.adults))
-  const children = Math.max(0, Math.floor(input.children ?? 0))
-  const seniors = Math.max(0, Math.floor(input.seniors ?? 0))
-  const travellers = adults + children + seniors
-
-  if (!Number.isFinite(input.days) || input.days < 1 || travellers < 1) {
+  const rawCounts = [
+    input.adults,
+    input.children ?? 0,
+    input.seniors ?? 0,
+    input.youngChildren ?? 0,
+  ]
+  if (
+    !Number.isInteger(input.days) ||
+    input.days < 1 ||
+    input.days > 30 ||
+    rawCounts.some((count) => !Number.isInteger(count) || count < 0) ||
+    !Number.isFinite(input.budget ?? 0) ||
+    (input.budget ?? 0) < 0 ||
+    !['car-from-origin', 'public-to-hub'].includes(input.travelMode)
+  ) {
     return null
   }
 
-  const days = Math.floor(input.days)
+  const adults = input.adults
+  const children = input.children ?? 0
+  const seniors = input.seniors ?? 0
+  const travellers = adults + children + seniors
+  if (travellers < 1 || travellers > 20) return null
+
+  const days = input.days
   const nights = Math.max(0, days - 1)
   if (agencyId) {
     const agency = sources.agencies.find((item) => item.id === agencyId)!
@@ -358,6 +373,14 @@ export function calculateTripCost(
 
   const vehicle = selectedRates.vehicles[input.vehicle ?? 'innova']
   const season = selectedRates.seasonMultipliers[input.season ?? 'normal']
+  const hotelCategory = input.hotelCategory ?? 'standard'
+  if (
+    !vehicle ||
+    !season ||
+    !['budget', 'standard', 'premium'].includes(hotelCategory)
+  ) {
+    return null
+  }
   const youngChildren = Math.min(
     children,
     Math.max(0, Math.floor(input.youngChildren ?? 0)),
@@ -394,7 +417,7 @@ export function calculateTripCost(
         ])
 
   const hotel = multiply(
-    destination.hotelPerRoomNight[input.hotelCategory ?? 'standard'],
+    destination.hotelPerRoomNight[hotelCategory],
     rooms * nights,
   )
   const food = multiply(destination.foodPerPersonDay, foodUnits * days)
@@ -473,9 +496,9 @@ export function calculateTripCost(
     high: round(subtotal.high * 0.15),
   }
   const total = add(subtotal, buffer)
-  const averageRouteKmPerDay = routeKmRoundTrip / days
+  const averageDrivenKmPerDay = totalKm / days
   const drivingLimit = selectedRates._meta.drivingKmPerDayLimit
-  const minimumRouteDays = Math.ceil(routeKmRoundTrip / drivingLimit)
+  const minimumRouteDays = Math.ceil(totalKm / drivingLimit)
   const budgetStatus =
     input.budget === undefined
       ? 'not-provided'
@@ -500,11 +523,11 @@ export function calculateTripCost(
     routeKmRoundTrip,
     localSightseeingKm,
     extraKm,
-    averageRouteKmPerDay,
+    averageDrivenKmPerDay,
     minimumRouteDays,
     feasibilityWarning:
       input.travelMode === 'car-from-origin' &&
-      averageRouteKmPerDay > drivingLimit,
+      averageDrivenKmPerDay > drivingLimit,
     daysTooFewForRoute:
       input.travelMode === 'car-from-origin' && days < minimumRouteDays,
     lines: adjustedLines,

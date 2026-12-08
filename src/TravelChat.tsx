@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Bot, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
+import type { CostEstimate } from './lib/costEngine'
 
 type ChatMessage = {
   role: 'user' | 'assistant'
@@ -15,6 +16,18 @@ type Props = {
   startDate: string
   days: number
   travellers: number
+  adults: number
+  children: number
+  youngChildren: number
+  seniors: number
+  budget: number
+  vehicle: 'sedan' | 'innova' | 'tempoTraveller'
+  hotelCategory: 'budget' | 'standard' | 'premium'
+  season:
+    'offSeason' | 'normal' | 'summer' | 'puja' | 'christmasNewYear' | 'monsoon'
+  travelMode: 'car-from-origin' | 'public-to-hub'
+  style: string
+  costEstimate: CostEstimate | null
 }
 
 const labels = {
@@ -86,6 +99,17 @@ export default function TravelChat({
   startDate,
   days,
   travellers,
+  adults,
+  children,
+  youngChildren,
+  seniors,
+  budget,
+  vehicle,
+  hotelCategory,
+  season,
+  travelMode,
+  style,
+  costEstimate,
 }: Props) {
   const t = labels[lang]
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -123,11 +147,38 @@ export default function TravelChat({
           startDate,
           days,
           travellers,
+          adults,
+          children,
+          youngChildren,
+          seniors,
+          budget,
+          vehicle,
+          hotelCategory,
+          season,
+          travelMode,
+          style,
+          costEstimate: costEstimate
+            ? {
+                total: costEstimate.total,
+                perPerson: costEstimate.perPerson,
+                perDay: costEstimate.perDay,
+                rateStatus: costEstimate.rateStatus,
+                agencySample: costEstimate.agencySample,
+                ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
+                confirmBeforeBooking: costEstimate.confirmBeforeBooking,
+                rateSource: costEstimate.rateSource,
+                rateUpdatedAt: costEstimate.rateUpdatedAt,
+                lines: costEstimate.lines.map((line) => ({
+                  key: line.key,
+                  amount: line.amount,
+                })),
+              }
+            : null,
           language: lang,
           message,
-          history: messages.slice(-8).map(({ role, content }) => ({
+          history: messages.slice(-4).map(({ role, content }) => ({
             role,
-            content,
+            content: content.slice(0, 800),
           })),
         }),
       })
@@ -201,7 +252,6 @@ export default function TravelChat({
           ))}
         </div>
       )}
-      \n{' '}
       {notice && (
         <p className="travel-chat-notice" role="status">
           {notice}

@@ -7,9 +7,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "vitest run",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.{ts,json,md}\" \".github/workflows/*.yml\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"*.{ts,json,md}\" \".github/workflows/*.yml\""
+    "test": "vitest run && node --test apps-script/tests/*.test.js",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"apps-script/tests/*.js\" \"*.{ts,json,md}\" \".github/workflows/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"apps-script/tests/*.js\" \"*.{ts,json,md}\" \".github/workflows/*.yml\""
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -21,8 +21,8 @@
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.7.2",
-    "vite": "^6.0.7",
-    "vitest": "^2.1.8",
+    "vite": "^6.4.4",
+    "vitest": "^4.1.12",
     "prettier": "^3.5.3"
   }
 }
