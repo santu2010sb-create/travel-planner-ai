@@ -227,7 +227,7 @@ export default function TravelChat({
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
 
-  function downloadTripPdf() {
+  async function downloadTripPdf() {
     const previousTitle = document.title
     const safeDestination =
       destination
@@ -244,10 +244,27 @@ export default function TravelChat({
     document.body.classList.add('travel-pdf-print-mode')
     window.addEventListener('afterprint', restorePrintState, { once: true })
 
-    // Allow the browser one paint to apply the isolated print layout.
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => window.print())
-    })
+    // Wait for the cover image before opening the print dialog so it is
+    // included in Android Chrome's generated PDF whenever the host is reachable.
+    const coverImage = document.querySelector<HTMLImageElement>(
+      '.travel-pdf-document .travel-pdf-cover img',
+    )
+    if (coverImage) {
+      coverImage.loading = 'eager'
+      try {
+        await coverImage.decode()
+      } catch {
+        // Keep the designed green/gold cover fallback if the image host fails.
+      }
+    }
+
+    // Allow the browser a paint to apply the isolated print layout.
+    await new Promise<void>((resolve) =>
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => resolve()),
+      ),
+    )
+    window.print()
   }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -425,6 +442,7 @@ export default function TravelChat({
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
                 alt="Darjeeling tea gardens"
+              loading="eager"
               />
               <div className="travel-pdf-cover-shade" />
               <div className="travel-pdf-cover-copy">
