@@ -58,4 +58,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Trigger formatting pass for premium chat refinement.
+# Validate formatted premium chat refinement and deploy only after checks pass.
