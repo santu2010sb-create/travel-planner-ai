@@ -103,7 +103,7 @@ function validateInput(value) {
   }
   if (!['en', 'bn', 'hi'].includes(value.language)) return 'Choose English, Bengali or Hindi.';
   if (typeof value.message !== 'string' || !value.message.trim() || value.message.length > 4000) return 'Message must be under 4,000 characters.';
-  if (value.history !== undefined && (!Array.isArray(value.history) || value.history.length > 6 || value.history.some(function(item) { return !item || !['user', 'assistant'].includes(item.role) || typeof item.content !== 'string' || item.content.length > 1200; }))) return 'Conversation history is invalid.';
+  if (value.history !== undefined && (!Array.isArray(value.history) || value.history.length > 4 || value.history.some(function(item) { return !item || !['user', 'assistant'].includes(item.role) || typeof item.content !== 'string' || item.content.length > 800; }))) return 'Conversation history is invalid.';
   return null;
 }
 
