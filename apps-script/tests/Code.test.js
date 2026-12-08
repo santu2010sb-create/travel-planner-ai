@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../Code.gs', import.meta.url), 'utf8')
 const context = {
   console,
   LockService: {},
-  ContentService: {},
+  ContentService: {},\n  Utilities: {\n    formatDate(date, timezone, pattern) {\n      if (pattern === 'EEEE') return new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(date);\n      return date.toISOString().slice(0, 10);\n    },\n  },
 }
 vm.createContext(context)
 vm.runInContext(source, context)
@@ -90,4 +90,23 @@ test('builds prompt with every selected trip preference and estimate provenance'
   assert.match(prompt, /travelMode/)
   assert.match(prompt, /appCostEstimate/)
   assert.match(prompt, /45000/)
+})
+
+
+test('rejects impossible calendar dates', () => {
+  assert.match(
+    context.validateInput({ ...validInput, startDate: '2027-02-30' }),
+    /valid calendar travel date/,
+  )
+})
+
+test('builds the exact day-by-day calendar with weekdays', () => {
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(context.buildTripCalendar_('2026-12-18', 3))),
+    [
+      { day: 1, date: '2026-12-18', weekday: 'Friday' },
+      { day: 2, date: '2026-12-19', weekday: 'Saturday' },
+      { day: 3, date: '2026-12-20', weekday: 'Sunday' },
+    ],
+  )
 })
