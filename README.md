@@ -15,13 +15,15 @@ A free-first multilingual travel-planning application for travellers and the ope
 - Low–high arithmetic for intercity transport, local vehicle hire, driver allowance, night halt, hotel, food, activities, permits, toll/parking and contingency.
 - Per-person and per-day ranges, budget comparison, season multipliers and a visible placeholder warning.
 - Vitest unit tests run in CI.
+- AI chat uses a Google Apps Script endpoint and Gemini server-side; provider credentials remain in Script Properties.
+- The chat receives the selected passenger mix, budget, vehicle, hotel category, season, travel mode, travel style and deterministic app estimate.
 
 **Important:** Every seeded numeric rate is a `PLACEHOLDER`, not a verified quote or market rate. Do not use these values for customer quotations until the operator replaces them with verified rates.
 
 - Travel mode exclusively selects whole-route car hire OR public transport to a hub plus local car hire; the same journey is never charged both ways.
 - Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.
 - Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.
-- Driving feasibility warnings flag round-trip route averages above 500 km/day and insufficient route days.
+- Driving feasibility warnings use the complete origin round trip plus local sightseeing distance against the configurable 500 km/day planning limit.
 - Cost labels and messages are maintained separately in English, Bengali and Hindi.
 
 ## Formatting and checks
@@ -63,15 +65,17 @@ npm run preview
 
 ## Deployment
 
-GitHub Actions builds, runs unit tests and deploys `dist/` to GitHub Pages on pushes to `main`.
+GitHub Actions runs format checks, unit tests and a production build. It deploys `dist/` to GitHub Pages only from `main`; pull requests and the isolated upgrade branch are validation-only.
+
+The AI backend is deployed separately as a Google Apps Script web app. See [Apps Script deployment and security](apps-script/README.md). Changes to `apps-script/Code.gs` do not automatically update the live endpoint.
 
 ## Roadmap
 
 - Phase 2: destination-driven day-wise itinerary data; remove legacy destination-specific hard-coding.
-- Phase 3: secure server-side AI parsing and chat responses (no browser API keys).
+- Phase 3: structured itinerary output and destination-specific transport/hotel data with verified sources.
 - Phase 4: lead capture, WhatsApp, call and PDF export.
-- Phase 5: PWA, offline support, accessibility and performance hardening.
+- Phase 5: user accounts, saved trips, PWA, offline support, accessibility and performance hardening.
 
 ## Security
 
-No AI provider key is required in Phase 1. Never put provider secrets in frontend code or commit them to this repository. Future AI calls must be proxied through a server-side function with secrets stored as environment variables.
+Never put provider secrets in frontend code or commit them to this repository. The current Google Apps Script backend reads `GEMINI_API_KEY` and optional `GEMINI_MODEL` from Script Properties. It is a public prototype endpoint with a global daily request cap, not a user-authenticated production API. Review the deployment guide before exposing it to significant traffic.
