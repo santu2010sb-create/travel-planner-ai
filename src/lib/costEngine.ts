@@ -301,11 +301,19 @@ export function calculateTripCost(
     }
   }
 
-  const rawCounts = [input.adults, input.children ?? 0, input.seniors ?? 0, input.youngChildren ?? 0]
+  const rawCounts = [
+    input.adults,
+    input.children ?? 0,
+    input.seniors ?? 0,
+    input.youngChildren ?? 0,
+  ]
   if (
-    !Number.isInteger(input.days) || input.days < 1 || input.days > 30 ||
+    !Number.isInteger(input.days) ||
+    input.days < 1 ||
+    input.days > 30 ||
     rawCounts.some((count) => !Number.isInteger(count) || count < 0) ||
-    !Number.isFinite(input.budget ?? 0) || (input.budget ?? 0) < 0 ||
+    !Number.isFinite(input.budget ?? 0) ||
+    (input.budget ?? 0) < 0 ||
     !['car-from-origin', 'public-to-hub'].includes(input.travelMode)
   ) {
     return null
@@ -366,7 +374,13 @@ export function calculateTripCost(
   const vehicle = selectedRates.vehicles[input.vehicle ?? 'innova']
   const season = selectedRates.seasonMultipliers[input.season ?? 'normal']
   const hotelCategory = input.hotelCategory ?? 'standard'
-  if (!vehicle || !season || !['budget', 'standard', 'premium'].includes(hotelCategory)) return null
+  if (
+    !vehicle ||
+    !season ||
+    !['budget', 'standard', 'premium'].includes(hotelCategory)
+  ) {
+    return null
+  }
   const youngChildren = Math.min(
     children,
     Math.max(0, Math.floor(input.youngChildren ?? 0)),
