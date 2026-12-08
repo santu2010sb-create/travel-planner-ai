@@ -753,7 +753,13 @@ function App() {
           (key === 'adults' ? 0 : Number(next.adults)) +
           (key === 'children' ? 0 : Number(next.children)) +
           (key === 'seniors' ? 0 : Number(next.seniors))
-        next[key] = Math.min(20 - otherTravellers, Math.max(0, Number(value)))
+        const selectedCount = Math.min(
+          20 - otherTravellers,
+          Math.max(0, Number(value)),
+        )
+        if (key === 'adults') next.adults = selectedCount
+        if (key === 'children') next.children = selectedCount
+        if (key === 'seniors') next.seniors = selectedCount
         next.travellers =
           Number(next.adults) + Number(next.children) + Number(next.seniors)
         next.youngChildren = Math.min(
