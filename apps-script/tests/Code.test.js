@@ -71,7 +71,9 @@ test('rejects malformed deterministic cost estimate', () => {
   )
 })
 
-test('builds prompt with every selected trip preference and estimate provenance', () => {
+test(
+  'builds prompt with every selected trip preference and estimate provenance',
+  () => {
   const estimate = {
     total: { low: 45000, high: 60000 },
     perPerson: { low: 11250, high: 15000 },
@@ -90,4 +92,5 @@ test('builds prompt with every selected trip preference and estimate provenance'
   assert.match(prompt, /travelMode/)
   assert.match(prompt, /appCostEstimate/)
   assert.match(prompt, /45000/)
-})
+  },
+)
