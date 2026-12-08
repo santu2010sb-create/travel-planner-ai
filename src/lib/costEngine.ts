@@ -52,7 +52,7 @@ export type CostEstimate = {
   routeKmRoundTrip: number
   localSightseeingKm: number
   extraKm: number
-  averageRouteKmPerDay: number
+  averageDrivenKmPerDay: number
   minimumRouteDays: number
   feasibilityWarning: boolean
   daysTooFewForRoute: boolean
@@ -496,7 +496,7 @@ export function calculateTripCost(
     high: round(subtotal.high * 0.15),
   }
   const total = add(subtotal, buffer)
-  const averageRouteKmPerDay = totalKm / days
+  const averageDrivenKmPerDay = totalKm / days
   const drivingLimit = selectedRates._meta.drivingKmPerDayLimit
   const minimumRouteDays = Math.ceil(totalKm / drivingLimit)
   const budgetStatus =
@@ -523,11 +523,11 @@ export function calculateTripCost(
     routeKmRoundTrip,
     localSightseeingKm,
     extraKm,
-    averageRouteKmPerDay,
+    averageDrivenKmPerDay,
     minimumRouteDays,
     feasibilityWarning:
       input.travelMode === 'car-from-origin' &&
-      averageRouteKmPerDay > drivingLimit,
+      averageDrivenKmPerDay > drivingLimit,
     daysTooFewForRoute:
       input.travelMode === 'car-from-origin' && days < minimumRouteDays,
     lines: adjustedLines,
