@@ -2135,3 +2135,101 @@ a {
     page-break-after: avoid;
   }
 }
+
+/* Reliable print root: detach the brochure from scroll/overflow containers. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  html,
+  body {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  body > *:not(.travel-pdf-print-root) {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .travel-pdf-print-root,
+  .travel-pdf-print-root * {
+    visibility: visible !important;
+  }
+  .travel-pdf-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .travel-pdf-print-root .travel-pdf-document {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #263b32 !important;
+    font-family: Arial, sans-serif !important;
+  }
+  .travel-pdf-cover {
+    display: block !important;
+    position: relative !important;
+    height: 230px !important;
+    min-height: 230px !important;
+    margin: 0 0 12px !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #153d34, #78917a) !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .travel-pdf-cover img {
+    display: block !important;
+    width: 100% !important;
+    height: 230px !important;
+    object-fit: cover !important;
+  }
+  .travel-pdf-summary,
+  .travel-pdf-budget,
+  .travel-pdf-footer {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .travel-pdf-itinerary {
+    display: block !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  .travel-pdf-itinerary h4,
+  .travel-pdf-itinerary h5,
+  .travel-pdf-itinerary h6 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .travel-pdf-itinerary p,
+  .travel-pdf-itinerary li {
+    orphans: 3;
+    widows: 3;
+  }
+  .travel-pdf-sources {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}

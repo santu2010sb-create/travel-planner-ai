@@ -226,7 +226,10 @@ export default function TravelChat({
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
 
-  function downloadTripPdf() {
+  async function downloadTripPdf() {
+    const source = document.querySelector<HTMLElement>('.travel-pdf-document')
+    if (!source) return
+
     const previousTitle = document.title
     const safeDestination =
       destination
@@ -234,10 +237,38 @@ export default function TravelChat({
         .replace(/[^a-z0-9]+/gi, '-')
         .replace(/^-|-$/g, '') || 'trip'
     document.title = `${safeDestination}-travel-itinerary`
-    window.print()
-    window.setTimeout(() => {
+
+    // Print from a clean body-level root so the chat card's overflow and
+    // scrolling containers cannot clip the document or create blank pages.
+    const printRoot = document.createElement('div')
+    printRoot.className = 'travel-pdf-print-root'
+    const printable = source.cloneNode(true) as HTMLElement
+    printable.removeAttribute('aria-hidden')
+    printRoot.appendChild(printable)
+    document.body.appendChild(printRoot)
+
+    const images = Array.from(printable.querySelectorAll('img'))
+    await Promise.all(
+      images.map(async (image) => {
+        image.loading = 'eager'
+        if (image.complete && image.naturalWidth > 0) return
+        try {
+          await image.decode()
+        } catch {
+          // The cover keeps its designed fallback background if an image
+          // host is unavailable; PDF generation should still continue.
+        }
+      }),
+    )
+
+    const cleanup = () => {
+      printRoot.remove()
       document.title = previousTitle
-    }, 1000)
+    }
+    window.addEventListener('afterprint', cleanup, { once: true })
+    window.print()
+    // Some mobile print providers do not dispatch afterprint consistently.
+    window.setTimeout(cleanup, 120_000)
   }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -412,8 +443,9 @@ export default function TravelChat({
         <article className="travel-pdf-document" aria-hidden="true">
           <header className="travel-pdf-cover">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
-              alt="Darjeeling tea gardens"
+              src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=88"
+              alt="Himalayan mountain landscape near Darjeeling"
+              loading="eager"
             />
             <div className="travel-pdf-cover-shade" />
             <div className="travel-pdf-cover-copy">
