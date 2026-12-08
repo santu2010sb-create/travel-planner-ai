@@ -172,9 +172,9 @@ export default function TravelChat({
             : null,
           language: lang,
           message,
-          history: messages.slice(-6).map(({ role, content }) => ({
+          history: messages.slice(-4).map(({ role, content }) => ({
             role,
-            content: content.slice(0, 1200),
+            content: content.slice(0, 800),
           })),
         }),
       })
