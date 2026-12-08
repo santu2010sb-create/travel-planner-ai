@@ -14,7 +14,7 @@ A free-first multilingual travel-planning application for travellers and the ope
 - Vehicle, hotel category and season are selectable in the planner; season multipliers apply only to car and hotel lines.
 - Low–high arithmetic for intercity transport, local vehicle hire, driver allowance, night halt, hotel, food, activities, permits, toll/parking and contingency.
 - Per-person and per-day ranges, budget comparison, season multipliers and a visible placeholder warning.
-- Vitest unit tests run in CI.
+- Vitest 4 and Vite 6.4 are used with dependency lockfile pinning; unit tests and security audit run in CI.
 - AI chat uses a Google Apps Script endpoint and Gemini server-side; provider credentials remain in Script Properties.
 - The chat receives the selected passenger mix, budget, vehicle, hotel category, season, travel mode, travel style and deterministic app estimate.
 
