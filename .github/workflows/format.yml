@@ -1,6 +1,8 @@
 name: Format source files
 
 on:
+  push:
+    branches: [upgrade/production-readiness]
   workflow_dispatch:
 
 permissions:
@@ -10,10 +12,10 @@ jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
+      - name: Check out selected branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
