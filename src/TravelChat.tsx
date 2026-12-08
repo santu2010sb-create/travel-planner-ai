@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { Bot, FileDown, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
 import type { CostEstimate } from './lib/costEngine'
@@ -226,18 +227,44 @@ export default function TravelChat({
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
 
-  function downloadTripPdf() {
+  async function downloadTripPdf() {
     const previousTitle = document.title
     const safeDestination =
       destination
         .trim()
         .replace(/[^a-z0-9]+/gi, '-')
         .replace(/^-|-$/g, '') || 'trip'
-    document.title = `${safeDestination}-travel-itinerary`
-    window.print()
-    window.setTimeout(() => {
+    const restorePrintState = () => {
       document.title = previousTitle
-    }, 1000)
+      document.body.classList.remove('travel-pdf-print-mode')
+      window.removeEventListener('afterprint', restorePrintState)
+    }
+
+    document.title = `${safeDestination}-travel-itinerary`
+    document.body.classList.add('travel-pdf-print-mode')
+    window.addEventListener('afterprint', restorePrintState, { once: true })
+
+    // Wait for the cover image before opening the print dialog so it is
+    // included in Android Chrome's generated PDF whenever the host is reachable.
+    const coverImage = document.querySelector<HTMLImageElement>(
+      '.travel-pdf-document .travel-pdf-cover img',
+    )
+    if (coverImage) {
+      coverImage.loading = 'eager'
+      try {
+        await coverImage.decode()
+      } catch {
+        // Keep the designed green/gold cover fallback if the image host fails.
+      }
+    }
+
+    // Allow the browser a paint to apply the isolated print layout.
+    await new Promise<void>((resolve) =>
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => resolve()),
+      ),
+    )
+    window.print()
   }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -408,113 +435,116 @@ export default function TravelChat({
         AI-generated planning guidance only. Prices, schedules and availability
         must be verified before booking.
       </p>
-      {latestPlan && (
-        <article className="travel-pdf-document" aria-hidden="true">
-          <header className="travel-pdf-cover">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
-              alt="Darjeeling tea gardens"
-            />
-            <div className="travel-pdf-cover-shade" />
-            <div className="travel-pdf-cover-copy">
-              <span>TRAVEL PLANNER AI · PERSONAL JOURNEY GUIDE</span>
-              <h1>{destination}</h1>
-              <p>
-                {origin} to {destination} · {days} days · {travellers}{' '}
-                travellers
-              </p>
-            </div>
-          </header>
-          <section className="travel-pdf-summary">
-            <div>
-              <small>TRAVEL DATES</small>
-              <strong>{startDate || 'Flexible dates'}</strong>
-            </div>
-            <div>
-              <small>TRAVELLERS</small>
-              <strong>
-                {travellers} · {adults} adults
-                {children ? ` · ${children} children` : ''}
-                {seniors ? ` · ${seniors} seniors` : ''}
-              </strong>
-            </div>
-            <div>
-              <small>TRAVEL STYLE</small>
-              <strong>{style}</strong>
-            </div>
-            <div>
-              <small>TRANSPORT</small>
-              <strong>
-                {travelMode === 'public-to-hub'
-                  ? 'Public transport + local vehicle'
-                  : 'Private car from origin'}
-              </strong>
-            </div>
-          </section>
-          {costEstimate && (
-            <section className="travel-pdf-budget">
-              <div className="travel-pdf-section-kicker">
-                BUDGET SNAPSHOT · INR
-              </div>
-              <h2>Estimated trip budget</h2>
-              <div className="travel-pdf-total">
-                ₹{costEstimate.total.low.toLocaleString('en-IN')} – ₹
-                {costEstimate.total.high.toLocaleString('en-IN')}
-              </div>
-              <p>
-                {costEstimate.agencySample ||
-                costEstimate.rateStatus === 'PLACEHOLDER'
-                  ? 'Illustrative sample only — not a verified quotation.'
-                  : 'Agency-provided estimate — confirm current rates before booking.'}
-              </p>
-              <div className="travel-pdf-cost-grid">
-                {costEstimate.lines.map((line) => (
-                  <div key={line.key}>
-                    <span>
-                      {line.key
-                        .replace(/([A-Z])/g, ' $1')
-                        .replace(/^./, (value) => value.toUpperCase())}
-                    </span>
-                    <strong>
-                      ₹{line.amount.low.toLocaleString('en-IN')} – ₹
-                      {line.amount.high.toLocaleString('en-IN')}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-          <section className="travel-pdf-itinerary">
-            <div className="travel-pdf-section-kicker">
-              YOUR JOURNEY, DAY BY DAY
-            </div>
-            <MarkdownMessage content={latestPlan.content} />
-          </section>
-          {latestPlan.sources && latestPlan.sources.length > 0 && (
-            <section className="travel-pdf-sources">
-              <h3>Research sources</h3>
-              {latestPlan.sources.map((source) => (
-                <p key={source.url}>
-                  {source.title} — {source.url}
+      {latestPlan &&
+        createPortal(
+          <article className="travel-pdf-document" aria-hidden="true">
+            <header className="travel-pdf-cover">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
+                alt="Darjeeling tea gardens"
+                loading="eager"
+              />
+              <div className="travel-pdf-cover-shade" />
+              <div className="travel-pdf-cover-copy">
+                <span>TRAVEL PLANNER AI · PERSONAL JOURNEY GUIDE</span>
+                <h1>{destination}</h1>
+                <p>
+                  {origin} to {destination} · {days} days · {travellers}{' '}
+                  travellers
                 </p>
-              ))}
+              </div>
+            </header>
+            <section className="travel-pdf-summary">
+              <div>
+                <small>TRAVEL DATES</small>
+                <strong>{startDate || 'Flexible dates'}</strong>
+              </div>
+              <div>
+                <small>TRAVELLERS</small>
+                <strong>
+                  {travellers} · {adults} adults
+                  {children ? ` · ${children} children` : ''}
+                  {seniors ? ` · ${seniors} seniors` : ''}
+                </strong>
+              </div>
+              <div>
+                <small>TRAVEL STYLE</small>
+                <strong>{style}</strong>
+              </div>
+              <div>
+                <small>TRANSPORT</small>
+                <strong>
+                  {travelMode === 'public-to-hub'
+                    ? 'Public transport + local vehicle'
+                    : 'Private car from origin'}
+                </strong>
+              </div>
             </section>
-          )}
-          <footer className="travel-pdf-footer">
-            <strong>Travel Planner AI</strong>
-            <span>Plan smarter. Travel better.</span>
-            <p>
-              Planning guidance only. Confirm attraction opening days, permits,
-              fares, hotel rates, weather and availability with official
-              providers before travel. Sample estimates are not booking
-              quotations.
-            </p>
-            <small>
-              Cover image: Darjeeling tea plantation · Wikimedia Commons
-            </small>
-          </footer>
-        </article>
-      )}
+            {costEstimate && (
+              <section className="travel-pdf-budget">
+                <div className="travel-pdf-section-kicker">
+                  BUDGET SNAPSHOT · INR
+                </div>
+                <h2>Estimated trip budget</h2>
+                <div className="travel-pdf-total">
+                  ₹{costEstimate.total.low.toLocaleString('en-IN')} – ₹
+                  {costEstimate.total.high.toLocaleString('en-IN')}
+                </div>
+                <p>
+                  {costEstimate.agencySample ||
+                  costEstimate.rateStatus === 'PLACEHOLDER'
+                    ? 'Illustrative sample only — not a verified quotation.'
+                    : 'Agency-provided estimate — confirm current rates before booking.'}
+                </p>
+                <div className="travel-pdf-cost-grid">
+                  {costEstimate.lines.map((line) => (
+                    <div key={line.key}>
+                      <span>
+                        {line.key
+                          .replace(/([A-Z])/g, ' $1')
+                          .replace(/^./, (value) => value.toUpperCase())}
+                      </span>
+                      <strong>
+                        ₹{line.amount.low.toLocaleString('en-IN')} – ₹
+                        {line.amount.high.toLocaleString('en-IN')}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+            <section className="travel-pdf-itinerary">
+              <div className="travel-pdf-section-kicker">
+                YOUR JOURNEY, DAY BY DAY
+              </div>
+              <MarkdownMessage content={latestPlan.content} />
+            </section>
+            {latestPlan.sources && latestPlan.sources.length > 0 && (
+              <section className="travel-pdf-sources">
+                <h3>Research sources</h3>
+                {latestPlan.sources.map((source) => (
+                  <p key={source.url}>
+                    {source.title} — {source.url}
+                  </p>
+                ))}
+              </section>
+            )}
+            <footer className="travel-pdf-footer">
+              <strong>Travel Planner AI</strong>
+              <span>Plan smarter. Travel better.</span>
+              <p>
+                Planning guidance only. Confirm attraction opening days,
+                permits, fares, hotel rates, weather and availability with
+                official providers before travel. Sample estimates are not
+                booking quotations.
+              </p>
+              <small>
+                Cover image: Darjeeling tea plantation · Wikimedia Commons
+              </small>
+            </footer>
+          </article>,
+          document.body,
+        )}
     </section>
   )
 }
