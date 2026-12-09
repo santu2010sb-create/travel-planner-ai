@@ -49,6 +49,27 @@ describe('city validation', () => {
     })
   })
 
+  it('normalizes Bengali DiPuDa names for cost estimates', () => {
+    expect(normalizeDestination('দিঘা')).toBe('digha')
+    expect(normalizeDestination('পুরী')).toBe('puri')
+    expect(normalizeDestination('দার্জিলিং')).toBe('darjeeling')
+
+    for (const destination of ['Digha', 'Puri']) {
+      const result = calc({ destination, travelMode: 'public-to-hub' })
+      if (!result || 'error' in result) {
+        throw Error(`${destination} estimate expected`)
+      }
+      expect(result.destination).toBe(destination)
+      expect(result.rateStatus).toBe('PLACEHOLDER')
+    }
+  })
+
+  it('normalizes Hindi DiPuDa destination names', () => {
+    expect(normalizeDestination('दीघा')).toBe('digha')
+    expect(normalizeDestination('पुरी')).toBe('puri')
+    expect(normalizeDestination('दार्जिलिंग')).toBe('darjeeling')
+  })
+
   it('rejects invalid duration and travellers', () => {
     expect(calc({ days: 0 })).toBeNull()
     expect(calc({ days: 1.5 })).toBeNull()

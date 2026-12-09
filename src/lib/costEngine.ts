@@ -177,10 +177,19 @@ const sum = (ranges: Range[]) =>
   })
 
 export function normalizeDestination(value: string): string | undefined {
-  const key = value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z]/g, '')
+  const original = value.trim().toLowerCase()
+  // Resolve Bengali and Hindi destination names before removing non-Latin characters.
+  const scriptAliases: Record<string, string> = {
+    দিঘা: 'digha',
+    দীঘা: 'digha',
+    পুরী: 'puri',
+    পুরি: 'puri',
+    দার্জিলিং: 'darjeeling',
+    दीघा: 'digha',
+    पुरी: 'puri',
+    दार्जिलिंग: 'darjeeling',
+  }
+  const key = (scriptAliases[original] ?? original).replace(/[^a-z]/g, '')
   const aliases: Record<string, string> = {
     sikkim: 'gangtok',
     gangtoksikkim: 'gangtok',

@@ -6,7 +6,7 @@ A free-first multilingual travel-planning application for travellers and the ope
 
 ### Phase 1 — local pricing data and deterministic cost engine
 
-- Editable JSON pricing data for Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman.
+- Editable JSON pricing data for the eight seeded destinations: Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman. Digha–Puri–Darjeeling (DiPuDa) are featured first in the traveller-facing destination discovery experience. Bengali-first destination discovery is supported, with localized DiPuDa names accepted by the estimate engine.
 - Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.
 - Kolkata-origin route distance, round-trip intercity fare and route toll placeholders for all eight seeded destinations.
 - Route + local sightseeing kilometres for origin-based car hire; Andaman is explicitly marked as not road-connected for origin car hire.
@@ -24,12 +24,13 @@ A free-first multilingual travel-planning application for travellers and the ope
 - Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.
 - Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.
 - Driving feasibility warnings use the complete origin round trip plus local sightseeing distance against the configurable 500 km/day planning limit.
-- Cost labels and messages are maintained separately in English, Bengali and Hindi.
+- Cost labels and messages are maintained separately in English, Bengali and Hindi. Bengali and Hindi spellings for Digha, Puri and Darjeeling are normalized by the deterministic cost engine.
 
 ## Formatting and checks
 
 - Run `npm run format` to format the source files with Prettier.
 - The Prettier rules are stored in `.prettierrc.json`.
+- GitHub Actions also runs the formatter on `feat/**` branches and commits any Prettier corrections.
 - Configure the driving feasibility threshold with `_meta.drivingKmPerDayLimit` in `src/data/rates.json`.
 - Configure seasonal price adjustments per cost line with `costLineSeasonAdjusted`; intercity fares default to `false`.
 
