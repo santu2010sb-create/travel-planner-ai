@@ -109,6 +109,36 @@ test('rejects impossible calendar dates', () => {
   )
 })
 
+test('normalizes Bengali and Hindi destination names before travel research', () => {
+  assert.equal(context.canonicalDestinationForResearch_('দিঘা'), 'Digha')
+  assert.equal(context.canonicalDestinationForResearch_('দীঘা'), 'Digha')
+  assert.equal(context.canonicalDestinationForResearch_('दीघा'), 'Digha')
+  assert.equal(context.canonicalDestinationForResearch_('পুরী'), 'Puri')
+  assert.equal(context.canonicalDestinationForResearch_('पुरी'), 'Puri')
+  assert.equal(context.canonicalDestinationForResearch_('Darjeeling'), 'Darjeeling')
+  assert.equal(context.canonicalDestinationForResearch_('Shillong'), 'Shillong')
+})
+
+test('provides focused Digha and Puri itinerary guardrails', () => {
+  const digha = context.getDestinationPlanningNotes_('দিঘা')
+  assert.match(digha, /New Digha/)
+  assert.match(digha, /Shankarpur/)
+  assert.match(digha, /Never promise safe swimming/)
+
+  const puri = context.getDestinationPlanningNotes_('পুরী')
+  assert.match(puri, /Shree Jagannath Temple/)
+  assert.match(puri, /Konark Sun Temple/)
+  assert.match(puri, /Satapada/)
+  assert.match(puri, /Do not invent boat fares/)
+})
+
+test('includes destination-specific notes in the generated AI prompt', () => {
+  const dighaPrompt = context.buildPrompt_({ ...validInput, destination: 'Digha' }, [])
+  const puriPrompt = context.buildPrompt_({ ...validInput, destination: 'Puri' }, [])
+  assert.match(dighaPrompt, /DIGHА \/ DIGHA COASTAL PLAN/)
+  assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
+})
+
 test('builds the exact day-by-day calendar with weekdays', () => {
   assert.deepEqual(
     JSON.parse(JSON.stringify(context.buildTripCalendar_('2026-12-18', 3))),
