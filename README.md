@@ -30,6 +30,7 @@ A free-first multilingual travel-planning application for travellers and the ope
 
 - Run `npm run format` to format the source files with Prettier.
 - The Prettier rules are stored in `.prettierrc.json`.
+- GitHub Actions also runs the formatter on `feat/**` branches and commits any Prettier corrections.
 - Configure the driving feasibility threshold with `_meta.drivingKmPerDayLimit` in `src/data/rates.json`.
 - Configure seasonal price adjustments per cost line with `costLineSeasonAdjusted`; intercity fares default to `false`.
 
