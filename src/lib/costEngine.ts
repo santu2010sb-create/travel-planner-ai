@@ -178,6 +178,7 @@ const sum = (ranges: Range[]) =>
 
 export function normalizeDestination(value: string): string | undefined {
   const original = value.trim().toLowerCase()
+  // Resolve Bengali and Hindi destination names before removing non-Latin characters.
   const scriptAliases: Record<string, string> = {
     'দিঘা': 'digha',
     'দীঘা': 'digha',
