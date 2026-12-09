@@ -2,7 +2,7 @@ name: Format source files
 
 on:
   push:
-    branches: [main, 'feat/dipuda-destination-planning', upgrade/production-readiness, feature/date-aware-itinerary-premium-pdf, fix/premium-pdf-print-layout]
+    branches: [main, 'feat/*', upgrade/production-readiness, feature/date-aware-itinerary-premium-pdf, fix/premium-pdf-print-layout]
   workflow_dispatch:
 
 permissions:
