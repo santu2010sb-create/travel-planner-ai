@@ -6,7 +6,7 @@ A free-first multilingual travel-planning application for travellers and the ope
 
 ### Phase 1 — local pricing data and deterministic cost engine
 
-- Editable JSON pricing data for the eight seeded destinations: Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman. Digha–Puri–Darjeeling (DiPuDa) are featured first in the traveller-facing destination discovery experience.
+- Editable JSON pricing data for the eight seeded destinations: Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman. Digha–Puri–Darjeeling (DiPuDa) are featured first in the traveller-facing destination discovery experience. Bengali-first destination discovery is supported.
 - Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.
 - Kolkata-origin route distance, round-trip intercity fare and route toll placeholders for all eight seeded destinations.
 - Route + local sightseeing kilometres for origin-based car hire; Andaman is explicitly marked as not road-connected for origin car hire.
