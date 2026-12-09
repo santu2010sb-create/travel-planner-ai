@@ -146,7 +146,7 @@ function getDestinationPlanningNotes_(destination) {
   var canonical = canonicalDestinationForResearch_(destination).toLowerCase();
   var notes = {
     digha: [
-      'DIGHА / DIGHA COASTAL PLAN:',
+      'DIGHA / DIGHA COASTAL PLAN:',
       'Treat this as a relaxed West Bengal coastal break, not a packed multi-city tour.',
       'Possible core stops: New Digha beach promenade, Old Digha coastal area, Digha Science Centre (BITM) and Marine Aquarium & Regional Centre. Check the current official operating status, opening hours, closure days and access before scheduling indoor attractions.',
       'Optional nearby coastal excursions include Shankarpur, Udaipur, Tajpur or Mandarmani. Choose at most one or two that fit the exact trip length and verified local transfer times; do not imply all are within walking distance.',
