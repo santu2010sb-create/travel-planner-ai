@@ -49,14 +49,16 @@ describe('city validation', () => {
     })
   })
 
-  it('normalizes the Bengali DiPuDa destination names for deterministic estimates', () => {
+  it('normalizes Bengali DiPuDa names for cost estimates', () => {
     expect(normalizeDestination('দিঘা')).toBe('digha')
     expect(normalizeDestination('পুরী')).toBe('puri')
     expect(normalizeDestination('দার্জিলিং')).toBe('darjeeling')
 
     for (const destination of ['Digha', 'Puri']) {
       const result = calc({ destination, travelMode: 'public-to-hub' })
-      if (!result || 'error' in result) throw Error(`${destination} estimate expected`)
+      if (!result || 'error' in result) {
+        throw Error(`${destination} estimate expected`)
+      }
       expect(result.destination).toBe(destination)
       expect(result.rateStatus).toBe('PLACEHOLDER')
     }
