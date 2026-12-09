@@ -145,6 +145,7 @@ const labels = {
     setup:
       'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
     error: 'The travel assistant could not respond. Please try again.',
+    temporary: 'The AI service is temporarily busy. Please wait a moment and try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
     online: 'TRAVEL INTELLIGENCE',
@@ -167,6 +168,7 @@ const labels = {
     setup:
       'AI পরিষেবা এখনও সংযুক্ত হয়নি। আগে নিরাপদ Free-tier backend deploy করে তার public endpoint src/config.ts-এ যোগ করতে হবে। API key এই অ্যাপে রাখা যাবে না।',
     error: 'Travel Assistant উত্তর দিতে পারেনি। আবার চেষ্টা করুন।',
+    temporary: 'AI পরিষেবায় এই মুহূর্তে অতিরিক্ত চাপ রয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
     online: 'ভ্রমণ সহায়ক',
@@ -188,6 +190,7 @@ const labels = {
     setup:
       'AI सेवा अभी जुड़ी नहीं है। पहले सुरक्षित Free-tier backend deploy करके उसका public endpoint src/config.ts में जोड़ना होगा। API key इस ऐप में नहीं रखी जा सकती।',
     error: 'Travel Assistant जवाब नहीं दे पाया। कृपया फिर कोशिश करें।',
+    temporary: 'AI सेवा अभी व्यस्त है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
     online: 'यात्रा सहायक',
@@ -332,6 +335,9 @@ export default function TravelChat({
       })
       const data = await response.json()
       if (!response.ok || !data.answer) {
+        if (data.error === 'ai-temporarily-unavailable') {
+          throw new Error(t.temporary)
+        }
         throw new Error(data.message || t.error)
       }
       setMessages([
