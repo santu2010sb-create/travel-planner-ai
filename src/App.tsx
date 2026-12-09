@@ -621,14 +621,14 @@ type TravelGuideResult = { title: string; extract: string; url: string }
 
 function canonicalDestinationName(value: string): string {
   const aliases: Record<string, string> = {
-    'দিঘা': 'Digha',
-    'দীঘা': 'Digha',
-    'दीघा': 'Digha',
-    'পুরী': 'Puri',
-    'পুরি': 'Puri',
-    'पुरी': 'Puri',
-    'দার্জিলিং': 'Darjeeling',
-    'दार्जिलिंग': 'Darjeeling',
+    দিঘা: 'Digha',
+    দীঘা: 'Digha',
+    दीघा: 'Digha',
+    পুরী: 'Puri',
+    পুরি: 'Puri',
+    पुरी: 'Puri',
+    দার্জিলিং: 'Darjeeling',
+    दार्जिलिंग: 'Darjeeling',
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
@@ -649,19 +649,55 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     caption: 'Digha coast, West Bengal',
     days: {
       en: [
-        { title: 'Travel to Digha & settle in', description: 'Travel from Kolkata by your selected mode, check in and enjoy a relaxed visit to the New Digha promenade. Follow local beach-safety instructions.' },
-        { title: 'Explore the coast', description: 'Explore Old Digha and choose one suitable nearby stop, such as the Digha Science Centre or Shankarpur. Check current opening and local access before setting out.' },
-        { title: 'A slow seaside morning & return', description: 'Enjoy breakfast and a short coastal walk, check out and keep a realistic road or rail transfer buffer for the return to Kolkata.' },
+        {
+          title: 'Travel to Digha & settle in',
+          description:
+            'Travel from Kolkata by your selected mode, check in and enjoy a relaxed visit to the New Digha promenade. Follow local beach-safety instructions.',
+        },
+        {
+          title: 'Explore the coast',
+          description:
+            'Explore Old Digha and choose one suitable nearby stop, such as the Digha Science Centre or Shankarpur. Check current opening and local access before setting out.',
+        },
+        {
+          title: 'A slow seaside morning & return',
+          description:
+            'Enjoy breakfast and a short coastal walk, check out and keep a realistic road or rail transfer buffer for the return to Kolkata.',
+        },
       ],
       bn: [
-        { title: 'দিঘার পথে যাত্রা ও হোটেলে ওঠা', description: 'নির্বাচিত যাতায়াতের মাধ্যমে কলকাতা থেকে দিঘা পৌঁছে হোটেলে উঠুন। বিকেলে নিউ দিঘার প্রমেনাডে সময় কাটান এবং স্থানীয় সমুদ্রসৈকত-নিরাপত্তা নির্দেশ মেনে চলুন।' },
-        { title: 'সমুদ্রতট ও স্থানীয় দর্শন', description: 'ওল্ড দিঘা ঘুরুন এবং সময় অনুযায়ী দিঘা সায়েন্স সেন্টার অথবা শঙ্করপুরের মতো একটি কাছের জায়গা বেছে নিন। যাওয়ার আগে বর্তমান সময়সূচি ও যাতায়াত যাচাই করুন।' },
-        { title: 'সকালের সমুদ্রসৈকত ও ফেরা', description: 'সকালের খাবার ও ছোট্ট সমুদ্রতট ভ্রমণের পর হোটেল ছেড়ে কলকাতায় ফেরার জন্য পর্যাপ্ত সময় হাতে রাখুন।' },
+        {
+          title: 'দিঘার পথে যাত্রা ও হোটেলে ওঠা',
+          description:
+            'নির্বাচিত যাতায়াতের মাধ্যমে কলকাতা থেকে দিঘা পৌঁছে হোটেলে উঠুন। বিকেলে নিউ দিঘার প্রমেনাডে সময় কাটান এবং স্থানীয় সমুদ্রসৈকত-নিরাপত্তা নির্দেশ মেনে চলুন।',
+        },
+        {
+          title: 'সমুদ্রতট ও স্থানীয় দর্শন',
+          description:
+            'ওল্ড দিঘা ঘুরুন এবং সময় অনুযায়ী দিঘা সায়েন্স সেন্টার অথবা শঙ্করপুরের মতো একটি কাছের জায়গা বেছে নিন। যাওয়ার আগে বর্তমান সময়সূচি ও যাতায়াত যাচাই করুন।',
+        },
+        {
+          title: 'সকালের সমুদ্রসৈকত ও ফেরা',
+          description:
+            'সকালের খাবার ও ছোট্ট সমুদ্রতট ভ্রমণের পর হোটেল ছেড়ে কলকাতায় ফেরার জন্য পর্যাপ্ত সময় হাতে রাখুন।',
+        },
       ],
       hi: [
-        { title: 'दीघा की यात्रा और होटल में ठहरना', description: 'चुने हुए साधन से कोलकाता से दीघा पहुँचें, होटल में चेक-इन करें और शाम को न्यू दीघा promenade पर समय बिताएँ। स्थानीय समुद्र-तट सुरक्षा निर्देशों का पालन करें।' },
-        { title: 'समुद्र तट और स्थानीय भ्रमण', description: 'ओल्ड दीघा देखें और समय के अनुसार दीघा साइंस सेंटर या शंकरपुर में से एक स्थान चुनें। निकलने से पहले वर्तमान समय और पहुँच की पुष्टि करें।' },
-        { title: 'सुबह की सैर और वापसी', description: 'नाश्ते और छोटी तटीय सैर के बाद चेक-आउट करें और कोलकाता वापसी के लिए पर्याप्त यात्रा समय रखें।' },
+        {
+          title: 'दीघा की यात्रा और होटल में ठहरना',
+          description:
+            'चुने हुए साधन से कोलकाता से दीघा पहुँचें, होटल में चेक-इन करें और शाम को न्यू दीघा promenade पर समय बिताएँ। स्थानीय समुद्र-तट सुरक्षा निर्देशों का पालन करें।',
+        },
+        {
+          title: 'समुद्र तट और स्थानीय भ्रमण',
+          description:
+            'ओल्ड दीघा देखें और समय के अनुसार दीघा साइंस सेंटर या शंकरपुर में से एक स्थान चुनें। निकलने से पहले वर्तमान समय और पहुँच की पुष्टि करें।',
+        },
+        {
+          title: 'सुबह की सैर और वापसी',
+          description:
+            'नाश्ते और छोटी तटीय सैर के बाद चेक-आउट करें और कोलकाता वापसी के लिए पर्याप्त यात्रा समय रखें।',
+        },
       ],
     },
   },
@@ -671,19 +707,55 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     caption: 'Puri coast, Odisha',
     days: {
       en: [
-        { title: 'Arrive in Puri & visit the temple area', description: 'Arrive and check in. Plan a respectful visit to Shree Jagannath Temple only after confirming current visitor rules, security requirements and ritual timings with official sources.' },
-        { title: 'Konark heritage & Chandrabhaga coast', description: 'Keep a half-day or longer for the Konark Sun Temple and nearby Chandrabhaga coast. Confirm ASI entry information and local transport before departure.' },
-        { title: 'Golden Beach & return journey', description: 'Enjoy a relaxed morning around Golden Beach or local markets, then check out and allow enough time for your train, bus or road return.' },
+        {
+          title: 'Arrive in Puri & visit the temple area',
+          description:
+            'Arrive and check in. Plan a respectful visit to Shree Jagannath Temple only after confirming current visitor rules, security requirements and ritual timings with official sources.',
+        },
+        {
+          title: 'Konark heritage & Chandrabhaga coast',
+          description:
+            'Keep a half-day or longer for the Konark Sun Temple and nearby Chandrabhaga coast. Confirm ASI entry information and local transport before departure.',
+        },
+        {
+          title: 'Golden Beach & return journey',
+          description:
+            'Enjoy a relaxed morning around Golden Beach or local markets, then check out and allow enough time for your train, bus or road return.',
+        },
       ],
       bn: [
-        { title: 'পুরীতে পৌঁছে মন্দির দর্শনের পরিকল্পনা', description: 'পুরী পৌঁছে হোটেলে উঠুন। শ্রীজগন্নাথ মন্দিরে যাওয়ার আগে বর্তমান দর্শনার্থী-নিয়ম, নিরাপত্তা ব্যবস্থা ও পূজার সময় সরকারি সূত্রে যাচাই করুন।' },
-        { title: 'কোনার্কের ঐতিহ্য ও চন্দ্রভাগা', description: 'কোনার্ক সূর্যমন্দির ও কাছের চন্দ্রভাগা উপকূলের জন্য অন্তত অর্ধেক দিন রাখুন। রওনা হওয়ার আগে ASI-র প্রবেশ-সংক্রান্ত তথ্য ও স্থানীয় যাতায়াত যাচাই করুন।' },
-        { title: 'গোল্ডেন বিচ ও ফেরার যাত্রা', description: 'সকালে গোল্ডেন বিচ বা স্থানীয় বাজারে সময় কাটিয়ে হোটেল ছাড়ুন। ট্রেন, বাস বা সড়কপথে ফেরার জন্য পর্যাপ্ত সময় রাখুন।' },
+        {
+          title: 'পুরীতে পৌঁছে মন্দির দর্শনের পরিকল্পনা',
+          description:
+            'পুরী পৌঁছে হোটেলে উঠুন। শ্রীজগন্নাথ মন্দিরে যাওয়ার আগে বর্তমান দর্শনার্থী-নিয়ম, নিরাপত্তা ব্যবস্থা ও পূজার সময় সরকারি সূত্রে যাচাই করুন।',
+        },
+        {
+          title: 'কোনার্কের ঐতিহ্য ও চন্দ্রভাগা',
+          description:
+            'কোনার্ক সূর্যমন্দির ও কাছের চন্দ্রভাগা উপকূলের জন্য অন্তত অর্ধেক দিন রাখুন। রওনা হওয়ার আগে ASI-র প্রবেশ-সংক্রান্ত তথ্য ও স্থানীয় যাতায়াত যাচাই করুন।',
+        },
+        {
+          title: 'গোল্ডেন বিচ ও ফেরার যাত্রা',
+          description:
+            'সকালে গোল্ডেন বিচ বা স্থানীয় বাজারে সময় কাটিয়ে হোটেল ছাড়ুন। ট্রেন, বাস বা সড়কপথে ফেরার জন্য পর্যাপ্ত সময় রাখুন।',
+        },
       ],
       hi: [
-        { title: 'पुरी पहुँचें और मंदिर दर्शन की योजना', description: 'पुरी पहुँचकर होटल में चेक-इन करें। श्री जगन्नाथ मंदिर जाने से पहले वर्तमान आगंतुक नियम, सुरक्षा आवश्यकताओं और पूजा समय की आधिकारिक पुष्टि करें।' },
-        { title: 'कोणार्क धरोहर और चंद्रभागा तट', description: 'कोणार्क सूर्य मंदिर और पास के चंद्रभागा तट के लिए कम से कम आधा दिन रखें। निकलने से पहले ASI प्रवेश जानकारी और स्थानीय परिवहन जाँचें।' },
-        { title: 'गोल्डन बीच और वापसी', description: 'सुबह गोल्डन बीच या स्थानीय बाजार में समय बिताएँ, फिर चेक-आउट करें और वापसी यात्रा के लिए पर्याप्त समय रखें।' },
+        {
+          title: 'पुरी पहुँचें और मंदिर दर्शन की योजना',
+          description:
+            'पुरी पहुँचकर होटल में चेक-इन करें। श्री जगन्नाथ मंदिर जाने से पहले वर्तमान आगंतुक नियम, सुरक्षा आवश्यकताओं और पूजा समय की आधिकारिक पुष्टि करें।',
+        },
+        {
+          title: 'कोणार्क धरोहर और चंद्रभागा तट',
+          description:
+            'कोणार्क सूर्य मंदिर और पास के चंद्रभागा तट के लिए कम से कम आधा दिन रखें। निकलने से पहले ASI प्रवेश जानकारी और स्थानीय परिवहन जाँचें।',
+        },
+        {
+          title: 'गोल्डन बीच और वापसी',
+          description:
+            'सुबह गोल्डन बीच या स्थानीय बाजार में समय बिताएँ, फिर चेक-आउट करें और वापसी यात्रा के लिए पर्याप्त समय रखें।',
+        },
       ],
     },
   },
@@ -693,19 +765,55 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     caption: 'Darjeeling Himalayas, West Bengal',
     days: {
       en: [
-        { title: 'Arrive & settle in', description: 'Transfer from NJP or Siliguri to Darjeeling, check in and enjoy an easy walk around Chowrasta.' },
-        { title: 'Tiger Hill & heritage sights', description: 'Plan an early start for Tiger Hill, then visit Ghoom and Batasia Loop, subject to weather and local access.' },
-        { title: 'Tea gardens & return', description: 'Choose a suitable tea-estate visit, enjoy local food and allow a generous buffer for the downhill transfer.' },
+        {
+          title: 'Arrive & settle in',
+          description:
+            'Transfer from NJP or Siliguri to Darjeeling, check in and enjoy an easy walk around Chowrasta.',
+        },
+        {
+          title: 'Tiger Hill & heritage sights',
+          description:
+            'Plan an early start for Tiger Hill, then visit Ghoom and Batasia Loop, subject to weather and local access.',
+        },
+        {
+          title: 'Tea gardens & return',
+          description:
+            'Choose a suitable tea-estate visit, enjoy local food and allow a generous buffer for the downhill transfer.',
+        },
       ],
       bn: [
-        { title: 'পৌঁছন ও বিশ্রাম', description: 'NJP বা শিলিগুড়ি থেকে দার্জিলিং পৌঁছে হোটেলে উঠুন এবং চৌরাস্তার আশপাশে হালকা ঘোরাঘুরি করুন।' },
-        { title: 'টাইগার হিল ও ঐতিহ্য দর্শন', description: 'আবহাওয়া ও স্থানীয় পরিস্থিতি অনুকূলে থাকলে ভোরে টাইগার হিল, ঘুম ও বাতাসিয়া লুপ ঘুরুন।' },
-        { title: 'চা বাগান ও ফেরার যাত্রা', description: 'উপযুক্ত চা-বাগান বেছে নিন, স্থানীয় খাবার উপভোগ করুন এবং পাহাড় থেকে নামার পথে পর্যাপ্ত সময় রাখুন।' },
+        {
+          title: 'পৌঁছন ও বিশ্রাম',
+          description:
+            'NJP বা শিলিগুড়ি থেকে দার্জিলিং পৌঁছে হোটেলে উঠুন এবং চৌরাস্তার আশপাশে হালকা ঘোরাঘুরি করুন।',
+        },
+        {
+          title: 'টাইগার হিল ও ঐতিহ্য দর্শন',
+          description:
+            'আবহাওয়া ও স্থানীয় পরিস্থিতি অনুকূলে থাকলে ভোরে টাইগার হিল, ঘুম ও বাতাসিয়া লুপ ঘুরুন।',
+        },
+        {
+          title: 'চা বাগান ও ফেরার যাত্রা',
+          description:
+            'উপযুক্ত চা-বাগান বেছে নিন, স্থানীয় খাবার উপভোগ করুন এবং পাহাড় থেকে নামার পথে পর্যাপ্ত সময় রাখুন।',
+        },
       ],
       hi: [
-        { title: 'पहुँचें और आराम करें', description: 'NJP या सिलीगुड़ी से दार्जिलिंग पहुँचें, होटल में ठहरें और चौकबाजार के आसपास हल्की सैर करें।' },
-        { title: 'टाइगर हिल और विरासत स्थल', description: 'मौसम और स्थानीय स्थिति अनुकूल होने पर सुबह टाइगर हिल, घूम और बतासिया लूप जाएँ।' },
-        { title: 'चाय बागान और वापसी', description: 'उपयुक्त चाय बागान चुनें, स्थानीय भोजन का आनंद लें और पहाड़ से नीचे लौटने के लिए पर्याप्त समय रखें।' },
+        {
+          title: 'पहुँचें और आराम करें',
+          description:
+            'NJP या सिलीगुड़ी से दार्जिलिंग पहुँचें, होटल में ठहरें और चौकबाजार के आसपास हल्की सैर करें।',
+        },
+        {
+          title: 'टाइगर हिल और विरासत स्थल',
+          description:
+            'मौसम और स्थानीय स्थिति अनुकूल होने पर सुबह टाइगर हिल, घूम और बतासिया लूप जाएँ।',
+        },
+        {
+          title: 'चाय बागान और वापसी',
+          description:
+            'उपयुक्त चाय बागान चुनें, स्थानीय भोजन का आनंद लें और पहाड़ से नीचे लौटने के लिए पर्याप्त समय रखें।',
+        },
       ],
     },
   },
@@ -1725,7 +1833,9 @@ function App() {
               <Sparkles size={14} />
               {t.sample}
             </div>
-            <h2>{t.itinerary} · {canonicalDestination}</h2>
+            <h2>
+              {t.itinerary} · {canonicalDestination}
+            </h2>
             <p className="sample-disclaimer">{t.illustrative}</p>
             <div className="timeline">
               {sampleDays.map((day, index) => (

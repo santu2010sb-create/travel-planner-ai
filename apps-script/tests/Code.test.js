@@ -115,7 +115,10 @@ test('normalizes Bengali and Hindi destination names before travel research', ()
   assert.equal(context.canonicalDestinationForResearch_('दीघा'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('পুরী'), 'Puri')
   assert.equal(context.canonicalDestinationForResearch_('पुरी'), 'Puri')
-  assert.equal(context.canonicalDestinationForResearch_('Darjeeling'), 'Darjeeling')
+  assert.equal(
+    context.canonicalDestinationForResearch_('Darjeeling'),
+    'Darjeeling',
+  )
   assert.equal(context.canonicalDestinationForResearch_('Shillong'), 'Shillong')
 })
 
@@ -133,8 +136,14 @@ test('provides focused Digha and Puri itinerary guardrails', () => {
 })
 
 test('includes destination-specific notes in the generated AI prompt', () => {
-  const dighaPrompt = context.buildPrompt_({ ...validInput, destination: 'Digha' }, [])
-  const puriPrompt = context.buildPrompt_({ ...validInput, destination: 'Puri' }, [])
+  const dighaPrompt = context.buildPrompt_(
+    { ...validInput, destination: 'Digha' },
+    [],
+  )
+  const puriPrompt = context.buildPrompt_(
+    { ...validInput, destination: 'Puri' },
+    [],
+  )
   assert.match(dighaPrompt, /DIGHА \/ DIGHA COASTAL PLAN/)
   assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
 })
