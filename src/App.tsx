@@ -1010,7 +1010,13 @@ function App() {
                 <input
                   value={trip.destination}
                   onChange={(e) => update('destination', e.target.value)}
-                  placeholder={lang === 'bn' ? 'যেমন দিঘা, পুরী, দার্জিলিং' : lang === 'hi' ? 'जैसे दीघा, पुरी, दार्जिलिंग' : 'e.g. Digha, Puri, Darjeeling'}
+                  placeholder={
+                    lang === 'bn'
+                      ? 'যেমন দিঘা, পুরী, দার্জিলিং'
+                      : lang === 'hi'
+                        ? 'जैसे दीघा, पुरी, दार्जिलिंग'
+                        : 'e.g. Digha, Puri, Darjeeling'
+                  }
                 />
               </label>
               <label className="field">
