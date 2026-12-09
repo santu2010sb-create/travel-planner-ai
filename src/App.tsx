@@ -643,6 +643,30 @@ function canonicalDestinationName(value: string): string {
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
 }
 
+// Only destinations with a curated guide, three-language sample plan and
+// destination-specific Apps Script planning notes are offered in this picker.
+// Add a destination here only after its full destination work is complete.
+const completedDestinationOptions: Record<Lang, { value: string; label: string }[]> = {
+  en: [
+    { value: 'Digha', label: 'Digha' },
+    { value: 'Puri', label: 'Puri' },
+    { value: 'Darjeeling', label: 'Darjeeling' },
+    { value: 'Kalimpong', label: 'Kalimpong' },
+  ],
+  bn: [
+    { value: 'Digha', label: 'দিঘা' },
+    { value: 'Puri', label: 'পুরী' },
+    { value: 'Darjeeling', label: 'দার্জিলিং' },
+    { value: 'Kalimpong', label: 'কালিম্পং' },
+  ],
+  hi: [
+    { value: 'Digha', label: 'दीघा' },
+    { value: 'Puri', label: 'पुरी' },
+    { value: 'Darjeeling', label: 'दार्जिलिंग' },
+    { value: 'Kalimpong', label: 'कालिम्पोंग' },
+  ],
+}
+
 type SampleDay = { title: string; description: string }
 type DestinationSamplePlan = {
   image: string
@@ -1262,17 +1286,16 @@ function App() {
                   <Search size={15} />
                   {t.destination}
                 </span>
-                <input
+                <select
                   value={trip.destination}
                   onChange={(e) => update('destination', e.target.value)}
-                  placeholder={
-                    lang === 'bn'
-                      ? 'যেমন দিঘা, পুরী, দার্জিলিং'
-                      : lang === 'hi'
-                        ? 'जैसे दीघा, पुरी, दार्जिलिंग'
-                        : 'e.g. Digha, Puri, Darjeeling'
-                  }
-                />
+                >
+                  {completedDestinationOptions[lang].map((destination) => (
+                    <option key={destination.value} value={destination.value}>
+                      {destination.label}
+                    </option>
+                  ))}
+                </select>
               </label>
               <label className="field">
                 <span>
