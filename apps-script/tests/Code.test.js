@@ -144,7 +144,7 @@ test('includes destination-specific notes in the generated AI prompt', () => {
     { ...validInput, destination: 'Puri' },
     [],
   )
-  assert.match(dighaPrompt, /DIGHА \/ DIGHA COASTAL PLAN/)
+  assert.match(dighaPrompt, /DIGHA \/ DIGHA COASTAL PLAN/)
   assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
 })
 
