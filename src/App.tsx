@@ -122,6 +122,8 @@ const copy = {
     edit: 'Edit trip',
     request: 'Create another plan',
     destinations: [
+      'Digha',
+      'Puri',
       'Darjeeling',
       'Goa',
       'Jaipur',
@@ -142,6 +144,8 @@ const copy = {
       'Kathmandu',
     ],
     destinationDesc: [
+      'Sea beaches & coastal escapes',
+      'Jagannath Temple, beaches & heritage',
       'Tea gardens & Himalayan views',
       'Sunlit beaches & slow days',
       'Palaces, colour & heritage',
@@ -232,6 +236,8 @@ const copy = {
     edit: 'পরিবর্তন করুন',
     request: 'নতুন পরিকল্পনা',
     destinations: [
+      'দিঘা',
+      'পুরী',
       'দার্জিলিং',
       'গোয়া',
       'জয়পুর',
@@ -252,6 +258,8 @@ const copy = {
       'কাঠমান্ডু',
     ],
     destinationDesc: [
+      'সমুদ্রসৈকত ও উপকূলের অবকাশ',
+      'জগন্নাথধাম, সমুদ্রসৈকত ও ঐতিহ্য',
       'চা বাগান ও হিমালয়ের দৃশ্য',
       'রোদেলা সমুদ্রসৈকত',
       'প্রাসাদ ও ঐতিহ্য',
@@ -335,6 +343,8 @@ const copy = {
     edit: 'बदलें',
     request: 'नई योजना',
     destinations: [
+      'दीघा',
+      'पुरी',
       'दार्जिलिंग',
       'गोवा',
       'जयपुर',
@@ -355,6 +365,8 @@ const copy = {
       'काठमांडू',
     ],
     destinationDesc: [
+      'समुद्र तट और तटीय सैर',
+      'जगन्नाथ मंदिर, समुद्र तट और विरासत',
       'चाय बागान और हिमालयी नज़ारे',
       'धूप वाले समुद्र तट',
       'महल और विरासत',
@@ -379,6 +391,20 @@ const copy = {
 }
 
 const places = [
+  {
+    name: 'Digha',
+    country: 'West Bengal, India',
+    image: 'photo-1500375592092-40eb2168fd21',
+    icon: Palmtree,
+    tag: 'Bengal beach escape',
+  },
+  {
+    name: 'Puri',
+    country: 'Odisha, India',
+    image: 'photo-1507525428034-b723cf961d3e',
+    icon: Palmtree,
+    tag: 'Pilgrimage & coastline',
+  },
   {
     name: 'Darjeeling',
     country: 'West Bengal, India',
@@ -517,6 +543,28 @@ const destinationGuides: Record<
     experience: string
   }
 > = {
+  Digha: {
+    history:
+      'Digha is a coastal destination in East Midnapore, West Bengal, known for its beaches and seaside holiday stays.',
+    culture:
+      'A popular Bengali seaside break with local fishing communities, coastal markets and family-oriented beach tourism.',
+    food: 'Try local Bengali meals and fresh coastal seafood from reputable eateries; check hygiene and current availability.',
+    attractions:
+      'New Digha, Old Digha, Marine Aquarium and Regional Centre, and nearby coastal viewpoints.',
+    experience:
+      'Enjoy a relaxed beach visit, sunrise or sunset views where safe, and a short family-friendly coastal break.',
+  },
+  Puri: {
+    history:
+      'Puri is a major coastal pilgrimage city in Odisha, closely associated with the Jagannath Temple and the annual Rath Yatra.',
+    culture:
+      'The city blends temple traditions, Odia culture, religious pilgrimage and a long-standing seaside holiday culture.',
+    food: 'Explore Odia cuisine and local vegetarian food; follow temple food rules and verify current access arrangements.',
+    attractions:
+      'Shree Jagannath Temple (subject to visitor rules), Puri Beach, and day trips to Konark and Chilika when time permits.',
+    experience:
+      'Combine a respectful temple visit with coastal time and a separately planned excursion to nearby heritage or nature sites.',
+  },
   Darjeeling: {
     history:
       'A hill town shaped by Himalayan trade, tea cultivation and the Darjeeling Himalayan Railway, a UNESCO World Heritage mountain railway.',
@@ -962,7 +1010,7 @@ function App() {
                 <input
                   value={trip.destination}
                   onChange={(e) => update('destination', e.target.value)}
-                  placeholder="e.g. Darjeeling"
+                  placeholder={lang === 'bn' ? 'যেমন দিঘা, পুরী, দার্জিলিং' : lang === 'hi' ? 'जैसे दीघा, पुरी, दार्जिलिंग' : 'e.g. Digha, Puri, Darjeeling'}
                 />
               </label>
               <label className="field">
