@@ -31,7 +31,7 @@ function doPost(e) {
     const research = getDestinationResearch_(input.destination);
     const prompt = buildPrompt_(input, research);
     const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-    const response = UrlFetchApp.fetch(endpoint, {
+    const response = fetchGeminiWithRetry_(endpoint, {
       method: 'post',
       contentType: 'application/json',
       headers: { 'x-goog-api-key': key },
@@ -54,9 +54,12 @@ function doPost(e) {
         providerMessage = body.slice(0, 300) || providerMessage;
       }
       console.error('Gemini provider error ' + status + ' (' + providerCode + '): ' + providerMessage);
+      const temporarilyUnavailable = [429, 500, 502, 503, 504].indexOf(status) !== -1;
       return jsonOutput({
-        error: 'ai-provider-error',
-        message: 'Gemini API error (' + status + '): ' + providerMessage,
+        error: temporarilyUnavailable ? 'ai-temporarily-unavailable' : 'ai-provider-error',
+        message: temporarilyUnavailable
+          ? 'The AI service is temporarily busy. Please wait a moment and try again.'
+          : 'The AI service could not process this request. Please try again later.',
         providerStatus: status,
         providerCode: providerCode
       });
@@ -79,6 +82,19 @@ function doPost(e) {
     }
     return jsonOutput({ error: 'server-error', message: 'The travel service could not complete this request. Please try again.' });
   }
+}
+
+function fetchGeminiWithRetry_(endpoint, options) {
+  var retryableStatuses = [429, 500, 502, 503, 504];
+  var response;
+  for (var attempt = 0; attempt < 3; attempt++) {
+    response = UrlFetchApp.fetch(endpoint, options);
+    var status = response.getResponseCode();
+    if (retryableStatuses.indexOf(status) === -1 || attempt === 2) return response;
+    // Short exponential backoff: 1 second, then 2 seconds.
+    Utilities.sleep(1000 * Math.pow(2, attempt));
+  }
+  return response;
 }
 
 function validateInput(value) {
