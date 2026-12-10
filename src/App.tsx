@@ -8,6 +8,7 @@ import {
 } from './lib/costEngine'
 import { costCopy } from './costI18n'
 import TravelChat from './TravelChat'
+import AgentWorkspace from './components/AgentWorkspace'
 import { getAgenciesServingDestination } from './lib/agencyRegistry'
 import {
   ArrowRight,
@@ -1948,28 +1949,15 @@ function App() {
           </p>
         </section>
 
-        <section className="agency-cta" id="agencies">
-          <div className="agency-inner">
-            <div>
-              <div className="kicker">BUILT FOR TRAVEL PROFESSIONALS</div>
-              <h2>
-                Bring your travel business
-                <br />
-                <em>into the journey.</em>
-              </h2>
-              <p>
-                Manage packages, vehicles and customer enquiries from one simple
-                agency workspace.
-              </p>
-            </div>
-            <a
-              href="mailto:agencies@travelplannerai.example"
-              className="button button-light"
-            >
-              Agency partnership <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </section>
+        <AgentWorkspace
+          lang={lang}
+          origin={trip.origin}
+          destination={trip.destination}
+          departureDate={trip.startDate}
+          days={trip.days}
+          travellers={trip.travellers}
+          estimate={costEstimate}
+        />
       </main>
 
       <footer className="footer">
