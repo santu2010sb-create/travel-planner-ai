@@ -969,9 +969,26 @@ function App() {
   })
   const [selectedAgencyId, setSelectedAgencyId] = useState('')
   const [showPlan, setShowPlan] = useState(false)
+  const [chatPrompt, setChatPrompt] = useState('')
+  const [chatPromptRevision, setChatPromptRevision] = useState(0)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
   const ct = costCopy[lang]
+
+  const requestAiPlan = () => {
+    const prompt =
+      lang === 'bn'
+        ? `${trip.days} দিনের ${trip.origin} থেকে ${trip.destination} ভ্রমণের একটি সম্পূর্ণ পরিকল্পনা তৈরি করুন। যাত্রী ${trip.travellers} জন: প্রাপ্তবয়স্ক ${trip.adults}, শিশু ${trip.children}, প্রবীণ ${trip.seniors}। যাত্রার তারিখ: ${trip.startDate || 'তারিখ নমনীয়'}। যাতায়াত: ${trip.travelMode === 'car-from-origin' ? 'শুরু থেকে সম্পূর্ণ পথে ভাড়া করা গাড়ি' : 'ট্রেন/বাস/বিমানে হাব পর্যন্ত, তারপর স্থানীয় গাড়ি'}। গাড়ি: ${trip.vehicle}; হোটেল: ${trip.hotelCategory}; মরশুম: ${trip.season}; মোট বাজেট: ₹${trip.budget}; ভ্রমণের ধরন: ${trip.style}। বাস্তবসম্মত দিনভিত্তিক ভ্রমণসূচি, যাতায়াত, বিশ্রামের সময়, সম্ভাব্য খরচের দুটি বিকল্প এবং যাচাই করতে হবে এমন বিষয়গুলি দিন। বর্তমান ভাড়া, খোলার সময়, অনুমতি বা লাইভ availability অনুমান করে লিখবেন না। অনিশ্চিত তথ্য স্পষ্টভাবে চিহ্নিত করুন এবং নির্ভরযোগ্য তথ্যসূত্র দিন।`
+        : lang === 'hi'
+          ? `${trip.origin} से ${trip.destination} तक ${trip.days} दिनों की पूरी यात्रा योजना बनाएं। यात्री ${trip.travellers}: वयस्क ${trip.adults}, बच्चे ${trip.children}, वरिष्ठ ${trip.seniors}। प्रस्थान तिथि: ${trip.startDate || 'लचीली'}। यात्रा साधन: ${trip.travelMode === 'car-from-origin' ? 'पूरे मार्ग के लिए किराये की कार' : 'ट्रेन/बस/फ्लाइट से हब तक, फिर स्थानीय वाहन'}। वाहन: ${trip.vehicle}; होटल: ${trip.hotelCategory}; मौसम: ${trip.season}; कुल बजट: ₹${trip.budget}; यात्रा शैली: ${trip.style}। वास्तविक दिनवार कार्यक्रम, ट्रांसफर, विश्राम, दो बजट विकल्प और सत्यापन योग्य बातों को शामिल करें। वर्तमान किराया, खुलने का समय, परमिट या लाइव उपलब्धता का अनुमान न लगाएं। अपुष्ट जानकारी को स्पष्ट रूप से चिह्नित करें और विश्वसनीय स्रोत दें।`
+          : `Create a complete ${trip.days}-day trip plan from ${trip.origin} to ${trip.destination} for ${trip.travellers} travellers (adults: ${trip.adults}, children: ${trip.children}, seniors: ${trip.seniors}). Departure: ${trip.startDate || 'flexible dates'}. Travel mode: ${trip.travelMode === 'car-from-origin' ? 'private car for the full route' : 'public transport to a hub, then local vehicle'}. Vehicle: ${trip.vehicle}; hotel: ${trip.hotelCategory}; season: ${trip.season}; total budget: ₹${trip.budget}; travel style: ${trip.style}. Provide a realistic day-wise itinerary, transfer and rest buffers, two budget scenarios, and a checklist of items to verify. Never invent current fares, opening hours, permits or live availability. Clearly label unverified information and include reliable source links.`
+    setShowPlan(false)
+    setChatPrompt(prompt)
+    setChatPromptRevision((current) => current + 1)
+    document
+      .getElementById('travel-chat')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   // Free, keyless destination research from Wikipedia's public REST summary API.
   // This provides sourced background, not live fares, inventory or booking availability.
@@ -1564,7 +1581,7 @@ function App() {
               </span>
               <button
                 className="button button-primary"
-                onClick={() => setShowPlan(true)}
+                onClick={requestAiPlan}
               >
                 {t.generate}
                 <Sparkles size={16} />
@@ -1573,6 +1590,8 @@ function App() {
           </div>
           <TravelChat
             lang={lang}
+            initialPrompt={chatPrompt}
+            promptRevision={chatPromptRevision}
             destination={trip.destination}
             origin={trip.origin}
             startDate={trip.startDate}
