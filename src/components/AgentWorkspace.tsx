@@ -61,6 +61,7 @@ const copy = {
     valid: 'Valid until',
     disclaimer: 'Subject to final supplier confirmation, availability and written acceptance. This quotation is not a booking confirmation.',
     noAmount: 'Add at least one priced line to prepare a quotation.',
+    clientRequired: 'Enter the client name before preparing a quotation.',
     savedTitle: 'Recent local drafts',
     none: 'No drafts saved on this device yet.',
     sampleWarning: 'The app estimate is a placeholder/sample and has not been copied into this quotation. Enter your own verified rates.',
@@ -149,7 +150,10 @@ const copy = {
   },
 }
 
-const today = () => new Date().toISOString().slice(0, 10)
+const today = () => {
+  const date = new Date()
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')
+}
 const defaultValidity = () => {
   const date = new Date()
   date.setDate(date.getDate() + 7)
@@ -224,6 +228,10 @@ export default function AgentWorkspace({
   }
 
   const printQuote = () => {
+    if (!clientName.trim()) {
+      setNotice(t.clientRequired)
+      return
+    }
     if (!total || !verified) {
       setNotice(!total ? t.noAmount : t.verified)
       return
@@ -237,6 +245,14 @@ export default function AgentWorkspace({
   }
 
   const shareWhatsApp = () => {
+    if (!clientName.trim()) {
+      setNotice(t.clientRequired)
+      return
+    }
+    if (!clientPhone.replace(/\\D/g, '')) {
+      setNotice(t.phone)
+      return
+    }
     if (!total || !verified) {
       setNotice(!total ? t.noAmount : t.verified)
       return
