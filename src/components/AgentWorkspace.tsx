@@ -73,6 +73,7 @@ const copy = {
     verified:
       'I have independently checked these prices, supplier availability and travel conditions for the selected dates.',
     save: 'Save draft on this device',
+    newQuote: 'New quotation',
     print: 'Print / Save quotation PDF',
     whatsapp: 'Share summary on WhatsApp',
     saved: 'Draft saved on this device.',
@@ -121,6 +122,7 @@ const copy = {
     verified:
       'নির্বাচিত তারিখের জন্য আমি নিজে প্রতিটি মূল্য, সাপ্লায়ারের availability এবং ভ্রমণ-সংক্রান্ত শর্ত যাচাই করেছি।',
     save: 'এই ডিভাইসে Draft সংরক্ষণ',
+    newQuote: 'নতুন কোটেশন',
     print: 'কোটেশন Print / PDF',
     whatsapp: 'WhatsApp-এ সারাংশ পাঠান',
     saved: 'এই ডিভাইসে Draft সংরক্ষিত হয়েছে।',
@@ -169,6 +171,7 @@ const copy = {
     verified:
       'मैंने चुनी हुई तारीखों के लिए कीमतों, सप्लायर उपलब्धता और यात्रा शर्तों की स्वतंत्र रूप से जाँच की है।',
     save: 'इस डिवाइस पर ड्राफ्ट सेव करें',
+    newQuote: 'नया कोटेशन',
     print: 'कोटेशन प्रिंट / PDF',
     whatsapp: 'WhatsApp पर सारांश साझा करें',
     saved: 'ड्राफ्ट इस डिवाइस पर सेव हो गया।',
@@ -352,6 +355,23 @@ export default function AgentWorkspace({
     setTerms(draft.terms)
     setVerified(draft.verified)
     setNotice(t.saved)
+  }
+
+  const startNewQuote = () => {
+    setReference(
+      `TPA-${today().replace(/-/g, '')}-${String(Date.now()).slice(-5)}`,
+    )
+    setClientName('')
+    setClientPhone('')
+    setClientEmail('')
+    setValidUntil(defaultValidity())
+    setLines([
+      { id: Date.now(), description: 'Transport / vehicle', amount: '' },
+      { id: Date.now() + 1, description: 'Hotel accommodation', amount: '' },
+      { id: Date.now() + 2, description: 'Meals & sightseeing', amount: '' },
+    ])
+    setVerified(false)
+    setNotice('')
   }
 
   const printQuote = () => {
@@ -568,6 +588,13 @@ export default function AgentWorkspace({
             </p>
           )}
           <div className="agent-actions">
+            <button
+              type="button"
+              className="agent-button secondary"
+              onClick={startNewQuote}
+            >
+              <Plus size={16} /> {t.newQuote}
+            </button>
             <button
               type="button"
               className="agent-button secondary"
