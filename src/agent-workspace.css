@@ -35,7 +35,7 @@
 }
 .agent-workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
   gap: 22px;
   align-items: start;
 }
@@ -45,7 +45,7 @@
   border-radius: 16px;
   background: #fff;
   padding: 24px;
-  box-shadow: 0 12px 34px rgba(25, 51, 47, .055);
+  box-shadow: 0 12px 34px rgba(25, 51, 47, 0.055);
 }
 .agent-form-grid {
   display: grid;
@@ -78,7 +78,7 @@
 .agent-line input:focus,
 .agent-textareas textarea:focus {
   border-color: #b58c54;
-  box-shadow: 0 0 0 3px rgba(181, 140, 84, .12);
+  box-shadow: 0 0 0 3px rgba(181, 140, 84, 0.12);
 }
 .agent-route-strip {
   display: grid;

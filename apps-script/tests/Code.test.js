@@ -111,7 +111,10 @@ test('rejects impossible calendar dates', () => {
 
 test('normalizes Bengali and Hindi destination names before travel research', () => {
   assert.equal(context.canonicalDestinationForResearch_('কালিম্পং'), 'Kalimpong')
-  assert.equal(context.canonicalDestinationForResearch_('कालिम्पोंग'), 'Kalimpong')
+  assert.equal(
+    context.canonicalDestinationForResearch_('कालिम्पोंग'),
+    'Kalimpong',
+  )
   assert.equal(context.canonicalDestinationForResearch_('দিঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('দীঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('दीघा'), 'Digha')

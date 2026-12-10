@@ -115,31 +115,91 @@ type PdfPhoto = { src: string; alt: string; caption: string }
 
 const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
   digha: [
-    { src: 'photo-1500375592092-40eb2168fd21', alt: 'Coastal waves and shoreline', caption: 'Coastal scenery' },
-    { src: 'photo-1507525428034-b723cf961d3e', alt: 'Wide sandy beach', caption: 'Beach inspiration' },
-    { src: 'photo-1518837695005-2083093ee35b', alt: 'Ocean waves along a shore', caption: 'Bay of Bengal coast inspiration' },
+    {
+      src: 'photo-1500375592092-40eb2168fd21',
+      alt: 'Coastal waves and shoreline',
+      caption: 'Coastal scenery',
+    },
+    {
+      src: 'photo-1507525428034-b723cf961d3e',
+      alt: 'Wide sandy beach',
+      caption: 'Beach inspiration',
+    },
+    {
+      src: 'photo-1518837695005-2083093ee35b',
+      alt: 'Ocean waves along a shore',
+      caption: 'Bay of Bengal coast inspiration',
+    },
   ],
   puri: [
-    { src: 'photo-1507525428034-b723cf961d3e', alt: 'Sandy coastline', caption: 'Puri coast inspiration' },
-    { src: 'photo-1500375592092-40eb2168fd21', alt: 'Ocean waves and shore', caption: 'Coastal scenery' },
-    { src: 'photo-1518837695005-2083093ee35b', alt: 'Ocean surf', caption: 'Seaside views' },
+    {
+      src: 'photo-1507525428034-b723cf961d3e',
+      alt: 'Sandy coastline',
+      caption: 'Puri coast inspiration',
+    },
+    {
+      src: 'photo-1500375592092-40eb2168fd21',
+      alt: 'Ocean waves and shore',
+      caption: 'Coastal scenery',
+    },
+    {
+      src: 'photo-1518837695005-2083093ee35b',
+      alt: 'Ocean surf',
+      caption: 'Seaside views',
+    },
   ],
   darjeeling: [
-    { src: 'photo-1544735716-392fe2489ffa', alt: 'Himalayan mountain landscape', caption: 'Himalayan scenery' },
-    { src: 'photo-1519681393784-d120267933ba', alt: 'Snow-capped mountain peaks', caption: 'Mountain panoramas' },
-    { src: 'photo-1470770841072-f978cf4d019e', alt: 'Mountain lake landscape', caption: 'Hill country views' },
+    {
+      src: 'photo-1544735716-392fe2489ffa',
+      alt: 'Himalayan mountain landscape',
+      caption: 'Himalayan scenery',
+    },
+    {
+      src: 'photo-1519681393784-d120267933ba',
+      alt: 'Snow-capped mountain peaks',
+      caption: 'Mountain panoramas',
+    },
+    {
+      src: 'photo-1470770841072-f978cf4d019e',
+      alt: 'Mountain lake landscape',
+      caption: 'Hill country views',
+    },
   ],
   kalimpong: [
-    { src: 'photo-1519681393784-d120267933ba', alt: 'Eastern Himalayan mountain landscape', caption: 'Himalayan scenery' },
-    { src: 'photo-1544735716-392fe2489ffa', alt: 'Mountain valley landscape', caption: 'Mountain panoramas' },
-    { src: 'photo-1470770841072-f978cf4d019e', alt: 'Mountain lake landscape', caption: 'Hill country views' },
+    {
+      src: 'photo-1519681393784-d120267933ba',
+      alt: 'Eastern Himalayan mountain landscape',
+      caption: 'Himalayan scenery',
+    },
+    {
+      src: 'photo-1544735716-392fe2489ffa',
+      alt: 'Mountain valley landscape',
+      caption: 'Mountain panoramas',
+    },
+    {
+      src: 'photo-1470770841072-f978cf4d019e',
+      alt: 'Mountain lake landscape',
+      caption: 'Hill country views',
+    },
   ],
 }
 
 const fallbackPdfPhotos: PdfPhoto[] = [
-  { src: 'photo-1470770841072-f978cf4d019e', alt: 'Scenic travel landscape', caption: 'Destination inspiration' },
-  { src: 'photo-1500530855697-b586d89ba3ee', alt: 'Scenic open landscape', caption: 'Explore at your pace' },
-  { src: 'photo-1464822759023-fed622ff2c3b', alt: 'Mountain landscape', caption: 'Scenic highlights' },
+  {
+    src: 'photo-1470770841072-f978cf4d019e',
+    alt: 'Scenic travel landscape',
+    caption: 'Destination inspiration',
+  },
+  {
+    src: 'photo-1500530855697-b586d89ba3ee',
+    alt: 'Scenic open landscape',
+    caption: 'Explore at your pace',
+  },
+  {
+    src: 'photo-1464822759023-fed622ff2c3b',
+    alt: 'Mountain landscape',
+    caption: 'Scenic highlights',
+  },
 ]
 
 function photoUrl(photoId: string, width: number) {
@@ -180,7 +240,8 @@ const labels = {
     setup:
       'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
     error: 'The travel assistant could not respond. Please try again.',
-    temporary: 'The AI service is temporarily busy. Please wait a moment and try again.',
+    temporary:
+      'The AI service is temporarily busy. Please wait a moment and try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
     online: 'TRAVEL INTELLIGENCE',
@@ -203,7 +264,8 @@ const labels = {
     setup:
       'AI পরিষেবা এখনও সংযুক্ত হয়নি। আগে নিরাপদ Free-tier backend deploy করে তার public endpoint src/config.ts-এ যোগ করতে হবে। API key এই অ্যাপে রাখা যাবে না।',
     error: 'Travel Assistant উত্তর দিতে পারেনি। আবার চেষ্টা করুন।',
-    temporary: 'AI পরিষেবায় এই মুহূর্তে অতিরিক্ত চাপ রয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।',
+    temporary:
+      'AI পরিষেবায় এই মুহূর্তে অতিরিক্ত চাপ রয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
     online: 'ভ্রমণ সহায়ক',
@@ -535,8 +597,10 @@ export default function TravelChat({
                 DESTINATION IN PICTURES
               </div>
               <div className="travel-pdf-photo-grid">
-                {(destinationPdfPhotos[destination.trim().toLowerCase()] ||
-                  fallbackPdfPhotos).map((photo) => (
+                {(
+                  destinationPdfPhotos[destination.trim().toLowerCase()] ||
+                  fallbackPdfPhotos
+                ).map((photo) => (
                   <figure key={photo.src}>
                     <img
                       src={photoUrl(photo.src, 1000)}
@@ -610,7 +674,10 @@ export default function TravelChat({
                 official providers before travel. Sample estimates are not
                 booking quotations.
               </p>
-              <small>Destination photographs: Unsplash · image subjects are illustrative.</small>
+              <small>
+                Destination photographs: Unsplash · image subjects are
+                illustrative.
+              </small>
             </footer>
           </article>,
           document.body,

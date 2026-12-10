@@ -567,11 +567,15 @@ const destinationGuides: Record<
       'Combine a respectful temple visit with coastal time and a separately planned excursion to nearby heritage or nature sites.',
   },
   Kalimpong: {
-    history: 'Kalimpong is a hill town in the eastern Himalayas of West Bengal, shaped by historic trade links, colonial-era institutions and mountain communities.',
-    culture: 'The town reflects Lepcha, Bhutia, Nepali and Tibetan cultural influences, with Buddhist monasteries, local markets, traditional crafts and flower-growing heritage.',
+    history:
+      'Kalimpong is a hill town in the eastern Himalayas of West Bengal, shaped by historic trade links, colonial-era institutions and mountain communities.',
+    culture:
+      'The town reflects Lepcha, Bhutia, Nepali and Tibetan cultural influences, with Buddhist monasteries, local markets, traditional crafts and flower-growing heritage.',
     food: 'Explore momos, thukpa, sel roti and local Nepali, Tibetan and Bhutanese-influenced dishes. Check current opening and hygiene standards at individual eateries.',
-    attractions: 'Deolo Hill, Durpin Dara and Zang Dhok Palri Phodang Monastery, Pine View Nursery, Morgan House, Mangal Dham and the Kalimpong Science Centre.',
-    experience: 'Enjoy a relaxed hill-town stay, monastery visits, nursery and heritage stops, local food and viewpoints. Keep village excursions such as Pedong, Lava or Loleygaon as separate full-day options after checking road conditions.',
+    attractions:
+      'Deolo Hill, Durpin Dara and Zang Dhok Palri Phodang Monastery, Pine View Nursery, Morgan House, Mangal Dham and the Kalimpong Science Centre.',
+    experience:
+      'Enjoy a relaxed hill-town stay, monastery visits, nursery and heritage stops, local food and viewpoints. Keep village excursions such as Pedong, Lava or Loleygaon as separate full-day options after checking road conditions.',
   },
   Darjeeling: {
     history:
@@ -647,7 +651,10 @@ function canonicalDestinationName(value: string): string {
 // Only destinations with a curated guide, three-language sample plan and
 // destination-specific Apps Script planning notes are offered in this picker.
 // Add a destination here only after its full destination work is complete.
-const completedDestinationOptions: Record<Lang, { value: string; label: string }[]> = {
+const completedDestinationOptions: Record<
+  Lang,
+  { value: string; label: string }[]
+> = {
   en: [
     { value: 'Digha', label: 'Digha' },
     { value: 'Puri', label: 'Puri' },
@@ -799,19 +806,55 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     caption: 'Kalimpong hills, West Bengal',
     days: {
       en: [
-        { title: 'Arrive in Kalimpong & settle in', description: 'Travel from Kolkata via your selected route, check in and keep the first evening light with a short walk around the town centre and local market.' },
-        { title: 'Deolo Hill, nurseries & heritage', description: 'Explore Deolo Hill and its viewpoints, then choose Pine View Nursery or the Kalimpong Science Centre according to opening status and available time. Keep the day relaxed and allow for hill-road transfers.' },
-        { title: 'Durpin monastery & return', description: 'Visit Durpin Dara and Zang Dhok Palri Phodang Monastery respectfully, subject to visitor access. Check out and keep a generous transfer buffer for the return journey.' },
+        {
+          title: 'Arrive in Kalimpong & settle in',
+          description:
+            'Travel from Kolkata via your selected route, check in and keep the first evening light with a short walk around the town centre and local market.',
+        },
+        {
+          title: 'Deolo Hill, nurseries & heritage',
+          description:
+            'Explore Deolo Hill and its viewpoints, then choose Pine View Nursery or the Kalimpong Science Centre according to opening status and available time. Keep the day relaxed and allow for hill-road transfers.',
+        },
+        {
+          title: 'Durpin monastery & return',
+          description:
+            'Visit Durpin Dara and Zang Dhok Palri Phodang Monastery respectfully, subject to visitor access. Check out and keep a generous transfer buffer for the return journey.',
+        },
       ],
       bn: [
-        { title: 'কালিম্পং পৌঁছে হোটেলে ওঠা', description: 'নির্বাচিত যাতায়াতের মাধ্যমে কলকাতা থেকে কালিম্পং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় শহরের কেন্দ্র ও স্থানীয় বাজারে হালকা ঘোরাঘুরি রাখুন।' },
-        { title: 'ডেলো পাহাড়, নার্সারি ও ঐতিহ্য', description: 'ডেলো পাহাড়ের ভিউপয়েন্ট ঘুরুন। সময় ও খোলার অবস্থার ভিত্তিতে পাইন ভিউ নার্সারি অথবা কালিম্পং সায়েন্স সেন্টারের মধ্যে একটি বেছে নিন। পাহাড়ি রাস্তায় যাতায়াতের জন্য পর্যাপ্ত সময় রাখুন।' },
-        { title: 'দুরপিন মঠ দর্শন ও ফেরা', description: 'দুরপিন দারা ও জাং ঢোক পালরি ফোদাং মঠে দর্শনার্থীদের প্রবেশের নিয়ম মেনে যান। হোটেল ছেড়ে কলকাতায় ফেরার জন্য পর্যাপ্ত সময় হাতে রাখুন।' },
+        {
+          title: 'কালিম্পং পৌঁছে হোটেলে ওঠা',
+          description:
+            'নির্বাচিত যাতায়াতের মাধ্যমে কলকাতা থেকে কালিম্পং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় শহরের কেন্দ্র ও স্থানীয় বাজারে হালকা ঘোরাঘুরি রাখুন।',
+        },
+        {
+          title: 'ডেলো পাহাড়, নার্সারি ও ঐতিহ্য',
+          description:
+            'ডেলো পাহাড়ের ভিউপয়েন্ট ঘুরুন। সময় ও খোলার অবস্থার ভিত্তিতে পাইন ভিউ নার্সারি অথবা কালিম্পং সায়েন্স সেন্টারের মধ্যে একটি বেছে নিন। পাহাড়ি রাস্তায় যাতায়াতের জন্য পর্যাপ্ত সময় রাখুন।',
+        },
+        {
+          title: 'দুরপিন মঠ দর্শন ও ফেরা',
+          description:
+            'দুরপিন দারা ও জাং ঢোক পালরি ফোদাং মঠে দর্শনার্থীদের প্রবেশের নিয়ম মেনে যান। হোটেল ছেড়ে কলকাতায় ফেরার জন্য পর্যাপ্ত সময় হাতে রাখুন।',
+        },
       ],
       hi: [
-        { title: 'कालिम्पोंग पहुँचें और ठहरें', description: 'चुने हुए साधन से कोलकाता से कालिम्पोंग पहुँचें, होटल में चेक-इन करें और पहली शाम शहर के केंद्र तथा स्थानीय बाजार में हल्की सैर रखें।' },
-        { title: 'देओलो पहाड़ी, नर्सरी और विरासत', description: 'देओलो पहाड़ी के व्यू-पॉइंट देखें। समय और खुलने की स्थिति के अनुसार पाइन व्यू नर्सरी या कालिम्पोंग साइंस सेंटर में से एक चुनें। पहाड़ी सड़कों पर यात्रा के लिए पर्याप्त समय रखें।' },
-        { title: 'दुरपिन मठ और वापसी', description: 'दुरपिन दारा और ज़ांग धोख पलरी फोदांग मठ जाएँ, आगंतुक नियमों का पालन करें। होटल से चेक-आउट करके कोलकाता वापसी के लिए पर्याप्त समय रखें।' },
+        {
+          title: 'कालिम्पोंग पहुँचें और ठहरें',
+          description:
+            'चुने हुए साधन से कोलकाता से कालिम्पोंग पहुँचें, होटल में चेक-इन करें और पहली शाम शहर के केंद्र तथा स्थानीय बाजार में हल्की सैर रखें।',
+        },
+        {
+          title: 'देओलो पहाड़ी, नर्सरी और विरासत',
+          description:
+            'देओलो पहाड़ी के व्यू-पॉइंट देखें। समय और खुलने की स्थिति के अनुसार पाइन व्यू नर्सरी या कालिम्पोंग साइंस सेंटर में से एक चुनें। पहाड़ी सड़कों पर यात्रा के लिए पर्याप्त समय रखें।',
+        },
+        {
+          title: 'दुरपिन मठ और वापसी',
+          description:
+            'दुरपिन दारा और ज़ांग धोख पलरी फोदांग मठ जाएँ, आगंतुक नियमों का पालन करें। होटल से चेक-आउट करके कोलकाता वापसी के लिए पर्याप्त समय रखें।',
+        },
       ],
     },
   },
@@ -1200,7 +1243,9 @@ function App() {
             </select>
             <ChevronDown size={13} />
           </label>
-          <a className="sign-in" href="#agent-workspace">{t.signIn}</a>
+          <a className="sign-in" href="#agent-workspace">
+            {t.signIn}
+          </a>
           <button
             className="menu-toggle"
             onClick={() => setMobileMenu((v) => !v)}
