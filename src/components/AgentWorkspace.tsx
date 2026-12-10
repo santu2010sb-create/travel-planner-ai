@@ -273,7 +273,6 @@ export default function AgentWorkspace({
     !estimate ||
     estimate.rateStatus === 'PLACEHOLDER' ||
     estimate.agencySample ||
-    estimate.ratesMayBeOutdated
   const total = useMemo(
     () =>
       lines.reduce(
@@ -605,7 +604,9 @@ export default function AgentWorkspace({
           <p>
             {isSampleEstimate
               ? t.sampleWarning
-              : 'The calculator preview is separate. Only the manually entered and checked prices below are included in this quotation.'}
+              : estimate?.ratesMayBeOutdated
+                ? 'The calculator rate data may be out of date. Only manually entered and freshly checked prices below are included in this quotation.'
+                : 'The calculator preview is separate. Only the manually entered and checked prices below are included in this quotation.'}
           </p>
           <div className="agent-preview-list">
             {lines
