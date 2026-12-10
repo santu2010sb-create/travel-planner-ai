@@ -466,7 +466,11 @@ export default function TravelChat({
   }
 
   return (
-    <section id="travel-chat" className="travel-chat" aria-labelledby="travel-chat-title">
+    <section
+      id="travel-chat"
+      className="travel-chat"
+      aria-labelledby="travel-chat-title"
+    >
       <div className="travel-chat-heading">
         <span className="travel-chat-icon">
           <Bot size={21} />
