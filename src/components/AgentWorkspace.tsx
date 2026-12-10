@@ -272,7 +272,7 @@ export default function AgentWorkspace({
   const isSampleEstimate =
     !estimate ||
     estimate.rateStatus === 'PLACEHOLDER' ||
-    estimate.agencySample ||
+    estimate.agencySample
   const total = useMemo(
     () =>
       lines.reduce(
