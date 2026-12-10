@@ -220,7 +220,13 @@ export default function AgentWorkspace({
   estimate,
 }: Props) {
   const t = copy[lang]
-  const [routeSnapshot, setRouteSnapshot] = useState({ origin, destination, departureDate, days, travellers })
+  const [routeSnapshot, setRouteSnapshot] = useState({
+    origin,
+    destination,
+    departureDate,
+    days,
+    travellers,
+  })
   useEffect(() => {
     setRouteSnapshot({ origin, destination, departureDate, days, travellers })
   }, [origin, destination, departureDate, days, travellers])
