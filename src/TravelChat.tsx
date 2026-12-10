@@ -145,7 +145,8 @@ const labels = {
     setup:
       'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
     error: 'The travel assistant could not respond. Please try again.',
-    temporary: 'The AI service is temporarily busy. Please wait a moment and try again.',
+    temporary:
+      'The AI service is temporarily busy. Please wait a moment and try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
     online: 'TRAVEL INTELLIGENCE',
