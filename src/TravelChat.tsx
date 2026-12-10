@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Bot, FileDown, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
@@ -208,6 +208,8 @@ function photoUrl(photoId: string, width: number) {
 
 type Props = {
   lang: 'en' | 'bn' | 'hi'
+  initialPrompt?: string
+  promptRevision?: number
   destination: string
   origin: string
   startDate: string
@@ -299,6 +301,8 @@ const labels = {
 
 export default function TravelChat({
   lang,
+  initialPrompt = '',
+  promptRevision = 0,
   destination,
   origin,
   startDate,
@@ -323,6 +327,12 @@ export default function TravelChat({
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    if (promptRevision > 0 && initialPrompt.trim()) {
+      setDraft(initialPrompt)
+    }
+  }, [initialPrompt, promptRevision])
   const latestPlan = [...messages]
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
@@ -456,7 +466,7 @@ export default function TravelChat({
   }
 
   return (
-    <section className="travel-chat" aria-labelledby="travel-chat-title">
+    <section id="travel-chat" className="travel-chat" aria-labelledby="travel-chat-title">
       <div className="travel-chat-heading">
         <span className="travel-chat-icon">
           <Bot size={21} />
