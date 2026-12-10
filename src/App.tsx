@@ -1579,10 +1579,7 @@ function App() {
               <span className="secure-note">
                 <ShieldCheck size={15} /> Your trip details stay yours
               </span>
-              <button
-                className="button button-primary"
-                onClick={requestAiPlan}
-              >
+              <button className="button button-primary" onClick={requestAiPlan}>
                 {t.generate}
                 <Sparkles size={16} />
               </button>
