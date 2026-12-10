@@ -352,7 +352,7 @@ export default function AgentWorkspace({
       setNotice(t.clientRequired)
       return
     }
-    if (!clientPhone.replace(/\\D/g, '')) {
+    if (!clientPhone.replace(/\D/g, '')) {
       setNotice(t.phone)
       return
     }
