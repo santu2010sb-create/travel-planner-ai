@@ -179,7 +179,7 @@ export default function AgentWorkspace({
   const [terms, setTerms] = useState('Advance payment and cancellation terms to be confirmed in writing.')
   const [verified, setVerified] = useState(false)
   const [notice, setNotice] = useState('')
-  const [reference, setReference] = useState('')
+  const [reference, setReference] = useState(() => `TPA-${today().replace(/-/g, '')}-${String(Date.now()).slice(-5)}`)
   const [lines, setLines] = useState<QuoteLine[]>([
     { id: 1, description: 'Transport / vehicle', amount: '' },
     { id: 2, description: 'Hotel accommodation', amount: '' },
@@ -192,12 +192,13 @@ export default function AgentWorkspace({
       return []
     }
   })
+  const isSampleEstimate = !estimate || estimate.rateStatus === 'PLACEHOLDER' || estimate.agencySample || estimate.ratesMayBeOutdated
   const total = useMemo(
     () => lines.reduce((sum, line) => sum + Math.max(0, Number(line.amount) || 0), 0),
     [lines],
   )
   const formattedDate = departureDate || 'To be confirmed'
-  const quoteReference = reference || `TPA-${today().replace(/-/g, '')}-${String(Date.now()).slice(-5)}`
+  const quoteReference = reference
 
   const updateLine = (id: number, key: 'description' | 'amount', value: string) =>
     setLines((current) => current.map((line) => line.id === id ? { ...line, [key]: value } : line))
@@ -304,7 +305,7 @@ export default function AgentWorkspace({
         </div>
         <aside className="agent-preview">
           <div className="agent-preview-top"><span>{t.total}</span><strong>{money(total)}</strong></div>
-          <p>{t.sampleWarning}</p>
+          <p>{isSampleEstimate ? t.sampleWarning : 'The calculator preview is separate. Only the manually entered and checked prices below are included in this quotation.'}</p>
           <div className="agent-preview-list">
             {lines.filter((line) => line.description || line.amount).map((line) => <div key={line.id}><span>{line.description || '—'}</span><b>{line.amount ? money(Number(line.amount) || 0) : '—'}</b></div>)}
           </div>
@@ -313,7 +314,7 @@ export default function AgentWorkspace({
       </div>
       <article className="agent-quote-print">
         <header><span>{agencyName || 'Travel Agency'}</span><small>{agencyPhone}</small><h1>{t.printTitle}</h1><p>{origin} → {destination}</p></header>
-        <div className="agent-print-meta"><span><b>{t.reference}</b>{quoteReference}</span><span><b>{t.prepared}</b>{clientName || 'Client'}</span><span><b>{t.phone}</b>{clientPhone}</span><span><b>{t.date}</b>{formattedDate}</span><span><b>{t.valid}</b>{validUntil}</span><span><b>{t.people}</b>{travellers}</span></div>
+        <div className="agent-print-meta"><span><b>{t.reference}</b>{quoteReference}</span><span><b>{t.prepared}</b>{clientName || 'Client'}</span><span><b>{t.phone}</b>{clientPhone}</span><span><b>{t.email}</b>{clientEmail || '—'}</span><span><b>{t.date}</b>{formattedDate}</span><span><b>{t.valid}</b>{validUntil}</span><span><b>{t.people}</b>{travellers}</span></div>
         <h2>{t.items}</h2>
         <table><thead><tr><th>{t.description}</th><th>{t.amount}</th></tr></thead><tbody>{lines.filter((line) => line.description || line.amount).map((line) => <tr key={line.id}><td>{line.description}</td><td>{money(Number(line.amount) || 0)}</td></tr>)}</tbody><tfoot><tr><th>{t.total}</th><th>{money(total)}</th></tr></tfoot></table>
         <h2>{t.includes}</h2><p>{inclusions}</p><h2>{t.excludes}</h2><p>{exclusions}</p><h2>{t.terms}</h2><p>{terms}</p>
