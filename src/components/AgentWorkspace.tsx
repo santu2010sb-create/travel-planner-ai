@@ -25,9 +25,20 @@ type Props = {
 type SavedQuote = {
   reference: string
   savedAt: string
+  agencyName: string
+  agencyPhone: string
   clientName: string
   clientPhone: string
+  clientEmail: string
   destination: string
+  departureDate: string
+  days: number
+  travellers: number
+  validUntil: string
+  lines: QuoteLine[]
+  inclusions: string
+  exclusions: string
+  terms: string
   total: number
 }
 
@@ -271,9 +282,20 @@ export default function AgentWorkspace({
     const draft: SavedQuote = {
       reference: quoteReference,
       savedAt: new Date().toISOString(),
+      agencyName,
+      agencyPhone,
       clientName,
       clientPhone,
+      clientEmail,
       destination,
+      departureDate,
+      days,
+      travellers,
+      validUntil,
+      lines,
+      inclusions,
+      exclusions,
+      terms,
       total,
     }
     const next = [
@@ -290,6 +312,21 @@ export default function AgentWorkspace({
         'Could not save this draft in browser storage. Check device storage settings.',
       )
     }
+  }
+
+  const restoreDraft = (draft: SavedQuote) => {
+    setReference(draft.reference)
+    setAgencyName(draft.agencyName)
+    setAgencyPhone(draft.agencyPhone)
+    setClientName(draft.clientName)
+    setClientPhone(draft.clientPhone)
+    setClientEmail(draft.clientEmail)
+    setValidUntil(draft.validUntil)
+    setLines(draft.lines)
+    setInclusions(draft.inclusions)
+    setExclusions(draft.exclusions)
+    setTerms(draft.terms)
+    setNotice(t.saved)
   }
 
   const printQuote = () => {
