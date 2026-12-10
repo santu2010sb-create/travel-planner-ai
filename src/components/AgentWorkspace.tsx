@@ -40,6 +40,7 @@ type SavedQuote = {
   inclusions: string
   exclusions: string
   terms: string
+  verified: boolean
   total: number
 }
 
@@ -201,7 +202,11 @@ const today = () => {
 const defaultValidity = () => {
   const date = new Date()
   date.setDate(date.getDate() + 7)
-  return date.toISOString().slice(0, 10)
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
 }
 const money = (value: number) =>
   new Intl.NumberFormat('en-IN', {
@@ -310,6 +315,7 @@ export default function AgentWorkspace({
       inclusions,
       exclusions,
       terms,
+      verified,
       total,
     }
     const next = [
@@ -347,6 +353,7 @@ export default function AgentWorkspace({
     setInclusions(draft.inclusions)
     setExclusions(draft.exclusions)
     setTerms(draft.terms)
+    setVerified(draft.verified)
     setNotice(t.saved)
   }
 
