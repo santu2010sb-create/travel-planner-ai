@@ -9,7 +9,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import type { CostEstimate } from '../lib/costEngine'
-import './agent-workspace.css'
+import '../agent-workspace.css'
 
 type Language = 'en' | 'bn' | 'hi'
 type QuoteLine = { id: number; description: string; amount: string }
