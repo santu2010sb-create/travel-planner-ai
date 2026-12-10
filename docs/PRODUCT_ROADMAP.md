@@ -43,6 +43,8 @@ The interface should remain simple for a first-time traveller while exposing pro
 
 ### B. Travel-agent workspace — first frontend increment
 
+**Implemented in the current integration branch:** editable quotation lines, client/agency details, inclusions and exclusions, validity, local save/restore, print/PDF and WhatsApp summary. The trip builder can prefill a contextual AI prompt in the selected interface language. These are frontend workflows; cloud CRM, authentication, supplier inventory and live booking remain future backend work.
+
 - Collect agency and client contact details.
 - Build itemised quotations with editable line items, inclusions, exclusions, validity and special terms.
 - Calculate totals from the agent-entered amounts; do not silently copy placeholder estimates into a quote.
