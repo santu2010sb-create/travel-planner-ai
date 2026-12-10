@@ -57,7 +57,7 @@ const copy = {
     navExplore: 'Explore',
     navHow: 'How it works',
     navAgencies: 'For agencies',
-    signIn: 'Sign in',
+    signIn: 'Agent desk',
     eyebrow: 'YOUR NEXT JOURNEY STARTS HERE',
     titleA: 'See more of the world.',
     titleB: 'Plan less of it.',
@@ -172,7 +172,7 @@ const copy = {
     navExplore: 'ঘুরে দেখুন',
     navHow: 'যেভাবে কাজ করে',
     navAgencies: 'এজেন্সির জন্য',
-    signIn: 'লগ ইন',
+    signIn: 'এজেন্ট ডেস্ক',
     eyebrow: 'আপনার পরবর্তী ভ্রমণ শুরু হোক এখানে',
     titleA: 'আরও দেখুন পৃথিবী।',
     titleB: 'পরিকল্পনা হোক সহজ।',
@@ -286,7 +286,7 @@ const copy = {
     navExplore: 'घूमें',
     navHow: 'कैसे काम करता है',
     navAgencies: 'एजेंसियों के लिए',
-    signIn: 'साइन इन',
+    signIn: 'एजेंट डेस्क',
     eyebrow: 'आपकी अगली यात्रा यहीं से शुरू',
     titleA: 'दुनिया को और करीब से देखें।',
     titleB: 'योजना आसान रखें।',
@@ -1183,7 +1183,7 @@ function App() {
           <a href="#how" onClick={() => setMobileMenu(false)}>
             {t.navHow}
           </a>
-          <a href="#agencies" onClick={() => setMobileMenu(false)}>
+          <a href="#agent-workspace" onClick={() => setMobileMenu(false)}>
             {t.navAgencies}
           </a>
         </nav>
@@ -1200,7 +1200,7 @@ function App() {
             </select>
             <ChevronDown size={13} />
           </label>
-          <button className="sign-in">{t.signIn}</button>
+          <a className="sign-in" href="#agent-workspace">{t.signIn}</a>
           <button
             className="menu-toggle"
             onClick={() => setMobileMenu((v) => !v)}
