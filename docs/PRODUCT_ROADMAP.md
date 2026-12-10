@@ -43,7 +43,7 @@ The interface should remain simple for a first-time traveller while exposing pro
 
 ### B. Travel-agent workspace — first frontend increment
 
-**Implemented in the current integration branch:** editable quotation lines, client/agency details, inclusions and exclusions, validity, local save/restore, print/PDF and WhatsApp summary. The trip builder can prefill a contextual AI prompt in the selected interface language. These are frontend workflows; cloud CRM, authentication, supplier inventory and live booking remain future backend work.
+**Implemented in the current integration branch:** editable quotation lines, client/agency details, inclusions and exclusions, validity, local save/restore, print/PDF and WhatsApp summary. The trip builder can prefill a contextual AI prompt in the selected interface language. These are frontend workflows; cloud CRM, authentication, supplier inventory and live booking remain future backend work. A local enquiry board also tracks customer name, phone, destination, requested date, enquiry source and pipeline stage. Enquiry records are device-local and do not sync to an agency team.
 
 - Collect agency and client contact details.
 - Build itemised quotations with editable line items, inclusions, exclusions, validity and special terms.
