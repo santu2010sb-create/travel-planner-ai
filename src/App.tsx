@@ -9,6 +9,7 @@ import {
 import { costCopy } from './costI18n'
 import TravelChat from './TravelChat'
 import AgentWorkspace from './components/AgentWorkspace'
+import EnquiryBoard from './components/EnquiryBoard'
 import { getAgenciesServingDestination } from './lib/agencyRegistry'
 import {
   ArrowRight,
@@ -2019,6 +2020,7 @@ function App() {
           travellers={trip.travellers}
           estimate={costEstimate}
         />
+        <EnquiryBoard lang={lang} />
       </main>
 
       <footer className="footer">
