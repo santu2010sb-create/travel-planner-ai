@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   FileText,
   Plus,
@@ -30,6 +30,7 @@ type SavedQuote = {
   clientName: string
   clientPhone: string
   clientEmail: string
+  origin: string
   destination: string
   departureDate: string
   days: number
@@ -219,6 +220,10 @@ export default function AgentWorkspace({
   estimate,
 }: Props) {
   const t = copy[lang]
+  const [routeSnapshot, setRouteSnapshot] = useState({ origin, destination, departureDate, days, travellers })
+  useEffect(() => {
+    setRouteSnapshot({ origin, destination, departureDate, days, travellers })
+  }, [origin, destination, departureDate, days, travellers])
   const [agencyName, setAgencyName] = useState('')
   const [agencyPhone, setAgencyPhone] = useState('')
   const [clientName, setClientName] = useState('')
@@ -266,7 +271,7 @@ export default function AgentWorkspace({
       ),
     [lines],
   )
-  const formattedDate = departureDate || 'To be confirmed'
+  const formattedDate = routeSnapshot.departureDate || 'To be confirmed'
   const quoteReference = reference
 
   const updateLine = (
@@ -289,10 +294,11 @@ export default function AgentWorkspace({
       clientName,
       clientPhone,
       clientEmail,
-      destination,
-      departureDate,
-      days,
-      travellers,
+      origin: routeSnapshot.origin,
+      destination: routeSnapshot.destination,
+      departureDate: routeSnapshot.departureDate,
+      days: routeSnapshot.days,
+      travellers: routeSnapshot.travellers,
       validUntil,
       lines,
       inclusions,
@@ -318,6 +324,13 @@ export default function AgentWorkspace({
 
   const restoreDraft = (draft: SavedQuote) => {
     setReference(draft.reference)
+    setRouteSnapshot({
+      origin: draft.origin,
+      destination: draft.destination,
+      departureDate: draft.departureDate,
+      days: draft.days,
+      travellers: draft.travellers,
+    })
     setAgencyName(draft.agencyName)
     setAgencyPhone(draft.agencyPhone)
     setClientName(draft.clientName)
@@ -365,8 +378,8 @@ export default function AgentWorkspace({
     const text = [
       `${agencyName || 'Travel quotation'}`,
       `Quote: ${quoteReference}`,
-      `Journey: ${origin} to ${destination}`,
-      `Departure: ${formattedDate} · ${days} days · ${travellers} travellers`,
+      `Journey: ${routeSnapshot.origin} to ${routeSnapshot.destination}`,
+      `Departure: ${formattedDate} · ${routeSnapshot.days} days · ${routeSnapshot.travellers} travellers`,
       `Total: ${money(total)}`,
       `Valid until: ${validUntil}`,
       'Subject to final supplier confirmation. This is not a booking confirmation.',
@@ -446,7 +459,7 @@ export default function AgentWorkspace({
           <div className="agent-route-strip">
             <span>{t.route}</span>
             <strong>
-              {origin} → {destination}
+              {routeSnapshot.origin} → {routeSnapshot.destination}
             </strong>
             <small>
               {formattedDate} · {days} days · {travellers} travellers
@@ -649,7 +662,7 @@ export default function AgentWorkspace({
           </span>
           <span>
             <b>{t.people}</b>
-            {travellers}
+            {routeSnapshot.travellers}
           </span>
         </div>
         <h2>{t.items}</h2>
