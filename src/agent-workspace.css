@@ -251,7 +251,8 @@
   border-bottom: 1px solid var(--line);
 }
 .agent-preview-list div,
-.agent-recent > div {
+.agent-recent > div,
+.agent-recent > button {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -271,8 +272,20 @@
   display: grid;
   gap: 4px;
 }
-.agent-recent > div b {
+.agent-recent > div b,
+.agent-recent > button b {
   color: var(--green);
+}
+.agent-recent > button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 .agent-recent p {
   margin: 0;
