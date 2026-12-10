@@ -595,13 +595,17 @@ export default function AgentWorkspace({
             <h3>{t.savedTitle}</h3>
             {recent.length ? (
               recent.map((item) => (
-                <div key={item.reference}>
+                <button
+                  type="button"
+                  key={item.reference}
+                  onClick={() => restoreDraft(item)}
+                >
                   <b>{item.reference}</b>
                   <span>
                     {item.clientName || '—'} · {item.destination} ·{' '}
                     {money(item.total)}
                   </span>
-                </div>
+                </button>
               ))
             ) : (
               <p>{t.none}</p>
