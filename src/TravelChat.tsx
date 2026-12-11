@@ -754,34 +754,52 @@ export default function TravelChat({
             {pdfCostEstimate && (
               <section className="travel-pdf-budget">
                 <div className="travel-pdf-section-kicker">
-                  BUDGET SNAPSHOT · INR
+                  BUDGET & RATE STATUS · INR
                 </div>
-                <h2>Estimated trip budget</h2>
-                <div className="travel-pdf-total">
-                  ₹{pdfCostEstimate.total.low.toLocaleString('en-IN')} – ₹
-                  {pdfCostEstimate.total.high.toLocaleString('en-IN')}
-                </div>
-                <p>
-                  {pdfCostEstimate.agencySample ||
-                  pdfCostEstimate.rateStatus === 'PLACEHOLDER'
-                    ? 'Illustrative sample only — not a verified quotation.'
-                    : 'Agency-provided estimate — confirm current rates before booking.'}
-                </p>
-                <div className="travel-pdf-cost-grid">
-                  {pdfCostEstimate.lines.map((line) => (
-                    <div key={line.key}>
-                      <span>
-                        {line.key
-                          .replace(/([A-Z])/g, ' $1')
-                          .replace(/^./, (value) => value.toUpperCase())}
-                      </span>
-                      <strong>
-                        ₹{line.amount.low.toLocaleString('en-IN')} – ₹
-                        {line.amount.high.toLocaleString('en-IN')}
-                      </strong>
+                {pdfCostEstimate.rateStatus === 'AGENCY' &&
+                !pdfCostEstimate.agencySample ? (
+                  <>
+                    <h2>Agency-provided trip estimate</h2>
+                    <div className="travel-pdf-total">
+                      ₹{pdfCostEstimate.total.low.toLocaleString('en-IN')} – ₹
+                      {pdfCostEstimate.total.high.toLocaleString('en-IN')}
                     </div>
-                  ))}
-                </div>
+                    <p>
+                      Agency-provided rates. Confirm availability and final
+                      charges with the agency before booking.
+                    </p>
+                    <div className="travel-pdf-cost-grid">
+                      {pdfCostEstimate.lines.map((line) => (
+                        <div key={line.key}>
+                          <span>
+                            {line.key
+                              .replace(/([A-Z])/g, ' $1')
+                              .replace(/^./, (value) => value.toUpperCase())}
+                          </span>
+                          <strong>
+                            ₹{line.amount.low.toLocaleString('en-IN')} – ₹
+                            {line.amount.high.toLocaleString('en-IN')}
+                          </strong>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h2>Quotation not available</h2>
+                    <p>
+                      No verified agency rate card is connected for this
+                      destination and trip selection. Sample market figures are
+                      intentionally hidden and must not be used as a customer
+                      quotation.
+                    </p>
+                    <p>
+                      Request current vehicle, hotel, intercity transport,
+                      meals, tolls, parking and activity rates from a verified
+                      operator before preparing the final quote.
+                    </p>
+                  </>
+                )}
               </section>
             )}
             <section className="travel-pdf-itinerary">
