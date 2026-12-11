@@ -31,7 +31,7 @@ function doPost(e) {
     const research = getDestinationResearch_(input.destination);
     const prompt = buildPrompt_(input, research);
     const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-    const response = fetchGeminiWithRetry_(endpoint, {
+    const response = UrlFetchApp.fetch(endpoint, {
       method: 'post',
       contentType: 'application/json',
       headers: { 'x-goog-api-key': key },
@@ -54,12 +54,9 @@ function doPost(e) {
         providerMessage = body.slice(0, 300) || providerMessage;
       }
       console.error('Gemini provider error ' + status + ' (' + providerCode + '): ' + providerMessage);
-      const temporarilyUnavailable = [429, 500, 502, 503, 504].indexOf(status) !== -1;
       return jsonOutput({
-        error: temporarilyUnavailable ? 'ai-temporarily-unavailable' : 'ai-provider-error',
-        message: temporarilyUnavailable
-          ? 'The AI service is temporarily busy. Please wait a moment and try again.'
-          : 'The AI service could not process this request. Please try again later.',
+        error: 'ai-provider-error',
+        message: 'Gemini API error (' + status + '): ' + providerMessage,
         providerStatus: status,
         providerCode: providerCode
       });
@@ -82,19 +79,6 @@ function doPost(e) {
     }
     return jsonOutput({ error: 'server-error', message: 'The travel service could not complete this request. Please try again.' });
   }
-}
-
-function fetchGeminiWithRetry_(endpoint, options) {
-  var retryableStatuses = [429, 500, 502, 503, 504];
-  var response;
-  for (var attempt = 0; attempt < 3; attempt++) {
-    response = UrlFetchApp.fetch(endpoint, options);
-    var status = response.getResponseCode();
-    if (retryableStatuses.indexOf(status) === -1 || attempt === 2) return response;
-    // Short exponential backoff: 1 second, then 2 seconds.
-    Utilities.sleep(1000 * Math.pow(2, attempt));
-  }
-  return response;
 }
 
 function validateInput(value) {
@@ -145,8 +129,6 @@ function enforceDailyLimit_() {
 
 function canonicalDestinationForResearch_(destination) {
   var aliases = {
-    'কালিম্পং': 'Kalimpong',
-    'कालिम्पोंग': 'Kalimpong',
     'দিঘা': 'Digha',
     'দীঘা': 'Digha',
     'दीघा': 'Digha',
@@ -178,15 +160,6 @@ function getDestinationPlanningNotes_(destination) {
       'Raghurajpur craft village and Satapada / Chilika are alternative excursions, not automatic add-ons to the same day. Satapada can require a substantial transfer and boat availability/weather checks; do not overpack it with Konark.',
       'For a short 2–3 day trip, keep the plan focused on Puri town plus one suitable excursion. For longer stays, offer Raghurajpur or Satapada as alternatives based on traveller interests and verified transfer logistics.',
       'Do not invent boat fares, dolphin sightings, temple access, attraction opening hours, ticket prices or live availability. Confirm all such details from official sources.'
-    ].join(' '),
-    kalimpong: [
-      'KALIMPONG / EASTERN HIMALAYAN HILL TOWN PLAN:',
-      'Build a relaxed hill-town itinerary around Deolo Hill, Durpin Dara and Zang Dhok Palri Phodang Monastery, Pine View Nursery, Morgan House, Mangal Dham and Kalimpong Science Centre. Check current visitor access and opening hours before scheduling.',
-      'Group Deolo and nearby town attractions sensibly; Durpin is a separate hill-side outing. Do not overload a day with distant village excursions.',
-      'Pedong, Lava, Loleygaon, Rishyap and Sillery Gaon are optional separate excursions. Include at most one based on trip length, current road condition, weather and verified local transfer times.',
-      'Treat Kanchenjunga and other Himalayan views as weather-dependent; never guarantee visibility. Monastery visits must be respectful and conditional on visitor access.',
-      'Teesta rafting and other adventure activities are seasonal and safety-sensitive. Never promise operation, water conditions, operator availability or fares; require current local operator and authority confirmation.',
-      'For a short 2–3 day trip, prioritise arrival, Kalimpong town and one focused sightseeing day, with a realistic return buffer. Adapt exactly to the selected duration.'
     ].join(' '),
     darjeeling: [
       'DARJEELING HILL PLAN:',
