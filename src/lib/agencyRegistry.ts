@@ -24,6 +24,10 @@ const knownDestinations = new Set([
   'sundarbans',
   'kashmir',
   'andaman',
+  'shillong',
+  'varanasi',
+  'shimla',
+  'manali',
 ])
 const knownVehicles = new Set(['sedan', 'innova', 'tempoTraveller'])
 

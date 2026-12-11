@@ -85,6 +85,7 @@ function doPost(e) {
 function validateInput(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Request must be a JSON object.';
   if (typeof value.destination !== 'string' || !value.destination.trim() || value.destination.length > 100) return 'Please enter a destination under 100 characters.';
+  if (!isSupportedIndiaDestination_(value.destination)) return 'This prototype currently supports India destinations only: Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali.';
   if (typeof value.origin !== 'string' || !value.origin.trim() || value.origin.length > 100) return 'Please enter a starting city under 100 characters.';
   if (typeof value.startDate !== 'string' || value.startDate.length > 30) return 'Travel date is invalid.';
   if (value.startDate) {
@@ -151,10 +152,23 @@ function canonicalDestinationForResearch_(destination) {
     'আন্দামান': 'Andaman',
     'আন্দামান দ্বীপপুঞ্জ': 'Andaman',
     'अंडमान': 'Andaman',
-    'अंडमान द्वीपसमूह': 'Andaman'
+    'अंडमान द्वीपसमूह': 'Andaman',
+    'শিলং': 'Shillong', 'शिलांग': 'Shillong',
+    'বারাণসী': 'Varanasi', 'वाराणसी': 'Varanasi',
+    'শিমলা': 'Shimla', 'शिमला': 'Shimla',
+    'মানালি': 'Manali', 'मनाली': 'Manali'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
+}
+
+function isSupportedIndiaDestination_(destination) {
+  var canonical = canonicalDestinationForResearch_(destination).toLowerCase();
+  return [
+    'digha', 'puri', 'darjeeling', 'kalimpong', 'gangtok',
+    'sundarbans', 'kashmir', 'andaman', 'shillong', 'varanasi',
+    'shimla', 'manali'
+  ].indexOf(canonical) !== -1;
 }
 
 function getDestinationPlanningNotes_(destination) {
@@ -208,6 +222,30 @@ function getDestinationPlanningNotes_(destination) {
       'Gulmarg and Pahalgam are separate excursions with significant transfer time; do not combine both in a single day. Check current road status, weather, local advisories and transport arrangements.',
       'Keep a flexible alternative for snow, road closures or activity suspensions. Do not guarantee gondola tickets, snow, pony rides, shikara rates or attraction access.',
       'Avoid making unsupported safety assurances. Ask travellers to review current official travel advisories before departure.'
+    ].join(' '),
+    shillong: [
+      'SHILLONG / MEGHALAYA HILL-CITY PLAN:',
+      'Keep Shillong city sightseeing distinct from full-day excursions to Sohra/Cherrapunji or Dawki. Check current road conditions, rainfall, local access and realistic transfer times.',
+      'Possible city stops include Ward’s Lake, Don Bosco Museum, Police Bazaar and viewpoints subject to opening and weather. Do not guarantee access or opening hours.',
+      'Do not invent waterfall flow, boating availability, entry fees or travel times. Weather can materially change outdoor plans.'
+    ].join(' '),
+    varanasi: [
+      'VARANASI / GANGA AND HERITAGE PLAN:',
+      'Treat Kashi Vishwanath Temple access and darshan as conditional on current official entry, security and visitor rules; never guarantee entry or waiting time.',
+      'Plan ghats and old-city lanes on foot with local traffic and crowd buffers. Sarnath is a separate excursion requiring transfer time.',
+      'Do not invent Ganga Aarti timings, boat fares, temple access, opening hours or ticket prices. Verify current official information.'
+    ].join(' '),
+    shimla: [
+      'SHIMLA / HIMACHAL HILL-TOWN PLAN:',
+      'Keep the Ridge, Mall Road and nearby heritage stops together; account for walking, restricted vehicle zones, steep roads and seasonal traffic.',
+      'Kalka–Shimla railway schedules and tickets, attraction access, road conditions and weather must be checked for the selected date.',
+      'Do not guarantee snow, clear views, toy-train seats or attraction opening.'
+    ].join(' '),
+    manali: [
+      'MANALI / KULLU VALLEY HIMALAYAN PLAN:',
+      'Keep local Manali sights separate from longer excursions to Solang, Atal Tunnel or other high-altitude areas. Check road status, weather, permits and local instructions.',
+      'Outdoor activities such as skiing, paragliding, rafting and snow experiences are conditional on season, authorised operators and safety conditions.',
+      'Do not guarantee snow, activity availability, Rohtang access, permits, fares or travel times.'
     ].join(' '),
     andaman: [
       'ANDAMAN ISLANDS FLIGHT AND FERRY PLAN:',

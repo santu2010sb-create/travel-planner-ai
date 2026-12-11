@@ -115,14 +115,16 @@ A feature is not complete merely because code was committed.
 
 **Scope decision (11 Dec 2026):** The next destination expansion is domestic India only. Do not add international destinations, foreign origins, international flight/ferry pricing or visa workflows in this phase. Keep international travel as a later, separately scoped phase.
 
+**Current release candidate:** Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. The four latest additions remain subject to the same format, test, build and deployment gates as every other release.
+
 ### Domestic destination backlog
 
-Retain the current eight supported destinations as the baseline: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir and Andaman.
+The current India-first implementation batch targets twelve supported destinations: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. New additions must pass every completion gate below before release.
 
 Expand the India catalogue in practical batches, prioritising trips that are useful to travellers starting from Kolkata:
 
-1. **East and North-East India:** Kolkata, Shantiniketan/Bolpur, Bishnupur, Dooars (Lataguri/Gorumara/Jaldapara), Cooch Behar, Murshidabad, Mayapur/Nabadwip, Bhubaneswar–Konark, Chilika, Cuttack, Gaya–Bodh Gaya, Deoghar, Ranchi/Netarhat, Guwahati, Shillong–Cherrapunji, Kaziranga, Tawang and Ziro.
-2. **North India and Himalayas:** Delhi–Agra–Jaipur circuit, Varanasi–Prayagraj–Ayodhya, Rishikesh–Haridwar, Mussoorie, Nainital, Shimla–Manali, Dharamshala–McLeod Ganj, Amritsar, Leh–Ladakh and Jammu.
+1. **East and North-East India (next backlog):** Kolkata, Shantiniketan/Bolpur, Bishnupur, Dooars (Lataguri/Gorumara/Jaldapara), Cooch Behar, Murshidabad, Mayapur/Nabadwip, Bhubaneswar–Konark, Chilika, Cuttack, Gaya–Bodh Gaya, Deoghar, Ranchi/Netarhat, Guwahati, Shillong–Cherrapunji, Kaziranga, Tawang and Ziro.
+2. **North India and Himalayas (next backlog):** Delhi–Agra–Jaipur circuit, Varanasi–Prayagraj–Ayodhya, Rishikesh–Haridwar, Mussoorie, Nainital, Shimla–Manali, Dharamshala–McLeod Ganj, Amritsar, Leh–Ladakh and Jammu.
 3. **West and Central India:** Udaipur, Jodhpur, Jaisalmer, Mount Abu, Ahmedabad, Kutch, Gir, Mumbai, Pune, Lonavala–Mahabaleshwar, Ajanta–Ellora, Indore, Ujjain, Bhopal and Khajuraho.
 4. **South India:** Hyderabad, Visakhapatnam–Araku, Chennai–Mahabalipuram, Puducherry, Bengaluru–Mysuru–Coorg, Hampi, Ooty, Kodaikanal, Kochi–Munnar–Alappuzha, Thekkady, Wayanad, Madurai, Rameswaram and Kanyakumari.
 

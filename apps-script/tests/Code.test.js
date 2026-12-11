@@ -48,6 +48,21 @@ test('accepts a complete valid trip payload', () => {
   assert.equal(context.validateInput(validInput), null)
 })
 
+test('accepts the added India destinations and rejects destinations outside the India-first catalogue', () => {
+  assert.equal(
+    context.validateInput({ ...validInput, destination: 'শিলং' }),
+    null,
+  )
+  assert.equal(
+    context.validateInput({ ...validInput, destination: 'वाराणसी' }),
+    null,
+  )
+  assert.match(
+    context.validateInput({ ...validInput, destination: 'Bangkok' }),
+    /India destinations only/,
+  )
+})
+
 test('rejects mismatched passenger totals', () => {
   assert.match(
     context.validateInput({ ...validInput, travellers: 5 }),
@@ -110,6 +125,10 @@ test('rejects impossible calendar dates', () => {
 })
 
 test('normalizes Bengali and Hindi destination names before travel research', () => {
+  assert.equal(context.canonicalDestinationForResearch_('শিলং'), 'Shillong')
+  assert.equal(context.canonicalDestinationForResearch_('वाराणसी'), 'Varanasi')
+  assert.equal(context.canonicalDestinationForResearch_('শিমলা'), 'Shimla')
+  assert.equal(context.canonicalDestinationForResearch_('मनाली'), 'Manali')
   assert.equal(context.canonicalDestinationForResearch_('দিঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('দীঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('दीघा'), 'Digha')
@@ -230,4 +249,17 @@ test('builds the exact day-by-day calendar with weekdays', () => {
       { day: 3, date: '2026-12-20', weekday: 'Sunday' },
     ],
   )
+})
+
+test('provides destination-specific planning safeguards for the new India destinations', () => {
+  const shillong = context.getDestinationPlanningNotes_('শিলং')
+  assert.match(shillong, /Sohra|Cherrapunji/)
+  const varanasi = context.getDestinationPlanningNotes_('वाराणसी')
+  assert.match(varanasi, /Kashi Vishwanath/)
+  assert.match(varanasi, /official entry/)
+  const shimla = context.getDestinationPlanningNotes_('शिमला')
+  assert.match(shimla, /Kalka–Shimla railway/)
+  const manali = context.getDestinationPlanningNotes_('মানালি')
+  assert.match(manali, /Solang/)
+  assert.match(manali, /Do not guarantee snow/)
 })

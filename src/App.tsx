@@ -127,45 +127,29 @@ const copy = {
       'Digha',
       'Puri',
       'Darjeeling',
-      'Goa',
-      'Jaipur',
-      'Kerala',
-      'Shimla',
-      'Manali',
+      'Kalimpong',
       'Gangtok',
+      'Sundarbans',
+      'Kashmir',
+      'Andaman Islands',
       'Shillong',
       'Varanasi',
-      'Agra',
-      'Delhi',
-      'Udaipur',
-      'Amritsar',
-      'Andaman Islands',
-      'Bangkok',
-      'Singapore',
-      'Dubai',
-      'Kathmandu',
+      'Shimla',
+      'Manali',
     ],
     destinationDesc: [
       'Sea beaches & coastal escapes',
       'Jagannath Temple, beaches & heritage',
       'Tea gardens & Himalayan views',
-      'Sunlit beaches & slow days',
-      'Palaces, colour & heritage',
-      'Backwaters & green escapes',
-      'Colonial hill town',
-      'Mountain adventure',
+      'Eastern Himalayan hill town',
       'Himalayan monasteries',
-      'Waterfalls & living roots',
-      'Ghats & Ganga Aarti',
-      'Taj Mahal & Mughal heritage',
-      'Capital city & monuments',
-      'Lakes & royal palaces',
-      'Golden Temple & Punjabi food',
+      'Mangrove forest & waterways',
+      'Himalayan valleys & lakes',
       'Tropical island escapes',
-      'Street food & temples',
-      'Gardens & modern skyline',
-      'Desert city & landmarks',
-      'Himalayan culture',
+      'Meghalaya hill city',
+      'Ghats & Ganga heritage',
+      'Himachal hill town',
+      'Kullu Valley & mountain escapes',
     ],
     currency: 'INR',
   },
@@ -241,45 +225,29 @@ const copy = {
       'দিঘা',
       'পুরী',
       'দার্জিলিং',
-      'গোয়া',
-      'জয়পুর',
-      'কেরালা',
-      'শিমলা',
-      'মানালি',
+      'কালিম্পং',
       'গ্যাংটক',
+      'সুন্দরবন',
+      'কাশ্মীর',
+      'আন্দামান দ্বীপপুঞ্জ',
       'শিলং',
       'বারাণসী',
-      'আগ্রা',
-      'দিল্লি',
-      'উদয়পুর',
-      'অমৃতসর',
-      'আন্দামান দ্বীপপুঞ্জ',
-      'ব্যাংকক',
-      'সিঙ্গাপুর',
-      'দুবাই',
-      'কাঠমান্ডু',
+      'শিমলা',
+      'মানালি',
     ],
     destinationDesc: [
-      'সমুদ্রসৈকত ও উপকূলের অবকাশ',
-      'জগন্নাথধাম, সমুদ্রসৈকত ও ঐতিহ্য',
-      'চা বাগান ও হিমালয়ের দৃশ্য',
-      'রোদেলা সমুদ্রসৈকত',
-      'প্রাসাদ ও ঐতিহ্য',
-      'ব্যাকওয়াটার ও সবুজ প্রকৃতি',
-      'ঔপনিবেশিক পাহাড়ি শহর',
-      'পাহাড়ি অ্যাডভেঞ্চার',
+      'সমুদ্রসৈকত ও উপকূল',
+      'জগন্নাথ মন্দির, সমুদ্রসৈকত ও ঐতিহ্য',
+      'চা বাগান ও হিমালয়',
+      'পূর্ব হিমালয়ের পাহাড়ি শহর',
       'হিমালয়ের মঠ',
-      'ঝরনা ও প্রাকৃতিক সেতু',
-      'ঘাট ও গঙ্গা আরতি',
-      'তাজমহল ও মুঘল ঐতিহ্য',
-      'রাজধানী ও ঐতিহাসিক স্থাপনা',
-      'হ্রদ ও রাজপ্রাসাদ',
-      'স্বর্ণমন্দির ও পাঞ্জাবি খাবার',
+      'ম্যানগ্রোভ বন ও নদীপথ',
+      'হিমালয়ের উপত্যকা',
       'উষ্ণমণ্ডলীয় দ্বীপ',
-      'স্ট্রিট ফুড ও মন্দির',
-      'উদ্যান ও আধুনিক শহর',
-      'মরুশহর ও দর্শনীয় স্থান',
-      'হিমালয় ও সংস্কৃতি',
+      'মেঘালয়ের পাহাড়ি শহর',
+      'ঘাট ও গঙ্গার ঐতিহ্য',
+      'হিমাচলের পাহাড়ি শহর',
+      'কুলু উপত্যকা ও পাহাড়',
     ],
     currency: 'INR',
   },
@@ -348,51 +316,101 @@ const copy = {
       'दीघा',
       'पुरी',
       'दार्जिलिंग',
-      'गोवा',
-      'जयपुर',
-      'केरल',
-      'शिमला',
-      'मनाली',
+      'कालिम्पोंग',
       'गंगटोक',
+      'सुंदरबन',
+      'कश्मीर',
+      'अंडमान द्वीप',
       'शिलांग',
       'वाराणसी',
-      'आगरा',
-      'दिल्ली',
-      'उदयपुर',
-      'अमृतसर',
-      'अंडमान द्वीप',
-      'बैंकॉक',
-      'सिंगापुर',
-      'दुबई',
-      'काठमांडू',
+      'शिमला',
+      'मनाली',
     ],
     destinationDesc: [
       'समुद्र तट और तटीय सैर',
       'जगन्नाथ मंदिर, समुद्र तट और विरासत',
-      'चाय बागान और हिमालयी नज़ारे',
-      'धूप वाले समुद्र तट',
-      'महल और विरासत',
-      'बैकवॉटर और हरियाली',
-      'औपनिवेशिक पहाड़ी शहर',
-      'पहाड़ी रोमांच',
+      'चाय बागान और हिमालय',
+      'पूर्वी हिमालय का पहाड़ी शहर',
       'हिमालयी मठ',
-      'झरने और प्राकृतिक पुल',
-      'घाट और गंगा आरती',
-      'ताजमहल और मुगल विरासत',
-      'राजधानी और स्मारक',
-      'झीलें और शाही महल',
-      'स्वर्ण मंदिर और पंजाबी भोजन',
+      'मैंग्रोव वन और जलमार्ग',
+      'हिमालयी घाटियाँ',
       'उष्णकटिबंधीय द्वीप',
-      'स्ट्रीट फूड और मंदिर',
-      'बगीचे और आधुनिक शहर',
-      'रेगिस्तानी शहर और स्थल',
-      'हिमालयी संस्कृति',
+      'मेघालय का पहाड़ी शहर',
+      'घाट और गंगा की विरासत',
+      'हिमाचल का पहाड़ी शहर',
+      'कुल्लू घाटी और पहाड़',
     ],
     currency: 'INR',
+  },
+  Shillong: {
+    history:
+      'Shillong is the capital of Meghalaya, a hill city shaped by Khasi heritage and its role as a regional cultural and administrative centre.',
+    culture:
+      'Respect Khasi customs and community-owned spaces. Local music, markets and food are important parts of the city experience.',
+    food: 'Explore Khasi and northeastern cuisine at established eateries; ask about ingredients and spice levels.',
+    attractions:
+      'Ward’s Lake, Shillong Peak (subject to access and weather), Don Bosco Museum, Police Bazaar and nearby viewpoints. Treat Cherrapunji/Sohra and Dawki as separate excursions, not quick city stops.',
+    experience:
+      'Allow a light arrival day and plan one focused city day. Check weather, road conditions and current access before excursions.',
+  },
+  Varanasi: {
+    history:
+      'Varanasi is a historic city on the Ganga in Uttar Pradesh and an important centre of Hindu pilgrimage, learning and craft traditions.',
+    culture:
+      'The ghats and old-city lanes are active religious and residential spaces. Dress respectfully, follow local guidance and ask before photographing people or rituals.',
+    food: 'Try regional vegetarian dishes and sweets from reputable establishments; check hygiene and current food rules.',
+    attractions:
+      'Kashi Vishwanath Temple (subject to current entry and security rules), Dashashwamedh Ghat, Assi Ghat, Sarnath and the Ganga riverfront.',
+    experience:
+      'Keep temple visits conditional on current access rules. Plan a separate half-day for Sarnath and avoid overloading narrow-lane transfers.',
+  },
+  Shimla: {
+    history:
+      'Shimla is the capital of Himachal Pradesh and a former summer capital of British India, known for its colonial-era hill-town architecture.',
+    culture:
+      'The Ridge, Mall Road and nearby neighbourhoods combine heritage tourism with a working hill-city environment.',
+    food: 'Explore Himachali dishes and local cafes; verify opening hours and seasonal availability.',
+    attractions:
+      'The Ridge, Mall Road, Christ Church, Viceregal Lodge (check visitor access), Jakhoo area and Kalka–Shimla railway experience subject to ticket availability.',
+    experience:
+      'Use a relaxed first day for arrival. Check weather, traffic restrictions, road conditions and railway operations before fixing day-wise plans.',
+  },
+  Manali: {
+    history:
+      'Manali is a Himalayan resort town in Himachal Pradesh in the Kullu Valley, with strong links to local mountain communities and tourism.',
+    culture:
+      'Respect local village customs, temples and environmental rules. Keep high-altitude and outdoor activities conditional on weather and operator safety.',
+    food: 'Try Himachali cuisine and local cafes; confirm current operating status and hygiene.',
+    attractions:
+      'Hadimba Devi Temple, Manu Temple area, Old Manali, Vashisht and the Kullu Valley. Solang Valley and Rohtang/Atal Tunnel excursions require separate route, permit and weather checks.',
+    experience:
+      'Do not combine distant excursions in one day. Keep snow, paragliding, rafting and high-mountain access conditional on official advisories and authorised operators.',
   },
 }
 
 const places = [
+  {
+    name: 'Kalimpong',
+    country: 'West Bengal, India',
+    image: 'photo-1519681393784-d120267933ba',
+    icon: Mountain,
+    tag: 'Eastern Himalaya',
+  },
+  {
+    name: 'Sundarbans',
+    country: 'West Bengal, India',
+    image: 'photo-1516026672322-bc52d61a55d5',
+    icon: Palmtree,
+    tag: 'Mangrove delta',
+  },
+  {
+    name: 'Kashmir',
+    country: 'India',
+    image: 'photo-1595815771614-ade9d652a65d',
+    icon: Mountain,
+    tag: 'Valley landscapes',
+  },
+
   {
     name: 'Digha',
     country: 'West Bengal, India',
@@ -413,27 +431,6 @@ const places = [
     image: 'photo-1544735716-392fe2489ffa',
     icon: Mountain,
     tag: 'Mountain escape',
-  },
-  {
-    name: 'Goa',
-    country: 'India',
-    image: 'photo-1512343879784-a960bf40e7f2',
-    icon: Palmtree,
-    tag: 'Beach days',
-  },
-  {
-    name: 'Jaipur',
-    country: 'Rajasthan, India',
-    image: 'photo-1599661046827-dacff0c0f09a',
-    icon: Compass,
-    tag: 'Culture & heritage',
-  },
-  {
-    name: 'Kerala',
-    country: 'India',
-    image: 'photo-1602216056096-3b40cc0c9944',
-    icon: Palmtree,
-    tag: 'Nature & backwaters',
   },
   {
     name: 'Shimla',
@@ -471,67 +468,11 @@ const places = [
     tag: 'Spiritual heritage',
   },
   {
-    name: 'Agra',
-    country: 'Uttar Pradesh, India',
-    image: 'photo-1564507592333-c60657eea523',
-    icon: Compass,
-    tag: 'World heritage',
-  },
-  {
-    name: 'Delhi',
-    country: 'India',
-    image: 'photo-1587474260584-136574528ed5',
-    icon: Compass,
-    tag: 'Capital landmarks',
-  },
-  {
-    name: 'Udaipur',
-    country: 'Rajasthan, India',
-    image: 'photo-1599661046827-dacff0c0f09a',
-    icon: Palmtree,
-    tag: 'City of lakes',
-  },
-  {
-    name: 'Amritsar',
-    country: 'Punjab, India',
-    image: 'photo-1514222134-b57cbb8ce073',
-    icon: Compass,
-    tag: 'Culture & food',
-  },
-  {
     name: 'Andaman Islands',
     country: 'India',
     image: 'photo-1582972236019-ea9f7c0a5e72',
     icon: Palmtree,
     tag: 'Island escape',
-  },
-  {
-    name: 'Bangkok',
-    country: 'Thailand',
-    image: 'photo-1508009603885-50cf7c579365',
-    icon: Compass,
-    tag: 'City & culture',
-  },
-  {
-    name: 'Singapore',
-    country: 'Singapore',
-    image: 'photo-1525625293386-3f8f99389edd',
-    icon: Compass,
-    tag: 'Modern city break',
-  },
-  {
-    name: 'Dubai',
-    country: 'United Arab Emirates',
-    image: 'photo-1512453979798-5ea266f8880c',
-    icon: Compass,
-    tag: 'Desert & skyline',
-  },
-  {
-    name: 'Kathmandu',
-    country: 'Nepal',
-    image: 'photo-1544735716-392fe2489ffa',
-    icon: Mountain,
-    tag: 'Himalayan culture',
   },
 ]
 
@@ -688,6 +629,15 @@ function canonicalDestinationName(value: string): string {
     पुरी: 'Puri',
     দার্জিলিং: 'Darjeeling',
     दार्जिलिंग: 'Darjeeling',
+    শিলং: 'Shillong',
+    শিলাং: 'Shillong',
+    शिलांग: 'Shillong',
+    বারাণসী: 'Varanasi',
+    वाराणसी: 'Varanasi',
+    শিমলা: 'Shimla',
+    शिमला: 'Shimla',
+    মানালি: 'Manali',
+    मनाली: 'Manali',
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
@@ -709,6 +659,10 @@ const completedDestinationOptions: Record<
     { value: 'Sundarbans', label: 'Sundarbans' },
     { value: 'Kashmir', label: 'Kashmir' },
     { value: 'Andaman', label: 'Andaman Islands' },
+    { value: 'Shillong', label: 'Shillong' },
+    { value: 'Varanasi', label: 'Varanasi' },
+    { value: 'Shimla', label: 'Shimla' },
+    { value: 'Manali', label: 'Manali' },
   ],
   bn: [
     { value: 'Digha', label: 'দিঘা' },
@@ -719,6 +673,10 @@ const completedDestinationOptions: Record<
     { value: 'Sundarbans', label: 'সুন্দরবন' },
     { value: 'Kashmir', label: 'কাশ্মীর' },
     { value: 'Andaman', label: 'আন্দামান দ্বীপপুঞ্জ' },
+    { value: 'Shillong', label: 'শিলং' },
+    { value: 'Varanasi', label: 'বারাণসী' },
+    { value: 'Shimla', label: 'শিমলা' },
+    { value: 'Manali', label: 'মানালি' },
   ],
   hi: [
     { value: 'Digha', label: 'दीघा' },
@@ -729,6 +687,10 @@ const completedDestinationOptions: Record<
     { value: 'Sundarbans', label: 'सुंदरबन' },
     { value: 'Kashmir', label: 'कश्मीर' },
     { value: 'Andaman', label: 'अंडमान द्वीपसमूह' },
+    { value: 'Shillong', label: 'शिलांग' },
+    { value: 'Varanasi', label: 'वाराणसी' },
+    { value: 'Shimla', label: 'शिमला' },
+    { value: 'Manali', label: 'मनाली' },
   ],
 }
 
@@ -1201,6 +1163,234 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
           title: 'वापसी या वैकल्पिक शहीद द्वीप',
           description:
             'पुष्ट फेरी समय के अनुसार अनुमत स्थानीय भ्रमण करें या श्री विजयपुरम लौटें। उसी दिन फेरी और उड़ान के बीच बहुत कम समय न रखें।',
+        },
+      ],
+    },
+  },
+  Shillong: {
+    image: 'photo-1623059508780-5b9a9b1b5f6d',
+    alt: 'Shillong green hill scenery',
+    caption: 'Shillong, Meghalaya',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Shillong',
+          description:
+            'Check in and keep the first evening light around Police Bazaar. Confirm road conditions and arrival timings.',
+        },
+        {
+          title: 'Explore Shillong city',
+          description:
+            'Choose Ward’s Lake and Don Bosco Museum subject to current opening and access. Add Shillong Peak only if weather permits.',
+        },
+        {
+          title: 'Optional Sohra excursion or return',
+          description:
+            'Treat Sohra/Cherrapunji as a separate full-day road excursion. Check rainfall, road conditions and daylight before departure.',
+        },
+      ],
+      bn: [
+        {
+          title: 'শিলং পৌঁছে হোটেলে ওঠা',
+          description:
+            'শিলং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় পুলিশ বাজারের আশেপাশে হালকা সময় কাটান এবং রাস্তার অবস্থা যাচাই করুন।',
+        },
+        {
+          title: 'শিলং শহর ভ্রমণ',
+          description:
+            'ওয়ার্ডস লেক ও ডন বস্কো মিউজিয়ামের মতো জায়গা বেছে নিন; খোলার সময় যাচাই করুন। আবহাওয়া অনুকূলে থাকলেই শিলং পিক যোগ করুন।',
+        },
+        {
+          title: 'ঐচ্ছিক সোরা ভ্রমণ অথবা ফেরা',
+          description:
+            'সোরা/চেরাপুঞ্জিকে আলাদা পূর্ণ দিনের সড়কভ্রমণ ধরুন। বৃষ্টি, রাস্তার অবস্থা ও দিনের আলো যাচাই করুন।',
+        },
+      ],
+      hi: [
+        {
+          title: 'शिलांग पहुँचें और होटल में ठहरें',
+          description:
+            'शिलांग पहुँचकर होटल में ठहरें। पहली शाम पुलिस बाजार के आसपास हल्की सैर रखें और सड़क की स्थिति जाँचें।',
+        },
+        {
+          title: 'शिलांग शहर घूमें',
+          description:
+            'वार्ड्स लेक और डॉन बॉस्को संग्रहालय देखें; खुलने का समय जाँचें। मौसम अनुकूल हो तभी शिलांग पीक जाएँ।',
+        },
+        {
+          title: 'वैकल्पिक सोहरा भ्रमण या वापसी',
+          description:
+            'सोहरा/चेरापूंजी को अलग पूरे दिन की सड़क यात्रा मानें। बारिश, सड़क और दिन के उजाले की स्थिति जाँचें।',
+        },
+      ],
+    },
+  },
+  Varanasi: {
+    image: 'photo-1561361513-2d000a50f0dc',
+    alt: 'Varanasi ghats',
+    caption: 'Varanasi, Uttar Pradesh',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Varanasi',
+          description:
+            'Check in and keep the first evening flexible for a ghat visit, respecting local access and crowd guidance.',
+        },
+        {
+          title: 'Kashi Vishwanath and the ghats',
+          description:
+            'Visit Kashi Vishwanath only after checking official entry, security and darshan rules. Explore nearby ghats on foot with crowd buffers.',
+        },
+        {
+          title: 'Sarnath or return',
+          description:
+            'Choose Sarnath as a separate half-day excursion if time permits, or keep a relaxed morning before the return transfer.',
+        },
+      ],
+      bn: [
+        {
+          title: 'বারাণসী পৌঁছে বিশ্রাম',
+          description:
+            'হোটেলে উঠুন এবং স্থানীয় নির্দেশ মেনে গঙ্গার ঘাটের পরিবেশ বুঝে নিন।',
+        },
+        {
+          title: 'কাশী বিশ্বনাথ ও ঘাট',
+          description:
+            'সরকারি প্রবেশ, নিরাপত্তা ও দর্শনের নিয়ম যাচাই করে কাশী বিশ্বনাথ মন্দিরে যান। ভিড়ের জন্য অতিরিক্ত সময় রাখুন।',
+        },
+        {
+          title: 'সারনাথ অথবা ফেরা',
+          description:
+            'সময় থাকলে সারনাথের জন্য আলাদা অর্ধদিবস রাখুন, অথবা ফেরার আগে স্বচ্ছন্দ সকাল কাটান।',
+        },
+      ],
+      hi: [
+        {
+          title: 'वाराणसी पहुँचें और विश्राम करें',
+          description:
+            'होटल में ठहरें और स्थानीय निर्देशों का पालन करते हुए गंगा घाट क्षेत्र को समझें।',
+        },
+        {
+          title: 'काशी विश्वनाथ और घाट',
+          description:
+            'आधिकारिक प्रवेश, सुरक्षा और दर्शन नियम जाँचकर मंदिर जाएँ। भीड़ के लिए अतिरिक्त समय रखें।',
+        },
+        {
+          title: 'सारनाथ या वापसी',
+          description:
+            'समय हो तो सारनाथ के लिए अलग आधा दिन रखें, अन्यथा वापसी से पहले आराम करें।',
+        },
+      ],
+    },
+  },
+  Shimla: {
+    image: 'photo-1597074866923-dc0589150358',
+    alt: 'Shimla hill town',
+    caption: 'Shimla, Himachal Pradesh',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Shimla',
+          description:
+            'Check in and allow time to adjust to hill roads. Keep the evening free around the Ridge if access and weather permit.',
+        },
+        {
+          title: 'The Ridge and heritage quarter',
+          description:
+            'Explore the Ridge, Mall Road and nearby heritage sights on foot. Check vehicle restrictions and opening hours.',
+        },
+        {
+          title: 'Railway experience or return',
+          description:
+            'Consider the Kalka–Shimla railway only with confirmed tickets and schedules, or keep a relaxed morning before departure.',
+        },
+      ],
+      bn: [
+        {
+          title: 'শিমলা পৌঁছে হোটেলে ওঠা',
+          description:
+            'শিমলা পৌঁছে হোটেলে উঠুন এবং পাহাড়ি রাস্তার সঙ্গে মানিয়ে নেওয়ার সময় রাখুন।',
+        },
+        {
+          title: 'রিজ ও ঐতিহ্যবাহী এলাকা',
+          description:
+            'রিজ, মল রোড ও কাছের ঐতিহ্যবাহী স্থানগুলি পায়ে হেঁটে দেখুন। গাড়ি চলাচলের বিধি যাচাই করুন।',
+        },
+        {
+          title: 'টয় ট্রেন অথবা ফেরা',
+          description: 'নিশ্চিত টিকিট ও সময়সূচি থাকলেই কালকা-শিমলা রেলভ্রমণ রাখুন।',
+        },
+      ],
+      hi: [
+        {
+          title: 'शिमला पहुँचें और होटल में ठहरें',
+          description:
+            'शिमला पहुँचकर होटल में ठहरें और पहाड़ी सड़कों के अनुकूल होने का समय रखें।',
+        },
+        {
+          title: 'रिज और विरासत क्षेत्र',
+          description:
+            'रिज, मॉल रोड और पास के विरासत स्थलों को पैदल देखें। वाहन प्रतिबंध जाँचें।',
+        },
+        {
+          title: 'टॉय ट्रेन या वापसी',
+          description: 'कालका–शिमला रेल यात्रा तभी रखें जब टिकट और समय की पुष्टि हो।',
+        },
+      ],
+    },
+  },
+  Manali: {
+    image: 'photo-1626621341517-bbf3d9990a23',
+    alt: 'Manali mountain valley',
+    caption: 'Manali, Himachal Pradesh',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Manali',
+          description:
+            'Check in and keep the first day light. Explore nearby markets only if arrival time and conditions allow.',
+        },
+        {
+          title: 'Manali local heritage',
+          description:
+            'Visit Hadimba Devi Temple, Old Manali and Vashisht in a sensible sequence. Check access and weather.',
+        },
+        {
+          title: 'Solang excursion or return',
+          description:
+            'Choose Solang Valley only after checking road status, weather and authorised activity operators. Snow is not guaranteed.',
+        },
+      ],
+      bn: [
+        {
+          title: 'মানালি পৌঁছে বিশ্রাম',
+          description: 'মানালি পৌঁছে হোটেলে উঠুন এবং প্রথম দিন হালকা রাখুন।',
+        },
+        {
+          title: 'মানালির স্থানীয় ঐতিহ্য',
+          description:
+            'হাদিম্বা দেবী মন্দির, ওল্ড মানালি ও বশিষ্ঠ যুক্তিসঙ্গত ক্রমে ঘুরুন। প্রবেশ ও আবহাওয়া যাচাই করুন।',
+        },
+        {
+          title: 'সোলাং ভ্রমণ অথবা ফেরা',
+          description:
+            'রাস্তার অবস্থা, আবহাওয়া ও অনুমোদিত অপারেটর যাচাই করেই সোলাং উপত্যকা বেছে নিন। বরফ নিশ্চিত নয়।',
+        },
+      ],
+      hi: [
+        {
+          title: 'मनाली पहुँचें और विश्राम करें',
+          description: 'मनाली पहुँचकर होटल में ठहरें और पहला दिन हल्का रखें।',
+        },
+        {
+          title: 'मनाली की स्थानीय विरासत',
+          description:
+            'हिडिम्बा देवी मंदिर, ओल्ड मनाली और वशिष्ठ को उचित क्रम में देखें। पहुँच और मौसम जाँचें।',
+        },
+        {
+          title: 'सोलंग भ्रमण या वापसी',
+          description:
+            'सड़क, मौसम और अधिकृत संचालकों की पुष्टि के बाद ही सोलंग घाटी जाएँ। बर्फ की गारंटी नहीं है।',
         },
       ],
     },
