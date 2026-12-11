@@ -115,6 +115,8 @@ A feature is not complete merely because code was committed.
 
 **Scope decision (11 Dec 2026):** The next destination expansion is domestic India only. Do not add international destinations, foreign origins, international flight/ferry pricing or visa workflows in this phase. Keep international travel as a later, separately scoped phase.
 
+**Current release candidate:** Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. The four latest additions remain subject to the same format, test, build and deployment gates as every other release.
+
 ### Domestic destination backlog
 
 The current India-first implementation batch targets twelve supported destinations: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. New additions must pass every completion gate below before release.
