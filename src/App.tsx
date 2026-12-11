@@ -1950,34 +1950,39 @@ function App() {
                         : 'Every figure is a PLACEHOLDER, not a verified market rate.'}
                   </p>
                 )}
-                <div className="cost-estimate-total">
-                  <span>{ct.total}</span>
-                  <strong>
-                    {formatINRRange(costEstimate.total)}
-                    {costEstimate.rateStatus === 'PLACEHOLDER' &&
-                      ' · PLACEHOLDER'}
-                  </strong>
-                </div>
-                <div className="cost-estimate-lines">
-                  {costEstimate.lines.map((line) => (
-                    <div key={line.key}>
-                      <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
-                      <b>
-                        {formatINRRange(line.amount)}
-                        {costEstimate.rateStatus === 'PLACEHOLDER' &&
-                          ' · PLACEHOLDER'}
-                      </b>
+                {costEstimate.rateStatus === 'AGENCY' &&
+                !costEstimate.agencySample ? (
+                  <>
+                    <div className="cost-estimate-total">
+                      <span>{ct.total}</span>
+                      <strong>{formatINRRange(costEstimate.total)}</strong>
                     </div>
-                  ))}
-                  <div>
-                    <span>{ct.subtotal}</span>
-                    <b>{formatINRRange(costEstimate.subtotal)} · PLACEHOLDER</b>
-                  </div>
-                  <div>
-                    <span>{ct.buffer}</span>
-                    <b>{formatINRRange(costEstimate.buffer)} · PLACEHOLDER</b>
-                  </div>
-                </div>
+                    <div className="cost-estimate-lines">
+                      {costEstimate.lines.map((line) => (
+                        <div key={line.key}>
+                          <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
+                          <b>{formatINRRange(line.amount)}</b>
+                        </div>
+                      ))}
+                      <div>
+                        <span>{ct.subtotal}</span>
+                        <b>{formatINRRange(costEstimate.subtotal)}</b>
+                      </div>
+                      <div>
+                        <span>{ct.buffer}</span>
+                        <b>{formatINRRange(costEstimate.buffer)}</b>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <p className="cost-estimate-warning" role="status">
+                    {lang === 'bn'
+                      ? 'যাচাইকৃত এজেন্সি রেট সংযুক্ত না হওয়া পর্যন্ত মোট খরচ বা item-wise rate দেখানো হচ্ছে না। এই নমুনা অঙ্ক দিয়ে গ্রাহককে quotation দেবেন না।'
+                      : lang === 'hi'
+                        ? 'सत्यापित एजेंसी दरें जुड़ने तक कुल लागत या मदवार दरें नहीं दिखाई जाएंगी। इन नमूना आंकड़ों से ग्राहक को कोटेशन न दें।'
+                        : 'Total and itemised prices are hidden until verified agency rates are connected. Do not quote customers using sample figures.'}
+                  </p>
+                )}
                 <div className="cost-estimate-meta">
                   <span>
                     {costEstimate.adults} {ct.adults} · {costEstimate.children}{' '}
@@ -1988,10 +1993,13 @@ function App() {
                     {costEstimate.localSightseeingKm} km ({ct.totalKm}:{' '}
                     {costEstimate.totalKm} km)
                   </span>
-                  <span>
-                    {ct.perPerson}: {formatINRRange(costEstimate.perPerson)} ·{' '}
-                    {ct.perDay}: {formatINRRange(costEstimate.perDay)}
-                  </span>
+                  {costEstimate.rateStatus === 'AGENCY' &&
+                    !costEstimate.agencySample && (
+                      <span>
+                        {ct.perPerson}: {formatINRRange(costEstimate.perPerson)} ·{' '}
+                        {ct.perDay}: {formatINRRange(costEstimate.perDay)}
+                      </span>
+                    )}
                 </div>
                 {costEstimate.feasibilityWarning && (
                   <p className="cost-estimate-warning">{ct.feasibility}</p>
