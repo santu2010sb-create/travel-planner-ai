@@ -289,10 +289,10 @@ function ensureMandatoryDestinationAnchors_(destination, answer) {
   var canonical = canonicalDestinationForResearch_(destination).toLowerCase();
   var text = String(answer || '');
   if (canonical !== 'puri') return text;
-  var hasTemple = /shree\\s+jagannath\\s+temple|jagannath\\s+temple|শ্রী\\s*জগন্নাথ\\s*মন্দির|জগন্নাথ\\s*মন্দির|श्री\\s*जगन्नाथ\\s*मंदिर|जगन्नाथ\\s*मंदिर/i.test(text);
-  var hasDay = /day\\s*\\d+|দিন\\s*[০-৯\\d]+|दिन\\s*[०-९\\d]+/i.test(text);
+  var hasTemple = /shree\s+jagannath\s+temple|jagannath\s+temple|শ্রী\s*জগন্নাথ\s*মন্দির|জগন্নাথ\s*মন্দির|श्री\s*जगन्नाथ\s*मंदिर|जगन्नाथ\s*मंदिर/i.test(text);
+  var hasDay = /day\s*\d+|দিন\s*[০-৯\d]+|दिन\s*[०-९\d]+/i.test(text);
   if (hasTemple && hasDay) return text;
-  return text + '\\n\\n### Puri mandatory itinerary correction\\nAdd **Shree Jagannath Temple (শ্রীজগন্নাথ মন্দির)** to the first full sightseeing day as a named stop. Mark darshan CONDITIONAL — VERIFY BEFORE VISIT because visitor eligibility, security rules and temple schedules must be checked from official guidance. Do not guarantee entry or waiting time. If the traveller explicitly declined temple visits, respect that choice.';
+  return text + '\n\n### Puri mandatory itinerary correction\nAdd **Shree Jagannath Temple (শ্রীজগন্নাথ মন্দির)** to the first full sightseeing day as a named stop. Mark darshan CONDITIONAL — VERIFY BEFORE VISIT because visitor eligibility, security rules and temple schedules must be checked from official guidance. Do not guarantee entry or waiting time. If the traveller explicitly declined temple visits, respect that choice.';
 }
 
 function buildTripCalendar_(startDate, days) {
