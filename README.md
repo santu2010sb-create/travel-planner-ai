@@ -6,9 +6,9 @@ A free-first multilingual travel-planning application for travellers and the ope
 
 ### Phase 1 — local pricing data and deterministic cost engine
 
-- Editable JSON pricing data for the eight seeded destinations: Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir and Andaman. Digha–Puri–Darjeeling (DiPuDa) are featured first in the traveller-facing destination discovery experience. Bengali-first destination discovery is supported, with localized DiPuDa names accepted by the estimate engine.
+- Editable JSON pricing data for twelve India destinations: Darjeeling, Kalimpong, Gangtok/Sikkim, Digha, Puri, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. Digha–Puri–Darjeeling (DiPuDa) are featured first in the traveller-facing destination discovery experience. Bengali-first destination discovery is supported, with localized DiPuDa names accepted by the estimate engine.
 - Vehicle classes: Sedan, Innova/Ertiga and Tempo Traveller.
-- Kolkata-origin route distance, round-trip intercity fare and route toll placeholders for all eight seeded destinations.
+- Kolkata-origin route distance, round-trip intercity fare and route toll placeholders for all twelve seeded destinations.
 - Route + local sightseeing kilometres for origin-based car hire; Andaman is explicitly marked as not road-connected for origin car hire.
 - Adult, child, under-age child and senior counts; configurable reduced child food/hotel shares.
 - Vehicle, hotel category and season are selectable in the planner; season multipliers apply only to car and hotel lines.
@@ -24,7 +24,7 @@ A free-first multilingual travel-planning application for travellers and the ope
 - Room count uses all travellers as people (two per room). Under-age children receive reduced food share only; optional extra-bed charges are disabled by default.
 - Unsupported starting cities and unknown destinations produce distinct messages; the origin selector lists supported cities.
 - Driving feasibility warnings use the complete origin round trip plus local sightseeing distance against the configurable 500 km/day planning limit.
-- Cost labels and messages are maintained separately in English, Bengali and Hindi. Bengali and Hindi spellings for Digha, Puri and Darjeeling are normalized by the deterministic cost engine.
+- Cost labels and messages are maintained separately in English, Bengali and Hindi. Bengali and Hindi spellings for all twelve seeded destinations are normalized by the deterministic cost engine.
 
 ## Formatting and checks
 
