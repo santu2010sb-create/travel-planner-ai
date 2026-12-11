@@ -55,11 +55,22 @@ describe('city validation', () => {
       ['কাশ্মীর', 'kashmir'],
       ['कश्मीर', 'kashmir'],
       ['Andaman', 'andaman'],
+      ['Shillong', 'shillong'], ['শিলং', 'shillong'], ['शिलांग', 'shillong'],
+      ['Varanasi', 'varanasi'], ['বারাণসী', 'varanasi'], ['वाराणसी', 'varanasi'],
+      ['Shimla', 'shimla'], ['শিমলা', 'shimla'], ['शिमला', 'shimla'],
+      ['Manali', 'manali'], ['মানালি', 'manali'], ['मनाली', 'manali'],
       ['আন্দামান', 'andaman'],
       ['अंडमान', 'andaman'],
     ]
     for (const [label, expected] of aliases)
       expect(normalizeDestination(label)).toBe(expected)
+  })
+
+  it('calculates placeholder estimates for the four added India destinations', () => {
+    for (const destination of ['Shillong', 'Varanasi', 'Shimla', 'Manali']) {
+      const result = calc({ destination, travelMode: 'public-to-hub' })
+      expect(result && 'error' in result ? result.error : result?.destination).toBe(destination)
+    }
   })
 
   it('returns destination-not-found separately', () => {
