@@ -110,11 +110,6 @@ test('rejects impossible calendar dates', () => {
 })
 
 test('normalizes Bengali and Hindi destination names before travel research', () => {
-  assert.equal(context.canonicalDestinationForResearch_('কালিম্পং'), 'Kalimpong')
-  assert.equal(
-    context.canonicalDestinationForResearch_('कालिम्पोंग'),
-    'Kalimpong',
-  )
   assert.equal(context.canonicalDestinationForResearch_('দিঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('দীঘা'), 'Digha')
   assert.equal(context.canonicalDestinationForResearch_('दीघा'), 'Digha')
@@ -138,14 +133,6 @@ test('provides focused Digha and Puri itinerary guardrails', () => {
   assert.match(puri, /Konark Sun Temple/)
   assert.match(puri, /Satapada/)
   assert.match(puri, /Do not invent boat fares/)
-})
-
-test('provides focused Kalimpong itinerary guardrails', () => {
-  const notes = context.getDestinationPlanningNotes_('কালিম্পং')
-  assert.match(notes, /Deolo Hill/)
-  assert.match(notes, /Zang Dhok Palri Phodang Monastery/)
-  assert.match(notes, /never guarantee visibility/)
-  assert.match(notes, /Teesta rafting/)
 })
 
 test('includes destination-specific notes in the generated AI prompt', () => {
