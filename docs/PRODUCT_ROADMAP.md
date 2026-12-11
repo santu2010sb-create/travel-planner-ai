@@ -109,3 +109,39 @@ A feature is not complete merely because code was committed.
 - Sample agency data is fictional.
 - Current AI response is primarily free-form text; structured itinerary output is still needed.
 - Google Apps Script is a prototype endpoint with a global request cap, not a production multi-tenant backend.
+
+
+## Destination expansion queue — after the eight core destinations
+
+The eight core destinations remain the current baseline: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir and Andaman.
+
+Prepare the next destinations in this order, completing and reviewing one destination before exposing it in the traveller-facing picker.
+
+### Phase 3 — additional Indian destinations
+
+1. **Goa**
+2. **Kerala**
+3. **Himachal Pradesh** — Shimla and Manali as distinct planning areas where routing requires it.
+4. **Rajasthan** — Jaipur and Udaipur as distinct planning areas where routing requires it.
+
+### Phase 4 — international destinations
+
+1. **Nepal**
+2. **Bhutan**
+3. **Thailand**
+4. **Singapore**
+5. **Dubai, UAE**
+
+### Completion checklist for every destination
+
+- Destination guide and practical travel notes in English, Bengali and Hindi.
+- Day-wise sample itinerary in all three languages, with realistic transfer/rest buffers.
+- Origin-to-destination transport modes and route data; do not assume Kolkata road travel is feasible for every destination.
+- Cost schema covering intercity transport, local transport, accommodation, food, activities, permits/visa where applicable, toll/parking and contingency.
+- Explicit PLACEHOLDER status for every unverified numeric amount; never present sample values as live fares or customer quotations.
+- AI prompt guardrails, multilingual destination aliases and cost-engine normalization tests.
+- Destination-specific PDF photo gallery with illustrative-image disclosure.
+- Safety, permit/visa, seasonal access, weather and local-transport caveats that must be verified before travel.
+- Formatting, tests, dependency audit, production build and mobile workflow review.
+
+A destination must NOT appear in the traveller-facing dropdown until its guide, three-language itinerary, route/cost schema, AI safeguards, PDF assets and tests are complete. Keep Kolkata as the default origin until another origin has complete verified route data.
