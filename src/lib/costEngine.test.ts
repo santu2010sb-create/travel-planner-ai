@@ -43,7 +43,7 @@ describe('city validation', () => {
     })
   })
 
-  it('normalizes all eight core destinations in English, Bengali and Hindi', () => {
+  it('normalizes core destinations in English, Bengali and Hindi', () => {
     const aliases: [string, string][] = [
       ['Gangtok', 'gangtok'],
       ['গ্যাংটক', 'gangtok'],
