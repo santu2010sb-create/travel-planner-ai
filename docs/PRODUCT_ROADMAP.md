@@ -109,3 +109,34 @@ A feature is not complete merely because code was committed.
 - Sample agency data is fictional.
 - Current AI response is primarily free-form text; structured itinerary output is still needed.
 - Google Apps Script is a prototype endpoint with a global request cap, not a production multi-tenant backend.
+
+
+## Destination expansion policy — India first
+
+**Scope decision (11 Dec 2026):** The next destination expansion is domestic India only. Do not add international destinations, foreign origins, international flight/ferry pricing or visa workflows in this phase. Keep international travel as a later, separately scoped phase.
+
+### Domestic destination backlog
+
+Retain the current eight supported destinations as the baseline: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir and Andaman.
+
+Expand the India catalogue in practical batches, prioritising trips that are useful to travellers starting from Kolkata:
+
+1. **East and North-East India:** Kolkata, Shantiniketan/Bolpur, Bishnupur, Dooars (Lataguri/Gorumara/Jaldapara), Cooch Behar, Murshidabad, Mayapur/Nabadwip, Bhubaneswar–Konark, Chilika, Cuttack, Gaya–Bodh Gaya, Deoghar, Ranchi/Netarhat, Guwahati, Shillong–Cherrapunji, Kaziranga, Tawang and Ziro.
+2. **North India and Himalayas:** Delhi–Agra–Jaipur circuit, Varanasi–Prayagraj–Ayodhya, Rishikesh–Haridwar, Mussoorie, Nainital, Shimla–Manali, Dharamshala–McLeod Ganj, Amritsar, Leh–Ladakh and Jammu.
+3. **West and Central India:** Udaipur, Jodhpur, Jaisalmer, Mount Abu, Ahmedabad, Kutch, Gir, Mumbai, Pune, Lonavala–Mahabaleshwar, Ajanta–Ellora, Indore, Ujjain, Bhopal and Khajuraho.
+4. **South India:** Hyderabad, Visakhapatnam–Araku, Chennai–Mahabalipuram, Puducherry, Bengaluru–Mysuru–Coorg, Hampi, Ooty, Kodaikanal, Kochi–Munnar–Alappuzha, Thekkady, Wayanad, Madurai, Rameswaram and Kanyakumari.
+
+This is a planning backlog, not a claim that these destinations are already implemented or that every route is feasible from Kolkata. Add each destination to the public picker only after its content and data gates are met.
+
+### Per-destination completion gate
+
+- English, Bengali and Hindi destination guide and realistic day-wise sample itinerary.
+- Verified geography and sensible route grouping; do not imply a direct road route where air, rail, ferry or local transfers are required.
+- Kolkata-origin route distance/fare schema and local transport model; numeric amounts remain visibly PLACEHOLDER until sourced and dated.
+- Travel-mode rules that prevent double charging for intercity transport and local car hire.
+- Destination-specific seasonality, weather, permits, protected-area rules, accessibility and safety caveats.
+- Official/reliable source links and a clear “verify before booking” note for changing information.
+- Cost-engine and language-alias tests, plus destination-specific PDF imagery/captions.
+- Mobile workflow, PDF and production build checks before the destination is marked supported.
+
+Do not describe a destination as complete merely because its name appears in a dropdown or a generic AI answer can mention it.
