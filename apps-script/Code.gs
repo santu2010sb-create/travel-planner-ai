@@ -85,6 +85,7 @@ function doPost(e) {
 function validateInput(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Request must be a JSON object.';
   if (typeof value.destination !== 'string' || !value.destination.trim() || value.destination.length > 100) return 'Please enter a destination under 100 characters.';
+  if (!isSupportedIndiaDestination_(value.destination)) return 'This prototype currently supports India destinations only: Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali.';
   if (typeof value.origin !== 'string' || !value.origin.trim() || value.origin.length > 100) return 'Please enter a starting city under 100 characters.';
   if (typeof value.startDate !== 'string' || value.startDate.length > 30) return 'Travel date is invalid.';
   if (value.startDate) {
@@ -159,6 +160,15 @@ function canonicalDestinationForResearch_(destination) {
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
+}
+
+function isSupportedIndiaDestination_(destination) {
+  var canonical = canonicalDestinationForResearch_(destination).toLowerCase();
+  return [
+    'digha', 'puri', 'darjeeling', 'kalimpong', 'gangtok',
+    'sundarbans', 'kashmir', 'andaman', 'shillong', 'varanasi',
+    'shimla', 'manali'
+  ].indexOf(canonical) !== -1;
 }
 
 function getDestinationPlanningNotes_(destination) {
