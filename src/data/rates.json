@@ -523,6 +523,214 @@
           "carHireRouteApplicable": false
         }
       }
+    },
+    "shillong": {
+      "label": "Shillong",
+      "dailyKm": 85,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1200,
+          "high": 2200
+        },
+        "standard": {
+          "low": 2200,
+          "high": 4000
+        },
+        "premium": {
+          "low": 4500,
+          "high": 8000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 700
+      },
+      "intercityPerPerson": {
+        "low": 1200,
+        "high": 3000
+      },
+      "activitiesPerPerson": {
+        "low": 300,
+        "high": 900
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 200,
+        "high": 600
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 1100,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "varanasi": {
+      "label": "Varanasi",
+      "dailyKm": 55,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1200,
+          "high": 2200
+        },
+        "standard": {
+          "low": 2200,
+          "high": 4000
+        },
+        "premium": {
+          "low": 4500,
+          "high": 8000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 700
+      },
+      "intercityPerPerson": {
+        "low": 1200,
+        "high": 3000
+      },
+      "activitiesPerPerson": {
+        "low": 300,
+        "high": 900
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 200,
+        "high": 600
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 680,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "shimla": {
+      "label": "Shimla",
+      "dailyKm": 90,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1200,
+          "high": 2200
+        },
+        "standard": {
+          "low": 2200,
+          "high": 4000
+        },
+        "premium": {
+          "low": 4500,
+          "high": 8000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 700
+      },
+      "intercityPerPerson": {
+        "low": 1200,
+        "high": 3000
+      },
+      "activitiesPerPerson": {
+        "low": 300,
+        "high": 900
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 200,
+        "high": 600
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 1750,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "manali": {
+      "label": "Manali",
+      "dailyKm": 110,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1200,
+          "high": 2200
+        },
+        "standard": {
+          "low": 2200,
+          "high": 4000
+        },
+        "premium": {
+          "low": 4500,
+          "high": 8000
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 350,
+        "high": 700
+      },
+      "intercityPerPerson": {
+        "low": 1200,
+        "high": 3000
+      },
+      "activitiesPerPerson": {
+        "low": 300,
+        "high": 900
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 200,
+        "high": 600
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 2050,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
     }
   },
   "costLineSeasonAdjusted": {
