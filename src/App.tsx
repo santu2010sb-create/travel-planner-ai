@@ -367,32 +367,48 @@ const copy = {
     currency: 'INR',
   },
   Shillong: {
-    history: 'Shillong is the capital of Meghalaya, a hill city shaped by Khasi heritage and its role as a regional cultural and administrative centre.',
-    culture: 'Respect Khasi customs and community-owned spaces. Local music, markets and food are important parts of the city experience.',
+    history:
+      'Shillong is the capital of Meghalaya, a hill city shaped by Khasi heritage and its role as a regional cultural and administrative centre.',
+    culture:
+      'Respect Khasi customs and community-owned spaces. Local music, markets and food are important parts of the city experience.',
     food: 'Explore Khasi and northeastern cuisine at established eateries; ask about ingredients and spice levels.',
-    attractions: 'Ward’s Lake, Shillong Peak (subject to access and weather), Don Bosco Museum, Police Bazaar and nearby viewpoints. Treat Cherrapunji/Sohra and Dawki as separate excursions, not quick city stops.',
-    experience: 'Allow a light arrival day and plan one focused city day. Check weather, road conditions and current access before excursions.'
+    attractions:
+      'Ward’s Lake, Shillong Peak (subject to access and weather), Don Bosco Museum, Police Bazaar and nearby viewpoints. Treat Cherrapunji/Sohra and Dawki as separate excursions, not quick city stops.',
+    experience:
+      'Allow a light arrival day and plan one focused city day. Check weather, road conditions and current access before excursions.',
   },
   Varanasi: {
-    history: 'Varanasi is a historic city on the Ganga in Uttar Pradesh and an important centre of Hindu pilgrimage, learning and craft traditions.',
-    culture: 'The ghats and old-city lanes are active religious and residential spaces. Dress respectfully, follow local guidance and ask before photographing people or rituals.',
+    history:
+      'Varanasi is a historic city on the Ganga in Uttar Pradesh and an important centre of Hindu pilgrimage, learning and craft traditions.',
+    culture:
+      'The ghats and old-city lanes are active religious and residential spaces. Dress respectfully, follow local guidance and ask before photographing people or rituals.',
     food: 'Try regional vegetarian dishes and sweets from reputable establishments; check hygiene and current food rules.',
-    attractions: 'Kashi Vishwanath Temple (subject to current entry and security rules), Dashashwamedh Ghat, Assi Ghat, Sarnath and the Ganga riverfront.',
-    experience: 'Keep temple visits conditional on current access rules. Plan a separate half-day for Sarnath and avoid overloading narrow-lane transfers.'
+    attractions:
+      'Kashi Vishwanath Temple (subject to current entry and security rules), Dashashwamedh Ghat, Assi Ghat, Sarnath and the Ganga riverfront.',
+    experience:
+      'Keep temple visits conditional on current access rules. Plan a separate half-day for Sarnath and avoid overloading narrow-lane transfers.',
   },
   Shimla: {
-    history: 'Shimla is the capital of Himachal Pradesh and a former summer capital of British India, known for its colonial-era hill-town architecture.',
-    culture: 'The Ridge, Mall Road and nearby neighbourhoods combine heritage tourism with a working hill-city environment.',
+    history:
+      'Shimla is the capital of Himachal Pradesh and a former summer capital of British India, known for its colonial-era hill-town architecture.',
+    culture:
+      'The Ridge, Mall Road and nearby neighbourhoods combine heritage tourism with a working hill-city environment.',
     food: 'Explore Himachali dishes and local cafes; verify opening hours and seasonal availability.',
-    attractions: 'The Ridge, Mall Road, Christ Church, Viceregal Lodge (check visitor access), Jakhoo area and Kalka–Shimla railway experience subject to ticket availability.',
-    experience: 'Use a relaxed first day for arrival. Check weather, traffic restrictions, road conditions and railway operations before fixing day-wise plans.'
+    attractions:
+      'The Ridge, Mall Road, Christ Church, Viceregal Lodge (check visitor access), Jakhoo area and Kalka–Shimla railway experience subject to ticket availability.',
+    experience:
+      'Use a relaxed first day for arrival. Check weather, traffic restrictions, road conditions and railway operations before fixing day-wise plans.',
   },
   Manali: {
-    history: 'Manali is a Himalayan resort town in Himachal Pradesh in the Kullu Valley, with strong links to local mountain communities and tourism.',
-    culture: 'Respect local village customs, temples and environmental rules. Keep high-altitude and outdoor activities conditional on weather and operator safety.',
+    history:
+      'Manali is a Himalayan resort town in Himachal Pradesh in the Kullu Valley, with strong links to local mountain communities and tourism.',
+    culture:
+      'Respect local village customs, temples and environmental rules. Keep high-altitude and outdoor activities conditional on weather and operator safety.',
     food: 'Try Himachali cuisine and local cafes; confirm current operating status and hygiene.',
-    attractions: 'Hadimba Devi Temple, Manu Temple area, Old Manali, Vashisht and the Kullu Valley. Solang Valley and Rohtang/Atal Tunnel excursions require separate route, permit and weather checks.',
-    experience: 'Do not combine distant excursions in one day. Keep snow, paragliding, rafting and high-mountain access conditional on official advisories and authorised operators.'
+    attractions:
+      'Hadimba Devi Temple, Manu Temple area, Old Manali, Vashisht and the Kullu Valley. Solang Valley and Rohtang/Atal Tunnel excursions require separate route, permit and weather checks.',
+    experience:
+      'Do not combine distant excursions in one day. Keep snow, paragliding, rafting and high-mountain access conditional on official advisories and authorised operators.',
   },
 }
 
