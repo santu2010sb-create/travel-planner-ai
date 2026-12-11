@@ -8,6 +8,7 @@ type ChatMessage = {
   role: 'user' | 'assistant'
   content: string
   sources?: { title: string; url: string }[]
+  tripSnapshot?: Omit<Props, 'lang' | 'initialPrompt' | 'promptRevision'>
 }
 
 function renderInlineMarkdown(text: string) {
@@ -184,7 +185,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
   ],
   gangtok: [
     {
-      src: 'photo-1500530855697-b586d89ba3ee',
+      src: 'photo-1544735716-392fe2489ffa',
       alt: 'Sikkim Himalayan mountain scenery',
       caption: 'Sikkim mountain landscape',
     },
@@ -404,11 +405,18 @@ export default function TravelChat({
   const latestPlan = [...messages]
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
+  // Keep the PDF tied to the exact trip inputs used for this AI response,
+  // even if the traveller edits the planner form afterwards.
+  const pdfTrip = latestPlan?.tripSnapshot ?? {
+    destination, origin, startDate, days, travellers, adults, children,
+    youngChildren, seniors, budget, vehicle, hotelCategory, season,
+    travelMode, style, costEstimate,
+  }
 
   async function downloadTripPdf() {
     const previousTitle = document.title
     const safeDestination =
-      destination
+      pdfTrip.destination
         .trim()
         .replace(/[^a-z0-9]+/gi, '-')
         .replace(/^-|-$/g, '') || 'trip'
@@ -456,6 +464,11 @@ export default function TravelChat({
       return
     }
 
+    const tripSnapshot = {
+      destination, origin, startDate, days, travellers, adults, children,
+      youngChildren, seniors, budget, vehicle, hotelCategory, season,
+      travelMode, style, costEstimate,
+    }
     const nextMessages = [
       ...messages,
       { role: 'user' as const, content: message },
@@ -523,6 +536,7 @@ export default function TravelChat({
           role: 'assistant',
           content: data.answer,
           sources: data.sources || [],
+          tripSnapshot,
         },
       ])
       setNotice('')
@@ -628,7 +642,7 @@ export default function TravelChat({
             <header className="travel-pdf-cover">
               <img
                 src={photoUrl(
-                  (destinationPdfPhotos[destination.trim().toLowerCase()] ||
+                  (destinationPdfPhotos[pdfTrip.destination.trim().toLowerCase()] ||
                     fallbackPdfPhotos)[0].src,
                   1800,
                 )}
@@ -641,9 +655,9 @@ export default function TravelChat({
               <div className="travel-pdf-cover-shade" />
               <div className="travel-pdf-cover-copy">
                 <span>TRAVEL PLANNER AI · PERSONAL JOURNEY GUIDE</span>
-                <h1>{destination}</h1>
+                <h1>{pdfTrip.destination}</h1>
                 <p>
-                  {origin} to {destination} · {days} days · {travellers}{' '}
+                  {pdfTrip.origin} to {pdfTrip.destination} · {pdfTrip.days} days · {pdfTrip.travellers}{' '}
                   travellers
                 </p>
               </div>
@@ -651,24 +665,24 @@ export default function TravelChat({
             <section className="travel-pdf-summary">
               <div>
                 <small>TRAVEL DATES</small>
-                <strong>{startDate || 'Flexible dates'}</strong>
+                <strong>{pdfTrip.startDate || 'Flexible dates'}</strong>
               </div>
               <div>
                 <small>TRAVELLERS</small>
                 <strong>
-                  {travellers} · {adults} adults
-                  {children ? ` · ${children} children` : ''}
-                  {seniors ? ` · ${seniors} seniors` : ''}
+                  {pdfTrip.travellers} · {pdfTrip.adults} adults
+                  {pdfTrip.children ? ` · ${pdfTrip.children} children` : ''}
+                  {pdfTrip.seniors ? ` · ${pdfTrip.seniors} seniors` : ''}
                 </strong>
               </div>
               <div>
                 <small>TRAVEL STYLE</small>
-                <strong>{style}</strong>
+                <strong>{pdfTrip.style}</strong>
               </div>
               <div>
                 <small>TRANSPORT</small>
                 <strong>
-                  {travelMode === 'public-to-hub'
+                  {pdfTrip.travelMode === 'public-to-hub'
                     ? 'Public transport + local vehicle'
                     : 'Private car from origin'}
                 </strong>
@@ -698,24 +712,24 @@ export default function TravelChat({
                 locations, access and current conditions before visiting.
               </p>
             </section>
-            {costEstimate && (
+            {pdfTrip.costEstimate && (
               <section className="travel-pdf-budget">
                 <div className="travel-pdf-section-kicker">
                   BUDGET SNAPSHOT · INR
                 </div>
                 <h2>Estimated trip budget</h2>
                 <div className="travel-pdf-total">
-                  ₹{costEstimate.total.low.toLocaleString('en-IN')} – ₹
-                  {costEstimate.total.high.toLocaleString('en-IN')}
+                  ₹{pdfTrip.costEstimate.total.low.toLocaleString('en-IN')} – ₹
+                  {pdfTrip.costEstimate.total.high.toLocaleString('en-IN')}
                 </div>
                 <p>
-                  {costEstimate.agencySample ||
-                  costEstimate.rateStatus === 'PLACEHOLDER'
+                  {pdfTrip.costEstimate.agencySample ||
+                  pdfTrip.costEstimate.rateStatus === 'PLACEHOLDER'
                     ? 'Illustrative sample only — not a verified quotation.'
                     : 'Agency-provided estimate — confirm current rates before booking.'}
                 </p>
                 <div className="travel-pdf-cost-grid">
-                  {costEstimate.lines.map((line) => (
+                  {pdfTrip.costEstimate.lines.map((line) => (
                     <div key={line.key}>
                       <span>
                         {line.key
