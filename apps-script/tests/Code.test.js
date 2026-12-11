@@ -165,7 +165,10 @@ test('includes destination-specific notes in the generated AI prompt', () => {
 })
 
 test('enforces Shree Jagannath Temple inside a numbered Puri itinerary day', () => {
-  const prompt = context.buildPrompt_({ ...validInput, destination: 'Puri' }, [])
+  const prompt = context.buildPrompt_(
+    { ...validInput, destination: 'Puri' },
+    [],
+  )
   assert.match(prompt, /MANDATORY PURI ITINERARY ANCHOR/)
   assert.match(prompt, /specific numbered day/)
   const corrected = context.ensureMandatoryDestinationAnchors_(
@@ -178,7 +181,10 @@ test('enforces Shree Jagannath Temple inside a numbered Puri itinerary day', () 
     'Puri',
     'Day 2: Visit Shree Jagannath Temple precinct, subject to visitor rules.',
   )
-  assert.equal(alreadyPlanned, 'Day 2: Visit Shree Jagannath Temple precinct, subject to visitor rules.')
+  assert.equal(
+    alreadyPlanned,
+    'Day 2: Visit Shree Jagannath Temple precinct, subject to visitor rules.',
+  )
   assert.equal(
     context.ensureMandatoryDestinationAnchors_('Digha', 'Day 1: Beach visit.'),
     'Day 1: Beach visit.',
