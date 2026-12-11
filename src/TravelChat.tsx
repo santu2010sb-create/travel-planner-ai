@@ -680,8 +680,8 @@ export default function TravelChat({
                 <span>TRAVEL PLANNER AI · PERSONAL JOURNEY GUIDE</span>
                 <h1>{pdfTrip.destination}</h1>
                 <p>
-                  {pdfTrip.origin} to {pdfTrip.destination} ·{' '}
-                  {pdfTrip.days} days · {pdfTrip.travellers} travellers
+                  {pdfTrip.origin} to {pdfTrip.destination} · {pdfTrip.days}{' '}
+                  days · {pdfTrip.travellers} travellers
                 </p>
               </div>
             </header>
