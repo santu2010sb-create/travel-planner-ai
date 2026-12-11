@@ -16,7 +16,16 @@ function csvCell(value: unknown): string {
 }
 
 export function buildEnquiryCsv(rows: EnquiryCsvRow[]): string {
-  const header = ['Customer name', 'Phone', 'Destination', 'Travel date', 'Enquiry source', 'Stage', 'Next follow-up', 'Created at']
+  const header = [
+    'Customer name',
+    'Phone',
+    'Destination',
+    'Travel date',
+    'Enquiry source',
+    'Stage',
+    'Next follow-up',
+    'Created at',
+  ]
   const records = rows.map((row) => [
     row.name,
     row.phone,
@@ -27,5 +36,7 @@ export function buildEnquiryCsv(rows: EnquiryCsvRow[]): string {
     row.followUpDate || '',
     row.createdAt,
   ])
-  return [header, ...records].map((record) => record.map(csvCell).join(',')).join('\r\n')
+  return [header, ...records]
+    .map((record) => record.map(csvCell).join(','))
+    .join('\r\n')
 }
