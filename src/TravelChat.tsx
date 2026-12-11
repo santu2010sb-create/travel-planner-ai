@@ -408,9 +408,22 @@ export default function TravelChat({
   // Keep the PDF tied to the exact trip inputs used for this AI response,
   // even if the traveller edits the planner form afterwards.
   const pdfTrip = latestPlan?.tripSnapshot ?? {
-    destination, origin, startDate, days, travellers, adults, children,
-    youngChildren, seniors, budget, vehicle, hotelCategory, season,
-    travelMode, style, costEstimate,
+    destination,
+    origin,
+    startDate,
+    days,
+    travellers,
+    adults,
+    children,
+    youngChildren,
+    seniors,
+    budget,
+    vehicle,
+    hotelCategory,
+    season,
+    travelMode,
+    style,
+    costEstimate,
   }
 
   async function downloadTripPdf() {
@@ -465,9 +478,22 @@ export default function TravelChat({
     }
 
     const tripSnapshot = {
-      destination, origin, startDate, days, travellers, adults, children,
-      youngChildren, seniors, budget, vehicle, hotelCategory, season,
-      travelMode, style, costEstimate,
+      destination,
+      origin,
+      startDate,
+      days,
+      travellers,
+      adults,
+      children,
+      youngChildren,
+      seniors,
+      budget,
+      vehicle,
+      hotelCategory,
+      season,
+      travelMode,
+      style,
+      costEstimate,
     }
     const nextMessages = [
       ...messages,
