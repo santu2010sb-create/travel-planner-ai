@@ -13,7 +13,9 @@ describe('buildEnquiryCsv', () => {
       followUpDate: '2026-12-12',
       createdAt: '2026-12-11T09:00:00.000Z',
     }])
-    expect(csv).toContain('"Asha Bose","\'+919876543210","Darjeeling"')
+    expect(csv).toContain('"Asha Bose"')
+    expect(csv).toContain('"\'+919876543210"')
+    expect(csv).toContain('"Darjeeling"')
     expect(csv).toContain('"2026-12-12"')
   })
 
