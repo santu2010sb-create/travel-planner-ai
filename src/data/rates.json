@@ -565,12 +565,12 @@
         "kolkata": {
           "distanceKmOneWay": 1100,
           "intercityFarePerPersonOneWay": {
-            "low": 0,
-            "high": 0
+            "low": 1800,
+            "high": 4500
           },
           "roundTripToll": {
-            "low": 0,
-            "high": 0
+            "low": 800,
+            "high": 2200
           },
           "carHireRouteApplicable": true
         }
@@ -617,12 +617,12 @@
         "kolkata": {
           "distanceKmOneWay": 680,
           "intercityFarePerPersonOneWay": {
-            "low": 0,
-            "high": 0
+            "low": 1400,
+            "high": 4000
           },
           "roundTripToll": {
-            "low": 0,
-            "high": 0
+            "low": 800,
+            "high": 2200
           },
           "carHireRouteApplicable": true
         }
@@ -669,12 +669,12 @@
         "kolkata": {
           "distanceKmOneWay": 1750,
           "intercityFarePerPersonOneWay": {
-            "low": 0,
-            "high": 0
+            "low": 1800,
+            "high": 5000
           },
           "roundTripToll": {
-            "low": 0,
-            "high": 0
+            "low": 800,
+            "high": 2200
           },
           "carHireRouteApplicable": true
         }
@@ -721,12 +721,12 @@
         "kolkata": {
           "distanceKmOneWay": 2050,
           "intercityFarePerPersonOneWay": {
-            "low": 0,
-            "high": 0
+            "low": 2200,
+            "high": 6000
           },
           "roundTripToll": {
-            "low": 0,
-            "high": 0
+            "low": 800,
+            "high": 2200
           },
           "carHireRouteApplicable": true
         }
