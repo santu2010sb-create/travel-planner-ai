@@ -236,7 +236,6 @@ test('builds the exact day-by-day calendar with weekdays', () => {
   )
 })
 
-
 test('provides destination-specific planning safeguards for the new India destinations', () => {
   const shillong = context.getDestinationPlanningNotes_('শিলং')
   assert.match(shillong, /Sohra|Cherrapunji/)

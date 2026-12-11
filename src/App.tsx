@@ -607,10 +607,15 @@ function canonicalDestinationName(value: string): string {
     पुरी: 'Puri',
     দার্জিলিং: 'Darjeeling',
     दार्जिलिंग: 'Darjeeling',
-    শিলং: 'Shillong', শিলাং: 'Shillong', शिलांग: 'Shillong',
-    বারাণসী: 'Varanasi', वाराणसी: 'Varanasi',
-    শিমলা: 'Shimla', शिमला: 'Shimla',
-    মানালি: 'Manali', मनाली: 'Manali',
+    শিলং: 'Shillong',
+    শিলাং: 'Shillong',
+    शिलांग: 'Shillong',
+    বারাণসী: 'Varanasi',
+    वाराणसी: 'Varanasi',
+    শিমলা: 'Shimla',
+    शिमला: 'Shimla',
+    মানালি: 'Manali',
+    मनाली: 'Manali',
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
@@ -1141,82 +1146,230 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Shillong: {
-    image: 'photo-1623059508780-5b9a9b1b5f6d', alt: 'Shillong green hill scenery', caption: 'Shillong, Meghalaya',
+    image: 'photo-1623059508780-5b9a9b1b5f6d',
+    alt: 'Shillong green hill scenery',
+    caption: 'Shillong, Meghalaya',
     days: {
       en: [
-        { title: 'Arrive in Shillong', description: 'Check in and keep the first evening light around Police Bazaar. Confirm road conditions and arrival timings.' },
-        { title: 'Explore Shillong city', description: 'Choose Ward’s Lake and Don Bosco Museum subject to current opening and access. Add Shillong Peak only if weather permits.' },
-        { title: 'Optional Sohra excursion or return', description: 'Treat Sohra/Cherrapunji as a separate full-day road excursion. Check rainfall, road conditions and daylight before departure.' },
+        {
+          title: 'Arrive in Shillong',
+          description:
+            'Check in and keep the first evening light around Police Bazaar. Confirm road conditions and arrival timings.',
+        },
+        {
+          title: 'Explore Shillong city',
+          description:
+            'Choose Ward’s Lake and Don Bosco Museum subject to current opening and access. Add Shillong Peak only if weather permits.',
+        },
+        {
+          title: 'Optional Sohra excursion or return',
+          description:
+            'Treat Sohra/Cherrapunji as a separate full-day road excursion. Check rainfall, road conditions and daylight before departure.',
+        },
       ],
       bn: [
-        { title: 'শিলং পৌঁছে হোটেলে ওঠা', description: 'শিলং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় পুলিশ বাজারের আশেপাশে হালকা সময় কাটান এবং রাস্তার অবস্থা যাচাই করুন।' },
-        { title: 'শিলং শহর ভ্রমণ', description: 'ওয়ার্ডস লেক ও ডন বস্কো মিউজিয়ামের মতো জায়গা বেছে নিন; খোলার সময় যাচাই করুন। আবহাওয়া অনুকূলে থাকলেই শিলং পিক যোগ করুন।' },
-        { title: 'ঐচ্ছিক সোরা ভ্রমণ অথবা ফেরা', description: 'সোরা/চেরাপুঞ্জিকে আলাদা পূর্ণ দিনের সড়কভ্রমণ ধরুন। বৃষ্টি, রাস্তার অবস্থা ও দিনের আলো যাচাই করুন।' },
+        {
+          title: 'শিলং পৌঁছে হোটেলে ওঠা',
+          description:
+            'শিলং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় পুলিশ বাজারের আশেপাশে হালকা সময় কাটান এবং রাস্তার অবস্থা যাচাই করুন।',
+        },
+        {
+          title: 'শিলং শহর ভ্রমণ',
+          description:
+            'ওয়ার্ডস লেক ও ডন বস্কো মিউজিয়ামের মতো জায়গা বেছে নিন; খোলার সময় যাচাই করুন। আবহাওয়া অনুকূলে থাকলেই শিলং পিক যোগ করুন।',
+        },
+        {
+          title: 'ঐচ্ছিক সোরা ভ্রমণ অথবা ফেরা',
+          description:
+            'সোরা/চেরাপুঞ্জিকে আলাদা পূর্ণ দিনের সড়কভ্রমণ ধরুন। বৃষ্টি, রাস্তার অবস্থা ও দিনের আলো যাচাই করুন।',
+        },
       ],
       hi: [
-        { title: 'शिलांग पहुँचें और होटल में ठहरें', description: 'शिलांग पहुँचकर होटल में ठहरें। पहली शाम पुलिस बाजार के आसपास हल्की सैर रखें और सड़क की स्थिति जाँचें।' },
-        { title: 'शिलांग शहर घूमें', description: 'वार्ड्स लेक और डॉन बॉस्को संग्रहालय देखें; खुलने का समय जाँचें। मौसम अनुकूल हो तभी शिलांग पीक जाएँ।' },
-        { title: 'वैकल्पिक सोहरा भ्रमण या वापसी', description: 'सोहरा/चेरापूंजी को अलग पूरे दिन की सड़क यात्रा मानें। बारिश, सड़क और दिन के उजाले की स्थिति जाँचें।' },
+        {
+          title: 'शिलांग पहुँचें और होटल में ठहरें',
+          description:
+            'शिलांग पहुँचकर होटल में ठहरें। पहली शाम पुलिस बाजार के आसपास हल्की सैर रखें और सड़क की स्थिति जाँचें।',
+        },
+        {
+          title: 'शिलांग शहर घूमें',
+          description:
+            'वार्ड्स लेक और डॉन बॉस्को संग्रहालय देखें; खुलने का समय जाँचें। मौसम अनुकूल हो तभी शिलांग पीक जाएँ।',
+        },
+        {
+          title: 'वैकल्पिक सोहरा भ्रमण या वापसी',
+          description:
+            'सोहरा/चेरापूंजी को अलग पूरे दिन की सड़क यात्रा मानें। बारिश, सड़क और दिन के उजाले की स्थिति जाँचें।',
+        },
       ],
     },
   },
   Varanasi: {
-    image: 'photo-1561361513-2d000a50f0dc', alt: 'Varanasi ghats', caption: 'Varanasi, Uttar Pradesh',
+    image: 'photo-1561361513-2d000a50f0dc',
+    alt: 'Varanasi ghats',
+    caption: 'Varanasi, Uttar Pradesh',
     days: {
       en: [
-        { title: 'Arrive in Varanasi', description: 'Check in and keep the first evening flexible for a ghat visit, respecting local access and crowd guidance.' },
-        { title: 'Kashi Vishwanath and the ghats', description: 'Visit Kashi Vishwanath only after checking official entry, security and darshan rules. Explore nearby ghats on foot with crowd buffers.' },
-        { title: 'Sarnath or return', description: 'Choose Sarnath as a separate half-day excursion if time permits, or keep a relaxed morning before the return transfer.' },
+        {
+          title: 'Arrive in Varanasi',
+          description:
+            'Check in and keep the first evening flexible for a ghat visit, respecting local access and crowd guidance.',
+        },
+        {
+          title: 'Kashi Vishwanath and the ghats',
+          description:
+            'Visit Kashi Vishwanath only after checking official entry, security and darshan rules. Explore nearby ghats on foot with crowd buffers.',
+        },
+        {
+          title: 'Sarnath or return',
+          description:
+            'Choose Sarnath as a separate half-day excursion if time permits, or keep a relaxed morning before the return transfer.',
+        },
       ],
       bn: [
-        { title: 'বারাণসী পৌঁছে বিশ্রাম', description: 'হোটেলে উঠুন এবং স্থানীয় নির্দেশ মেনে গঙ্গার ঘাটের পরিবেশ বুঝে নিন।' },
-        { title: 'কাশী বিশ্বনাথ ও ঘাট', description: 'সরকারি প্রবেশ, নিরাপত্তা ও দর্শনের নিয়ম যাচাই করে কাশী বিশ্বনাথ মন্দিরে যান। ভিড়ের জন্য অতিরিক্ত সময় রাখুন।' },
-        { title: 'সারনাথ অথবা ফেরা', description: 'সময় থাকলে সারনাথের জন্য আলাদা অর্ধদিবস রাখুন, অথবা ফেরার আগে স্বচ্ছন্দ সকাল কাটান।' },
+        {
+          title: 'বারাণসী পৌঁছে বিশ্রাম',
+          description:
+            'হোটেলে উঠুন এবং স্থানীয় নির্দেশ মেনে গঙ্গার ঘাটের পরিবেশ বুঝে নিন।',
+        },
+        {
+          title: 'কাশী বিশ্বনাথ ও ঘাট',
+          description:
+            'সরকারি প্রবেশ, নিরাপত্তা ও দর্শনের নিয়ম যাচাই করে কাশী বিশ্বনাথ মন্দিরে যান। ভিড়ের জন্য অতিরিক্ত সময় রাখুন।',
+        },
+        {
+          title: 'সারনাথ অথবা ফেরা',
+          description:
+            'সময় থাকলে সারনাথের জন্য আলাদা অর্ধদিবস রাখুন, অথবা ফেরার আগে স্বচ্ছন্দ সকাল কাটান।',
+        },
       ],
       hi: [
-        { title: 'वाराणसी पहुँचें और विश्राम करें', description: 'होटल में ठहरें और स्थानीय निर्देशों का पालन करते हुए गंगा घाट क्षेत्र को समझें।' },
-        { title: 'काशी विश्वनाथ और घाट', description: 'आधिकारिक प्रवेश, सुरक्षा और दर्शन नियम जाँचकर मंदिर जाएँ। भीड़ के लिए अतिरिक्त समय रखें।' },
-        { title: 'सारनाथ या वापसी', description: 'समय हो तो सारनाथ के लिए अलग आधा दिन रखें, अन्यथा वापसी से पहले आराम करें।' },
+        {
+          title: 'वाराणसी पहुँचें और विश्राम करें',
+          description:
+            'होटल में ठहरें और स्थानीय निर्देशों का पालन करते हुए गंगा घाट क्षेत्र को समझें।',
+        },
+        {
+          title: 'काशी विश्वनाथ और घाट',
+          description:
+            'आधिकारिक प्रवेश, सुरक्षा और दर्शन नियम जाँचकर मंदिर जाएँ। भीड़ के लिए अतिरिक्त समय रखें।',
+        },
+        {
+          title: 'सारनाथ या वापसी',
+          description:
+            'समय हो तो सारनाथ के लिए अलग आधा दिन रखें, अन्यथा वापसी से पहले आराम करें।',
+        },
       ],
     },
   },
   Shimla: {
-    image: 'photo-1597074866923-dc0589150358', alt: 'Shimla hill town', caption: 'Shimla, Himachal Pradesh',
+    image: 'photo-1597074866923-dc0589150358',
+    alt: 'Shimla hill town',
+    caption: 'Shimla, Himachal Pradesh',
     days: {
       en: [
-        { title: 'Arrive in Shimla', description: 'Check in and allow time to adjust to hill roads. Keep the evening free around the Ridge if access and weather permit.' },
-        { title: 'The Ridge and heritage quarter', description: 'Explore the Ridge, Mall Road and nearby heritage sights on foot. Check vehicle restrictions and opening hours.' },
-        { title: 'Railway experience or return', description: 'Consider the Kalka–Shimla railway only with confirmed tickets and schedules, or keep a relaxed morning before departure.' },
+        {
+          title: 'Arrive in Shimla',
+          description:
+            'Check in and allow time to adjust to hill roads. Keep the evening free around the Ridge if access and weather permit.',
+        },
+        {
+          title: 'The Ridge and heritage quarter',
+          description:
+            'Explore the Ridge, Mall Road and nearby heritage sights on foot. Check vehicle restrictions and opening hours.',
+        },
+        {
+          title: 'Railway experience or return',
+          description:
+            'Consider the Kalka–Shimla railway only with confirmed tickets and schedules, or keep a relaxed morning before departure.',
+        },
       ],
       bn: [
-        { title: 'শিমলা পৌঁছে হোটেলে ওঠা', description: 'শিমলা পৌঁছে হোটেলে উঠুন এবং পাহাড়ি রাস্তার সঙ্গে মানিয়ে নেওয়ার সময় রাখুন।' },
-        { title: 'রিজ ও ঐতিহ্যবাহী এলাকা', description: 'রিজ, মল রোড ও কাছের ঐতিহ্যবাহী স্থানগুলি পায়ে হেঁটে দেখুন। গাড়ি চলাচলের বিধি যাচাই করুন।' },
-        { title: 'টয় ট্রেন অথবা ফেরা', description: 'নিশ্চিত টিকিট ও সময়সূচি থাকলেই কালকা-শিমলা রেলভ্রমণ রাখুন।' },
+        {
+          title: 'শিমলা পৌঁছে হোটেলে ওঠা',
+          description:
+            'শিমলা পৌঁছে হোটেলে উঠুন এবং পাহাড়ি রাস্তার সঙ্গে মানিয়ে নেওয়ার সময় রাখুন।',
+        },
+        {
+          title: 'রিজ ও ঐতিহ্যবাহী এলাকা',
+          description:
+            'রিজ, মল রোড ও কাছের ঐতিহ্যবাহী স্থানগুলি পায়ে হেঁটে দেখুন। গাড়ি চলাচলের বিধি যাচাই করুন।',
+        },
+        {
+          title: 'টয় ট্রেন অথবা ফেরা',
+          description: 'নিশ্চিত টিকিট ও সময়সূচি থাকলেই কালকা-শিমলা রেলভ্রমণ রাখুন।',
+        },
       ],
       hi: [
-        { title: 'शिमला पहुँचें और होटल में ठहरें', description: 'शिमला पहुँचकर होटल में ठहरें और पहाड़ी सड़कों के अनुकूल होने का समय रखें।' },
-        { title: 'रिज और विरासत क्षेत्र', description: 'रिज, मॉल रोड और पास के विरासत स्थलों को पैदल देखें। वाहन प्रतिबंध जाँचें।' },
-        { title: 'टॉय ट्रेन या वापसी', description: 'कालका–शिमला रेल यात्रा तभी रखें जब टिकट और समय की पुष्टि हो।' },
+        {
+          title: 'शिमला पहुँचें और होटल में ठहरें',
+          description:
+            'शिमला पहुँचकर होटल में ठहरें और पहाड़ी सड़कों के अनुकूल होने का समय रखें।',
+        },
+        {
+          title: 'रिज और विरासत क्षेत्र',
+          description:
+            'रिज, मॉल रोड और पास के विरासत स्थलों को पैदल देखें। वाहन प्रतिबंध जाँचें।',
+        },
+        {
+          title: 'टॉय ट्रेन या वापसी',
+          description: 'कालका–शिमला रेल यात्रा तभी रखें जब टिकट और समय की पुष्टि हो।',
+        },
       ],
     },
   },
   Manali: {
-    image: 'photo-1626621341517-bbf3d9990a23', alt: 'Manali mountain valley', caption: 'Manali, Himachal Pradesh',
+    image: 'photo-1626621341517-bbf3d9990a23',
+    alt: 'Manali mountain valley',
+    caption: 'Manali, Himachal Pradesh',
     days: {
       en: [
-        { title: 'Arrive in Manali', description: 'Check in and keep the first day light. Explore nearby markets only if arrival time and conditions allow.' },
-        { title: 'Manali local heritage', description: 'Visit Hadimba Devi Temple, Old Manali and Vashisht in a sensible sequence. Check access and weather.' },
-        { title: 'Solang excursion or return', description: 'Choose Solang Valley only after checking road status, weather and authorised activity operators. Snow is not guaranteed.' },
+        {
+          title: 'Arrive in Manali',
+          description:
+            'Check in and keep the first day light. Explore nearby markets only if arrival time and conditions allow.',
+        },
+        {
+          title: 'Manali local heritage',
+          description:
+            'Visit Hadimba Devi Temple, Old Manali and Vashisht in a sensible sequence. Check access and weather.',
+        },
+        {
+          title: 'Solang excursion or return',
+          description:
+            'Choose Solang Valley only after checking road status, weather and authorised activity operators. Snow is not guaranteed.',
+        },
       ],
       bn: [
-        { title: 'মানালি পৌঁছে বিশ্রাম', description: 'মানালি পৌঁছে হোটেলে উঠুন এবং প্রথম দিন হালকা রাখুন।' },
-        { title: 'মানালির স্থানীয় ঐতিহ্য', description: 'হাদিম্বা দেবী মন্দির, ওল্ড মানালি ও বশিষ্ঠ যুক্তিসঙ্গত ক্রমে ঘুরুন। প্রবেশ ও আবহাওয়া যাচাই করুন।' },
-        { title: 'সোলাং ভ্রমণ অথবা ফেরা', description: 'রাস্তার অবস্থা, আবহাওয়া ও অনুমোদিত অপারেটর যাচাই করেই সোলাং উপত্যকা বেছে নিন। বরফ নিশ্চিত নয়।' },
+        {
+          title: 'মানালি পৌঁছে বিশ্রাম',
+          description: 'মানালি পৌঁছে হোটেলে উঠুন এবং প্রথম দিন হালকা রাখুন।',
+        },
+        {
+          title: 'মানালির স্থানীয় ঐতিহ্য',
+          description:
+            'হাদিম্বা দেবী মন্দির, ওল্ড মানালি ও বশিষ্ঠ যুক্তিসঙ্গত ক্রমে ঘুরুন। প্রবেশ ও আবহাওয়া যাচাই করুন।',
+        },
+        {
+          title: 'সোলাং ভ্রমণ অথবা ফেরা',
+          description:
+            'রাস্তার অবস্থা, আবহাওয়া ও অনুমোদিত অপারেটর যাচাই করেই সোলাং উপত্যকা বেছে নিন। বরফ নিশ্চিত নয়।',
+        },
       ],
       hi: [
-        { title: 'मनाली पहुँचें और विश्राम करें', description: 'मनाली पहुँचकर होटल में ठहरें और पहला दिन हल्का रखें।' },
-        { title: 'मनाली की स्थानीय विरासत', description: 'हिडिम्बा देवी मंदिर, ओल्ड मनाली और वशिष्ठ को उचित क्रम में देखें। पहुँच और मौसम जाँचें।' },
-        { title: 'सोलंग भ्रमण या वापसी', description: 'सड़क, मौसम और अधिकृत संचालकों की पुष्टि के बाद ही सोलंग घाटी जाएँ। बर्फ की गारंटी नहीं है।' },
+        {
+          title: 'मनाली पहुँचें और विश्राम करें',
+          description: 'मनाली पहुँचकर होटल में ठहरें और पहला दिन हल्का रखें।',
+        },
+        {
+          title: 'मनाली की स्थानीय विरासत',
+          description:
+            'हिडिम्बा देवी मंदिर, ओल्ड मनाली और वशिष्ठ को उचित क्रम में देखें। पहुँच और मौसम जाँचें।',
+        },
+        {
+          title: 'सोलंग भ्रमण या वापसी',
+          description:
+            'सड़क, मौसम और अधिकृत संचालकों की पुष्टि के बाद ही सोलंग घाटी जाएँ। बर्फ की गारंटी नहीं है।',
+        },
       ],
     },
   },
