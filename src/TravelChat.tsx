@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Bot, FileDown, Send, Sparkles } from 'lucide-react'
 import { TRAVEL_API_URL } from './config'
@@ -111,8 +111,105 @@ function MarkdownMessage({ content }: { content: string }) {
   )
 }
 
+type PdfPhoto = { src: string; alt: string; caption: string }
+
+const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
+  digha: [
+    {
+      src: 'photo-1500375592092-40eb2168fd21',
+      alt: 'Coastal waves and shoreline',
+      caption: 'Coastal scenery',
+    },
+    {
+      src: 'photo-1507525428034-b723cf961d3e',
+      alt: 'Wide sandy beach',
+      caption: 'Beach inspiration',
+    },
+    {
+      src: 'photo-1518837695005-2083093ee35b',
+      alt: 'Ocean waves along a shore',
+      caption: 'Bay of Bengal coast inspiration',
+    },
+  ],
+  puri: [
+    {
+      src: 'photo-1507525428034-b723cf961d3e',
+      alt: 'Sandy coastline',
+      caption: 'Puri coast inspiration',
+    },
+    {
+      src: 'photo-1500375592092-40eb2168fd21',
+      alt: 'Ocean waves and shore',
+      caption: 'Coastal scenery',
+    },
+    {
+      src: 'photo-1518837695005-2083093ee35b',
+      alt: 'Ocean surf',
+      caption: 'Seaside views',
+    },
+  ],
+  darjeeling: [
+    {
+      src: 'photo-1544735716-392fe2489ffa',
+      alt: 'Himalayan mountain landscape',
+      caption: 'Himalayan scenery',
+    },
+    {
+      src: 'photo-1519681393784-d120267933ba',
+      alt: 'Snow-capped mountain peaks',
+      caption: 'Mountain panoramas',
+    },
+    {
+      src: 'photo-1470770841072-f978cf4d019e',
+      alt: 'Mountain lake landscape',
+      caption: 'Hill country views',
+    },
+  ],
+  kalimpong: [
+    {
+      src: 'photo-1519681393784-d120267933ba',
+      alt: 'Eastern Himalayan mountain landscape',
+      caption: 'Himalayan scenery',
+    },
+    {
+      src: 'photo-1544735716-392fe2489ffa',
+      alt: 'Mountain valley landscape',
+      caption: 'Mountain panoramas',
+    },
+    {
+      src: 'photo-1470770841072-f978cf4d019e',
+      alt: 'Mountain lake landscape',
+      caption: 'Hill country views',
+    },
+  ],
+}
+
+const fallbackPdfPhotos: PdfPhoto[] = [
+  {
+    src: 'photo-1470770841072-f978cf4d019e',
+    alt: 'Scenic travel landscape',
+    caption: 'Destination inspiration',
+  },
+  {
+    src: 'photo-1500530855697-b586d89ba3ee',
+    alt: 'Scenic open landscape',
+    caption: 'Explore at your pace',
+  },
+  {
+    src: 'photo-1464822759023-fed622ff2c3b',
+    alt: 'Mountain landscape',
+    caption: 'Scenic highlights',
+  },
+]
+
+function photoUrl(photoId: string, width: number) {
+  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
+}
+
 type Props = {
   lang: 'en' | 'bn' | 'hi'
+  initialPrompt?: string
+  promptRevision?: number
   destination: string
   origin: string
   startDate: string
@@ -145,6 +242,8 @@ const labels = {
     setup:
       'The AI service is not connected yet. The secure free-tier backend must be deployed and its public endpoint added to src/config.ts. No API key belongs in this app.',
     error: 'The travel assistant could not respond. Please try again.',
+    temporary:
+      'The AI service is temporarily busy. Please wait a moment and try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
     online: 'TRAVEL INTELLIGENCE',
@@ -167,6 +266,8 @@ const labels = {
     setup:
       'AI পরিষেবা এখনও সংযুক্ত হয়নি। আগে নিরাপদ Free-tier backend deploy করে তার public endpoint src/config.ts-এ যোগ করতে হবে। API key এই অ্যাপে রাখা যাবে না।',
     error: 'Travel Assistant উত্তর দিতে পারেনি। আবার চেষ্টা করুন।',
+    temporary:
+      'AI পরিষেবায় এই মুহূর্তে অতিরিক্ত চাপ রয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
     online: 'ভ্রমণ সহায়ক',
@@ -188,6 +289,7 @@ const labels = {
     setup:
       'AI सेवा अभी जुड़ी नहीं है। पहले सुरक्षित Free-tier backend deploy करके उसका public endpoint src/config.ts में जोड़ना होगा। API key इस ऐप में नहीं रखी जा सकती।',
     error: 'Travel Assistant जवाब नहीं दे पाया। कृपया फिर कोशिश करें।',
+    temporary: 'AI सेवा अभी व्यस्त है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
     online: 'यात्रा सहायक',
@@ -199,6 +301,8 @@ const labels = {
 
 export default function TravelChat({
   lang,
+  initialPrompt = '',
+  promptRevision = 0,
   destination,
   origin,
   startDate,
@@ -223,6 +327,12 @@ export default function TravelChat({
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    if (promptRevision > 0 && initialPrompt.trim()) {
+      setDraft(initialPrompt)
+    }
+  }, [initialPrompt, promptRevision])
   const latestPlan = [...messages]
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
@@ -246,17 +356,19 @@ export default function TravelChat({
 
     // Wait for the cover image before opening the print dialog so it is
     // included in Android Chrome's generated PDF whenever the host is reachable.
-    const coverImage = document.querySelector<HTMLImageElement>(
-      '.travel-pdf-document .travel-pdf-cover img',
+    const pdfImages = Array.from(
+      document.querySelectorAll<HTMLImageElement>('.travel-pdf-document img'),
     )
-    if (coverImage) {
-      coverImage.loading = 'eager'
-      try {
-        await coverImage.decode()
-      } catch {
-        // Keep the designed green/gold cover fallback if the image host fails.
-      }
-    }
+    await Promise.all(
+      pdfImages.map(async (image) => {
+        image.loading = 'eager'
+        try {
+          await image.decode()
+        } catch {
+          // Keep the designed colour blocks and captions if a photo host fails.
+        }
+      }),
+    )
 
     // Allow the browser a paint to apply the isolated print layout.
     await new Promise<void>((resolve) =>
@@ -332,6 +444,9 @@ export default function TravelChat({
       })
       const data = await response.json()
       if (!response.ok || !data.answer) {
+        if (data.error === 'ai-temporarily-unavailable') {
+          throw new Error(t.temporary)
+        }
         throw new Error(data.message || t.error)
       }
       setMessages([
@@ -351,7 +466,11 @@ export default function TravelChat({
   }
 
   return (
-    <section className="travel-chat" aria-labelledby="travel-chat-title">
+    <section
+      id="travel-chat"
+      className="travel-chat"
+      aria-labelledby="travel-chat-title"
+    >
       <div className="travel-chat-heading">
         <span className="travel-chat-icon">
           <Bot size={21} />
@@ -440,8 +559,15 @@ export default function TravelChat({
           <article className="travel-pdf-document" aria-hidden="true">
             <header className="travel-pdf-cover">
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tea_plantation_Darjeeling.JPG/1280px-Tea_plantation_Darjeeling.JPG"
-                alt="Darjeeling tea gardens"
+                src={photoUrl(
+                  (destinationPdfPhotos[destination.trim().toLowerCase()] ||
+                    fallbackPdfPhotos)[0].src,
+                  1800,
+                )}
+                alt={
+                  (destinationPdfPhotos[destination.trim().toLowerCase()] ||
+                    fallbackPdfPhotos)[0].alt
+                }
                 loading="eager"
               />
               <div className="travel-pdf-cover-shade" />
@@ -479,6 +605,30 @@ export default function TravelChat({
                     : 'Private car from origin'}
                 </strong>
               </div>
+            </section>
+            <section className="travel-pdf-gallery">
+              <div className="travel-pdf-section-kicker">
+                DESTINATION IN PICTURES
+              </div>
+              <div className="travel-pdf-photo-grid">
+                {(
+                  destinationPdfPhotos[destination.trim().toLowerCase()] ||
+                  fallbackPdfPhotos
+                ).map((photo) => (
+                  <figure key={photo.src}>
+                    <img
+                      src={photoUrl(photo.src, 1000)}
+                      alt={photo.alt}
+                      loading="eager"
+                    />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="travel-pdf-photo-note">
+                Destination inspiration photographs. Confirm exact attraction
+                locations, access and current conditions before visiting.
+              </p>
             </section>
             {costEstimate && (
               <section className="travel-pdf-budget">
@@ -539,7 +689,8 @@ export default function TravelChat({
                 booking quotations.
               </p>
               <small>
-                Cover image: Darjeeling tea plantation · Wikimedia Commons
+                Destination photographs: Unsplash · image subjects are
+                illustrative.
               </small>
             </footer>
           </article>,

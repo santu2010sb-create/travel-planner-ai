@@ -8,6 +8,8 @@ import {
 } from './lib/costEngine'
 import { costCopy } from './costI18n'
 import TravelChat from './TravelChat'
+import AgentWorkspace from './components/AgentWorkspace'
+import EnquiryBoard from './components/EnquiryBoard'
 import { getAgenciesServingDestination } from './lib/agencyRegistry'
 import {
   ArrowRight,
@@ -56,7 +58,7 @@ const copy = {
     navExplore: 'Explore',
     navHow: 'How it works',
     navAgencies: 'For agencies',
-    signIn: 'Sign in',
+    signIn: 'Agent desk',
     eyebrow: 'YOUR NEXT JOURNEY STARTS HERE',
     titleA: 'See more of the world.',
     titleB: 'Plan less of it.',
@@ -171,7 +173,7 @@ const copy = {
     navExplore: 'ঘুরে দেখুন',
     navHow: 'যেভাবে কাজ করে',
     navAgencies: 'এজেন্সির জন্য',
-    signIn: 'লগ ইন',
+    signIn: 'এজেন্ট ডেস্ক',
     eyebrow: 'আপনার পরবর্তী ভ্রমণ শুরু হোক এখানে',
     titleA: 'আরও দেখুন পৃথিবী।',
     titleB: 'পরিকল্পনা হোক সহজ।',
@@ -285,7 +287,7 @@ const copy = {
     navExplore: 'घूमें',
     navHow: 'कैसे काम करता है',
     navAgencies: 'एजेंसियों के लिए',
-    signIn: 'साइन इन',
+    signIn: 'एजेंट डेस्क',
     eyebrow: 'आपकी अगली यात्रा यहीं से शुरू',
     titleA: 'दुनिया को और करीब से देखें।',
     titleB: 'योजना आसान रखें।',
@@ -565,6 +567,17 @@ const destinationGuides: Record<
     experience:
       'Combine a respectful temple visit with coastal time and a separately planned excursion to nearby heritage or nature sites.',
   },
+  Kalimpong: {
+    history:
+      'Kalimpong is a hill town in the eastern Himalayas of West Bengal, shaped by historic trade links, colonial-era institutions and mountain communities.',
+    culture:
+      'The town reflects Lepcha, Bhutia, Nepali and Tibetan cultural influences, with Buddhist monasteries, local markets, traditional crafts and flower-growing heritage.',
+    food: 'Explore momos, thukpa, sel roti and local Nepali, Tibetan and Bhutanese-influenced dishes. Check current opening and hygiene standards at individual eateries.',
+    attractions:
+      'Deolo Hill, Durpin Dara and Zang Dhok Palri Phodang Monastery, Pine View Nursery, Morgan House, Mangal Dham and the Kalimpong Science Centre.',
+    experience:
+      'Enjoy a relaxed hill-town stay, monastery visits, nursery and heritage stops, local food and viewpoints. Keep village excursions such as Pedong, Lava or Loleygaon as separate full-day options after checking road conditions.',
+  },
   Darjeeling: {
     history:
       'A hill town shaped by Himalayan trade, tea cultivation and the Darjeeling Himalayan Railway, a UNESCO World Heritage mountain railway.',
@@ -621,6 +634,8 @@ type TravelGuideResult = { title: string; extract: string; url: string }
 
 function canonicalDestinationName(value: string): string {
   const aliases: Record<string, string> = {
+    কালিম্পং: 'Kalimpong',
+    कालिम्पोंग: 'Kalimpong',
     দিঘা: 'Digha',
     দীঘা: 'Digha',
     दीघा: 'Digha',
@@ -632,6 +647,33 @@ function canonicalDestinationName(value: string): string {
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
+}
+
+// Only destinations with a curated guide, three-language sample plan and
+// destination-specific Apps Script planning notes are offered in this picker.
+// Add a destination here only after its full destination work is complete.
+const completedDestinationOptions: Record<
+  Lang,
+  { value: string; label: string }[]
+> = {
+  en: [
+    { value: 'Digha', label: 'Digha' },
+    { value: 'Puri', label: 'Puri' },
+    { value: 'Darjeeling', label: 'Darjeeling' },
+    { value: 'Kalimpong', label: 'Kalimpong' },
+  ],
+  bn: [
+    { value: 'Digha', label: 'দিঘা' },
+    { value: 'Puri', label: 'পুরী' },
+    { value: 'Darjeeling', label: 'দার্জিলিং' },
+    { value: 'Kalimpong', label: 'কালিম্পং' },
+  ],
+  hi: [
+    { value: 'Digha', label: 'दीघा' },
+    { value: 'Puri', label: 'पुरी' },
+    { value: 'Darjeeling', label: 'दार्जिलिंग' },
+    { value: 'Kalimpong', label: 'कालिम्पोंग' },
+  ],
 }
 
 type SampleDay = { title: string; description: string }
@@ -759,6 +801,64 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
       ],
     },
   },
+  Kalimpong: {
+    image: 'photo-1519681393784-d120267933ba',
+    alt: 'Eastern Himalayan mountain landscape near Kalimpong',
+    caption: 'Kalimpong hills, West Bengal',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Kalimpong & settle in',
+          description:
+            'Travel from Kolkata via your selected route, check in and keep the first evening light with a short walk around the town centre and local market.',
+        },
+        {
+          title: 'Deolo Hill, nurseries & heritage',
+          description:
+            'Explore Deolo Hill and its viewpoints, then choose Pine View Nursery or the Kalimpong Science Centre according to opening status and available time. Keep the day relaxed and allow for hill-road transfers.',
+        },
+        {
+          title: 'Durpin monastery & return',
+          description:
+            'Visit Durpin Dara and Zang Dhok Palri Phodang Monastery respectfully, subject to visitor access. Check out and keep a generous transfer buffer for the return journey.',
+        },
+      ],
+      bn: [
+        {
+          title: 'কালিম্পং পৌঁছে হোটেলে ওঠা',
+          description:
+            'নির্বাচিত যাতায়াতের মাধ্যমে কলকাতা থেকে কালিম্পং পৌঁছে হোটেলে উঠুন। প্রথম সন্ধ্যায় শহরের কেন্দ্র ও স্থানীয় বাজারে হালকা ঘোরাঘুরি রাখুন।',
+        },
+        {
+          title: 'ডেলো পাহাড়, নার্সারি ও ঐতিহ্য',
+          description:
+            'ডেলো পাহাড়ের ভিউপয়েন্ট ঘুরুন। সময় ও খোলার অবস্থার ভিত্তিতে পাইন ভিউ নার্সারি অথবা কালিম্পং সায়েন্স সেন্টারের মধ্যে একটি বেছে নিন। পাহাড়ি রাস্তায় যাতায়াতের জন্য পর্যাপ্ত সময় রাখুন।',
+        },
+        {
+          title: 'দুরপিন মঠ দর্শন ও ফেরা',
+          description:
+            'দুরপিন দারা ও জাং ঢোক পালরি ফোদাং মঠে দর্শনার্থীদের প্রবেশের নিয়ম মেনে যান। হোটেল ছেড়ে কলকাতায় ফেরার জন্য পর্যাপ্ত সময় হাতে রাখুন।',
+        },
+      ],
+      hi: [
+        {
+          title: 'कालिम्पोंग पहुँचें और ठहरें',
+          description:
+            'चुने हुए साधन से कोलकाता से कालिम्पोंग पहुँचें, होटल में चेक-इन करें और पहली शाम शहर के केंद्र तथा स्थानीय बाजार में हल्की सैर रखें।',
+        },
+        {
+          title: 'देओलो पहाड़ी, नर्सरी और विरासत',
+          description:
+            'देओलो पहाड़ी के व्यू-पॉइंट देखें। समय और खुलने की स्थिति के अनुसार पाइन व्यू नर्सरी या कालिम्पोंग साइंस सेंटर में से एक चुनें। पहाड़ी सड़कों पर यात्रा के लिए पर्याप्त समय रखें।',
+        },
+        {
+          title: 'दुरपिन मठ और वापसी',
+          description:
+            'दुरपिन दारा और ज़ांग धोख पलरी फोदांग मठ जाएँ, आगंतुक नियमों का पालन करें। होटल से चेक-आउट करके कोलकाता वापसी के लिए पर्याप्त समय रखें।',
+        },
+      ],
+    },
+  },
   Darjeeling: {
     image: 'photo-1544735716-392fe2489ffa',
     alt: 'Darjeeling Himalayan mountain landscape',
@@ -870,9 +970,26 @@ function App() {
   })
   const [selectedAgencyId, setSelectedAgencyId] = useState('')
   const [showPlan, setShowPlan] = useState(false)
+  const [chatPrompt, setChatPrompt] = useState('')
+  const [chatPromptRevision, setChatPromptRevision] = useState(0)
   const [mobileMenu, setMobileMenu] = useState(false)
   const t = copy[lang]
   const ct = costCopy[lang]
+
+  const requestAiPlan = () => {
+    const prompt =
+      lang === 'bn'
+        ? `${trip.days} দিনের ${trip.origin} থেকে ${trip.destination} ভ্রমণের একটি সম্পূর্ণ পরিকল্পনা তৈরি করুন। যাত্রী ${trip.travellers} জন: প্রাপ্তবয়স্ক ${trip.adults}, শিশু ${trip.children}, প্রবীণ ${trip.seniors}। যাত্রার তারিখ: ${trip.startDate || 'তারিখ নমনীয়'}। যাতায়াত: ${trip.travelMode === 'car-from-origin' ? 'শুরু থেকে সম্পূর্ণ পথে ভাড়া করা গাড়ি' : 'ট্রেন/বাস/বিমানে হাব পর্যন্ত, তারপর স্থানীয় গাড়ি'}। গাড়ি: ${trip.vehicle}; হোটেল: ${trip.hotelCategory}; মরশুম: ${trip.season}; মোট বাজেট: ₹${trip.budget}; ভ্রমণের ধরন: ${trip.style}। বাস্তবসম্মত দিনভিত্তিক ভ্রমণসূচি, যাতায়াত, বিশ্রামের সময়, সম্ভাব্য খরচের দুটি বিকল্প এবং যাচাই করতে হবে এমন বিষয়গুলি দিন। বর্তমান ভাড়া, খোলার সময়, অনুমতি বা লাইভ availability অনুমান করে লিখবেন না। অনিশ্চিত তথ্য স্পষ্টভাবে চিহ্নিত করুন এবং নির্ভরযোগ্য তথ্যসূত্র দিন।`
+        : lang === 'hi'
+          ? `${trip.origin} से ${trip.destination} तक ${trip.days} दिनों की पूरी यात्रा योजना बनाएं। यात्री ${trip.travellers}: वयस्क ${trip.adults}, बच्चे ${trip.children}, वरिष्ठ ${trip.seniors}। प्रस्थान तिथि: ${trip.startDate || 'लचीली'}। यात्रा साधन: ${trip.travelMode === 'car-from-origin' ? 'पूरे मार्ग के लिए किराये की कार' : 'ट्रेन/बस/फ्लाइट से हब तक, फिर स्थानीय वाहन'}। वाहन: ${trip.vehicle}; होटल: ${trip.hotelCategory}; मौसम: ${trip.season}; कुल बजट: ₹${trip.budget}; यात्रा शैली: ${trip.style}। वास्तविक दिनवार कार्यक्रम, ट्रांसफर, विश्राम, दो बजट विकल्प और सत्यापन योग्य बातों को शामिल करें। वर्तमान किराया, खुलने का समय, परमिट या लाइव उपलब्धता का अनुमान न लगाएं। अपुष्ट जानकारी को स्पष्ट रूप से चिह्नित करें और विश्वसनीय स्रोत दें।`
+          : `Create a complete ${trip.days}-day trip plan from ${trip.origin} to ${trip.destination} for ${trip.travellers} travellers (adults: ${trip.adults}, children: ${trip.children}, seniors: ${trip.seniors}). Departure: ${trip.startDate || 'flexible dates'}. Travel mode: ${trip.travelMode === 'car-from-origin' ? 'private car for the full route' : 'public transport to a hub, then local vehicle'}. Vehicle: ${trip.vehicle}; hotel: ${trip.hotelCategory}; season: ${trip.season}; total budget: ₹${trip.budget}; travel style: ${trip.style}. Provide a realistic day-wise itinerary, transfer and rest buffers, two budget scenarios, and a checklist of items to verify. Never invent current fares, opening hours, permits or live availability. Clearly label unverified information and include reliable source links.`
+    setShowPlan(false)
+    setChatPrompt(prompt)
+    setChatPromptRevision((current) => current + 1)
+    document
+      .getElementById('travel-chat')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   // Free, keyless destination research from Wikipedia's public REST summary API.
   // This provides sourced background, not live fares, inventory or booking availability.
@@ -1127,7 +1244,7 @@ function App() {
           <a href="#how" onClick={() => setMobileMenu(false)}>
             {t.navHow}
           </a>
-          <a href="#agencies" onClick={() => setMobileMenu(false)}>
+          <a href="#agent-workspace" onClick={() => setMobileMenu(false)}>
             {t.navAgencies}
           </a>
         </nav>
@@ -1144,7 +1261,9 @@ function App() {
             </select>
             <ChevronDown size={13} />
           </label>
-          <button className="sign-in">{t.signIn}</button>
+          <a className="sign-in" href="#agent-workspace">
+            {t.signIn}
+          </a>
           <button
             className="menu-toggle"
             onClick={() => setMobileMenu((v) => !v)}
@@ -1231,17 +1350,16 @@ function App() {
                   <Search size={15} />
                   {t.destination}
                 </span>
-                <input
+                <select
                   value={trip.destination}
                   onChange={(e) => update('destination', e.target.value)}
-                  placeholder={
-                    lang === 'bn'
-                      ? 'যেমন দিঘা, পুরী, দার্জিলিং'
-                      : lang === 'hi'
-                        ? 'जैसे दीघा, पुरी, दार्जिलिंग'
-                        : 'e.g. Digha, Puri, Darjeeling'
-                  }
-                />
+                >
+                  {completedDestinationOptions[lang].map((destination) => (
+                    <option key={destination.value} value={destination.value}>
+                      {destination.label}
+                    </option>
+                  ))}
+                </select>
               </label>
               <label className="field">
                 <span>
@@ -1462,10 +1580,7 @@ function App() {
               <span className="secure-note">
                 <ShieldCheck size={15} /> Your trip details stay yours
               </span>
-              <button
-                className="button button-primary"
-                onClick={() => setShowPlan(true)}
-              >
+              <button className="button button-primary" onClick={requestAiPlan}>
                 {t.generate}
                 <Sparkles size={16} />
               </button>
@@ -1473,6 +1588,8 @@ function App() {
           </div>
           <TravelChat
             lang={lang}
+            initialPrompt={chatPrompt}
+            promptRevision={chatPromptRevision}
             destination={trip.destination}
             origin={trip.origin}
             startDate={trip.startDate}
@@ -1894,28 +2011,16 @@ function App() {
           </p>
         </section>
 
-        <section className="agency-cta" id="agencies">
-          <div className="agency-inner">
-            <div>
-              <div className="kicker">BUILT FOR TRAVEL PROFESSIONALS</div>
-              <h2>
-                Bring your travel business
-                <br />
-                <em>into the journey.</em>
-              </h2>
-              <p>
-                Manage packages, vehicles and customer enquiries from one simple
-                agency workspace.
-              </p>
-            </div>
-            <a
-              href="mailto:agencies@travelplannerai.example"
-              className="button button-light"
-            >
-              Agency partnership <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </section>
+        <AgentWorkspace
+          lang={lang}
+          origin={trip.origin}
+          destination={trip.destination}
+          departureDate={trip.startDate}
+          days={trip.days}
+          travellers={trip.travellers}
+          estimate={costEstimate}
+        />
+        <EnquiryBoard lang={lang} />
       </main>
 
       <footer className="footer">

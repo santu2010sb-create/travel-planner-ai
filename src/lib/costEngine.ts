@@ -180,6 +180,8 @@ export function normalizeDestination(value: string): string | undefined {
   const original = value.trim().toLowerCase()
   // Resolve Bengali and Hindi destination names before removing non-Latin characters.
   const scriptAliases: Record<string, string> = {
+    কালিম্পং: 'kalimpong',
+    कालिम्पोंग: 'kalimpong',
     দিঘা: 'digha',
     দীঘা: 'digha',
     পুরী: 'puri',

@@ -74,9 +74,14 @@ The AI backend is deployed separately as a Google Apps Script web app. See [Apps
 
 ## Roadmap
 
+See [Product and Delivery Roadmap](docs/PRODUCT_ROADMAP.md) for the traveller/agent product plan and the deferred Google Apps Script change queue.
+
 - Phase 2: destination-driven day-wise itinerary data; remove legacy destination-specific hard-coding.
 - Phase 3: structured itinerary output and destination-specific transport/hotel data with verified sources.
 - Premium trip PDF export is available from the AI itinerary card. On Android, tap Download PDF, then choose Save as PDF in the browser print sheet; desktop browsers can print or save as PDF. The export opens a dedicated print-only document, waits for the cover image, and excludes the app layout to prevent blank pages.
+- A multilingual travel-agent quotation workspace supports client details, editable price lines, inclusions/exclusions, validity, local draft save/restore, print/PDF and WhatsApp summary. It deliberately does not copy PLACEHOLDER estimates into customer quotations. Drafts stay in the current browser/device and are not cloud-synchronised.
+- A customer enquiry board tracks new, contacted, quotation sent, follow-up, confirmed and not-converted stages. Enquiries are also device-local only; there is no shared cloud CRM or staff access yet.
+- The main trip-builder action now prepares a contextual English/Bengali/Hindi AI request using the selected origin, destination, dates, passenger mix, travel mode, vehicle, hotel, season and budget; the traveller reviews the prompt and sends it in the AI chat.
 - Phase 4: lead capture, WhatsApp, call and agency fulfilment.
 - Phase 5: user accounts, saved trips, PWA, offline support, accessibility and performance hardening.
 
