@@ -119,6 +119,22 @@ test('normalizes Bengali and Hindi destination names before travel research', ()
     context.canonicalDestinationForResearch_('Darjeeling'),
     'Darjeeling',
   )
+  assert.equal(context.canonicalDestinationForResearch_('কালিম্পং'), 'Kalimpong')
+  assert.equal(
+    context.canonicalDestinationForResearch_('कालिम्पोंग'),
+    'Kalimpong',
+  )
+  assert.equal(
+    context.canonicalDestinationForResearch_('গ্যাংটক / সিকিম'),
+    'Gangtok',
+  )
+  assert.equal(context.canonicalDestinationForResearch_('गंगटोक'), 'Gangtok')
+  assert.equal(context.canonicalDestinationForResearch_('সুন্দরবন'), 'Sundarbans')
+  assert.equal(context.canonicalDestinationForResearch_('सुंदरबन'), 'Sundarbans')
+  assert.equal(context.canonicalDestinationForResearch_('কাশ্মীর'), 'Kashmir')
+  assert.equal(context.canonicalDestinationForResearch_('कश्मीर'), 'Kashmir')
+  assert.equal(context.canonicalDestinationForResearch_('আন্দামান'), 'Andaman')
+  assert.equal(context.canonicalDestinationForResearch_('अंडमान'), 'Andaman')
   assert.equal(context.canonicalDestinationForResearch_('Shillong'), 'Shillong')
 })
 
@@ -146,6 +162,36 @@ test('includes destination-specific notes in the generated AI prompt', () => {
   )
   assert.match(dighaPrompt, /DIGHA \/ DIGHA COASTAL PLAN/)
   assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
+})
+
+test('provides destination-specific planning guardrails for all remaining core destinations', () => {
+  const kalimpong = context.getDestinationPlanningNotes_('কালিম্পং')
+  assert.match(kalimpong, /KALIMPONG HILL-TOWN PLAN/)
+  assert.match(kalimpong, /Lava, Loleygaon, Pedong/)
+  const gangtok = context.getDestinationPlanningNotes_('गंगटोक')
+  assert.match(gangtok, /GANGTOK \/ SIKKIM HIMALAYAN PLAN/)
+  assert.match(gangtok, /permits, eligibility, weather, road status/)
+  const sundarbans = context.getDestinationPlanningNotes_('সুন্দরবন')
+  assert.match(sundarbans, /SUNDARBANS MANGROVE AND BOAT PLAN/)
+  assert.match(sundarbans, /Do not promise tiger or other wildlife sightings/)
+  const kashmir = context.getDestinationPlanningNotes_('कश्मीर')
+  assert.match(kashmir, /KASHMIR VALLEY FLEXIBLE BASE PLAN/)
+  assert.match(kashmir, /do not combine both in a single day/)
+  const andaman = context.getDestinationPlanningNotes_('अंडमान')
+  assert.match(andaman, /ANDAMAN ISLANDS FLIGHT AND FERRY PLAN/)
+  assert.match(andaman, /do not calculate or suggest an all-road journey/)
+})
+
+test('includes all core destination notes in the AI planning prompt', () => {
+  for (const [destination, heading] of [
+    ['Gangtok', /GANGTOK \/ SIKKIM HIMALAYAN PLAN/],
+    ['Sundarbans', /SUNDARBANS MANGROVE AND BOAT PLAN/],
+    ['Kashmir', /KASHMIR VALLEY FLEXIBLE BASE PLAN/],
+    ['Andaman', /ANDAMAN ISLANDS FLIGHT AND FERRY PLAN/],
+  ]) {
+    const prompt = context.buildPrompt_({ ...validInput, destination }, [])
+    assert.match(prompt, heading)
+  }
 })
 
 test('builds the exact day-by-day calendar with weekdays', () => {

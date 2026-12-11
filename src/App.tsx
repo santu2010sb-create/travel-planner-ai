@@ -589,6 +589,50 @@ const destinationGuides: Record<
     experience:
       'Ride the heritage toy train, visit a tea estate and enjoy clear-day views of Kanchenjunga.',
   },
+  Gangtok: {
+    history:
+      'Gangtok is the capital of Sikkim, set in the eastern Himalayas and serving as a gateway to mountain landscapes and high-altitude excursions.',
+    culture:
+      'Sikkim’s communities include Nepali, Bhutia and Lepcha traditions, with Buddhist monasteries, local festivals and mountain-town markets.',
+    food: 'Try momos, thukpa, sel roti and local Sikkimese or Nepali dishes. Ask about ingredients and dietary needs at individual restaurants.',
+    attractions:
+      'MG Marg, Enchey Monastery, Namgyal Institute of Tibetology, Tashi View Point and separately planned excursions toward Tsomgo Lake or other protected high-altitude areas.',
+    experience:
+      'Keep the first day light for acclimatisation. High-altitude excursions require current permit, weather, road and health checks; do not assume every visitor can access every route.',
+  },
+  Sundarbans: {
+    history:
+      'The Sundarbans is a vast tidal mangrove landscape shared by India and Bangladesh and recognised for its distinctive delta ecology.',
+    culture:
+      'Life in the Indian Sundarbans is closely connected with rivers, fishing, honey collection, boat travel and resilient island communities.',
+    food: 'Choose hygienic, locally operated stays and enjoy regional Bengali meals. Confirm meal arrangements and drinking-water availability before departure.',
+    attractions:
+      'Sajnekhali interpretation and watchtower area, authorised boat routes, mangrove creeks and village or nature experiences offered by permitted local operators.',
+    experience:
+      'Plan around tides, daylight and authorised boat itineraries. Use registered operators and trained guides; wildlife sightings are never guaranteed and visitors must follow forest rules.',
+  },
+  Kashmir: {
+    history:
+      'The Kashmir Valley has a long history shaped by Himalayan trade routes, craft traditions, gardens, scholarship and diverse cultural influences.',
+    culture:
+      'Kashmiri hospitality, papier-mâché, carpet weaving, woodcraft, music and seasonal food traditions are important parts of the region’s identity.',
+    food: 'Explore Kashmiri wazwan where appropriate, kahwa, dum aloo and vegetarian options. Confirm ingredients and dietary requirements with the restaurant.',
+    attractions:
+      'Srinagar’s Dal Lake and Mughal gardens, the old city, Gulmarg and Pahalgam as separate excursions subject to current access and weather.',
+    experience:
+      'Use Srinagar as a flexible base and avoid overloading the itinerary with long mountain transfers. Check official travel advisories, road status and local operating conditions before each excursion.',
+  },
+  Andaman: {
+    history:
+      'The Andaman and Nicobar Islands are an island territory in the Bay of Bengal with a complex maritime, colonial and Indigenous history.',
+    culture:
+      'Port Blair and the inhabited islands have distinct island communities and histories. Indigenous communities are protected; visitors must respect restricted areas and never seek unauthorised contact.',
+    food: 'Enjoy island-style seafood and Indian regional meals from reputable establishments; confirm availability, hygiene and dietary needs on each island.',
+    attractions:
+      'Sri Vijaya Puram (Port Blair), Cellular Jail, Swaraj Dweep (Havelock), Shaheed Dweep (Neil) and approved beaches or marine activities subject to local permissions.',
+    experience:
+      'This is an air-and-sea itinerary, not a road journey from Kolkata. Plan inter-island ferries with generous buffers; ferry schedules, weather, permits and activity availability must be reconfirmed.',
+  },
   Goa: {
     history:
       'Goa has a long maritime history and a strong Portuguese colonial legacy, visible in its churches, forts and old quarters.',
@@ -661,18 +705,30 @@ const completedDestinationOptions: Record<
     { value: 'Puri', label: 'Puri' },
     { value: 'Darjeeling', label: 'Darjeeling' },
     { value: 'Kalimpong', label: 'Kalimpong' },
+    { value: 'Gangtok', label: 'Gangtok / Sikkim' },
+    { value: 'Sundarbans', label: 'Sundarbans' },
+    { value: 'Kashmir', label: 'Kashmir' },
+    { value: 'Andaman', label: 'Andaman Islands' },
   ],
   bn: [
     { value: 'Digha', label: 'দিঘা' },
     { value: 'Puri', label: 'পুরী' },
     { value: 'Darjeeling', label: 'দার্জিলিং' },
     { value: 'Kalimpong', label: 'কালিম্পং' },
+    { value: 'Gangtok', label: 'গ্যাংটক / সিকিম' },
+    { value: 'Sundarbans', label: 'সুন্দরবন' },
+    { value: 'Kashmir', label: 'কাশ্মীর' },
+    { value: 'Andaman', label: 'আন্দামান দ্বীপপুঞ্জ' },
   ],
   hi: [
     { value: 'Digha', label: 'दीघा' },
     { value: 'Puri', label: 'पुरी' },
     { value: 'Darjeeling', label: 'दार्जिलिंग' },
     { value: 'Kalimpong', label: 'कालिम्पोंग' },
+    { value: 'Gangtok', label: 'गंगटोक / सिक्किम' },
+    { value: 'Sundarbans', label: 'सुंदरबन' },
+    { value: 'Kashmir', label: 'कश्मीर' },
+    { value: 'Andaman', label: 'अंडमान द्वीपसमूह' },
   ],
 }
 
@@ -913,6 +969,238 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
           title: 'चाय बागान और वापसी',
           description:
             'उपयुक्त चाय बागान चुनें, स्थानीय भोजन का आनंद लें और पहाड़ से नीचे लौटने के लिए पर्याप्त समय रखें।',
+        },
+      ],
+    },
+  },
+  Gangtok: {
+    image: 'photo-1500530855697-b586d89ba3ee',
+    alt: 'Himalayan mountain landscape around Sikkim',
+    caption: 'Gangtok and the eastern Himalayas, Sikkim',
+    days: {
+      en: [
+        {
+          title: 'Reach Gangtok & take it easy',
+          description:
+            'Travel via the selected rail or air gateway and continue by road to Gangtok. Check in, hydrate and keep the first evening relaxed to adjust to the altitude.',
+        },
+        {
+          title: 'Explore Gangtok town',
+          description:
+            'Visit MG Marg and choose a town attraction such as Enchey Monastery or the Namgyal Institute of Tibetology. Check visitor access and opening information before leaving.',
+        },
+        {
+          title: 'Optional high-altitude excursion & onward travel',
+          description:
+            'Consider Tsomgo Lake only if permits, weather, road status and traveller health allow. Keep a flexible alternative in town and confirm the return transfer.',
+        },
+      ],
+      bn: [
+        {
+          title: 'গ্যাংটকে পৌঁছে বিশ্রাম',
+          description:
+            'নির্বাচিত রেল বা বিমান-গেটওয়ে থেকে সড়কপথে গ্যাংটক পৌঁছন। হোটেলে উঠে পর্যাপ্ত জল পান করুন এবং উচ্চতার সঙ্গে মানিয়ে নিতে প্রথম সন্ধ্যাটি হালকা রাখুন।',
+        },
+        {
+          title: 'গ্যাংটক শহর ভ্রমণ',
+          description:
+            'এমজি মার্গ ঘুরুন এবং এনচে মঠ অথবা নামগিয়াল ইনস্টিটিউট অফ টিবেটোলজির মতো একটি স্থান বেছে নিন। যাওয়ার আগে দর্শনার্থী প্রবেশ ও খোলার তথ্য যাচাই করুন।',
+        },
+        {
+          title: 'ঐচ্ছিক উচ্চ পার্বত্য ভ্রমণ ও পরবর্তী যাত্রা',
+          description:
+            'পারমিট, আবহাওয়া, রাস্তার অবস্থা ও ভ্রমণকারীর স্বাস্থ্যের অনুমতি থাকলেই ছাঙ্গু হ্রদের পরিকল্পনা করুন। শহরে বিকল্প রাখুন এবং ফেরার গাড়ি নিশ্চিত করুন।',
+        },
+      ],
+      hi: [
+        {
+          title: 'गंगटोक पहुँचें और आराम करें',
+          description:
+            'चुने हुए रेल या हवाई प्रवेश-बिंदु से सड़क मार्ग द्वारा गंगटोक पहुँचें। होटल में ठहरें, पर्याप्त पानी पिएँ और ऊँचाई के अनुकूल होने के लिए पहली शाम हल्की रखें।',
+        },
+        {
+          title: 'गंगटोक शहर देखें',
+          description:
+            'एमजी मार्ग घूमें और एन्चे मठ या नामग्याल इंस्टीट्यूट ऑफ तिब्बेटोलॉजी में से एक स्थान चुनें। जाने से पहले प्रवेश और खुलने की जानकारी जाँचें।',
+        },
+        {
+          title: 'वैकल्पिक ऊँचाई वाला भ्रमण और आगे की यात्रा',
+          description:
+            'परमिट, मौसम, सड़क और यात्रियों का स्वास्थ्य अनुकूल हो तभी त्सोमगो झील जाएँ। शहर में वैकल्पिक योजना रखें और वापसी वाहन की पुष्टि करें।',
+        },
+      ],
+    },
+  },
+  Sundarbans: {
+    image: 'photo-1516026672322-bc52d61a55d5',
+    alt: 'Mangrove forest and tidal waterway',
+    caption: 'Indian Sundarbans mangrove landscape, West Bengal',
+    days: {
+      en: [
+        {
+          title: 'Travel to the gateway & board the boat',
+          description:
+            'Reach the confirmed embarkation point, meet the registered operator and check in to the authorised vessel or island stay. Keep the day flexible for road, jetty and tide conditions.',
+        },
+        {
+          title: 'Guided mangrove waterways',
+          description:
+            'Follow the operator’s permitted boat route with an authorised guide. Use designated watchtowers or interpretation stops only when included and open; wildlife sightings cannot be promised.',
+        },
+        {
+          title: 'Return with a tide and transfer buffer',
+          description:
+            'Complete the permitted morning activity if conditions allow, then return to the jetty and onward transport. Avoid tight same-day train or flight connections.',
+        },
+      ],
+      bn: [
+        {
+          title: 'প্রবেশপথে পৌঁছে নৌযাত্রা',
+          description:
+            'নিশ্চিত বোর্ডিং পয়েন্টে পৌঁছে নিবন্ধিত অপারেটরের সঙ্গে দেখা করুন এবং অনুমোদিত নৌযান বা দ্বীপের আবাসনে উঠুন। সড়ক, জেটি ও জোয়ারের পরিস্থিতির জন্য সময় নমনীয় রাখুন।',
+        },
+        {
+          title: 'গাইডসহ ম্যানগ্রোভের জলপথ',
+          description:
+            'অনুমোদিত গাইডের সঙ্গে অপারেটরের নির্ধারিত নৌপথ অনুসরণ করুন। অন্তর্ভুক্ত ও খোলা থাকলেই নির্দিষ্ট ওয়াচটাওয়ার বা ব্যাখ্যাকেন্দ্রে যান; বন্যপ্রাণী দেখার নিশ্চয়তা নেই।',
+        },
+        {
+          title: 'জোয়ার ও ফেরার সময় হাতে রেখে প্রত্যাবর্তন',
+          description:
+            'পরিস্থিতি অনুকূলে থাকলে অনুমোদিত সকালের কার্যক্রম শেষ করে জেটি ও পরবর্তী যাতায়াতে ফিরুন। একই দিনে ট্রেন বা বিমানের সঙ্গে খুব কম সময়ের ব্যবধান রাখবেন না।',
+        },
+      ],
+      hi: [
+        {
+          title: 'प्रवेश-स्थल पहुँचें और नाव पर सवार हों',
+          description:
+            'पुष्ट बोर्डिंग स्थान पर पहुँचें, पंजीकृत संचालक से मिलें और अधिकृत नाव या द्वीप-आवास में ठहरें। सड़क, जेटी और ज्वार की स्थिति के लिए समय लचीला रखें।',
+        },
+        {
+          title: 'गाइड के साथ मैंग्रोव जलमार्ग',
+          description:
+            'अधिकृत गाइड के साथ संचालक के अनुमत नाव मार्ग का पालन करें। निर्धारित वॉचटावर या व्याख्या केंद्र तभी जाएँ जब वे शामिल और खुले हों; वन्यजीव दिखने की गारंटी नहीं है।',
+        },
+        {
+          title: 'ज्वार और वापसी के लिए पर्याप्त समय',
+          description:
+            'स्थिति अनुकूल हो तो अनुमत सुबह की गतिविधि पूरी करके जेटी और आगे के परिवहन पर लौटें। उसी दिन ट्रेन या उड़ान से बहुत तंग कनेक्शन न रखें।',
+        },
+      ],
+    },
+  },
+  Kashmir: {
+    image: 'photo-1595815771614-ade9d652a65d',
+    alt: 'Kashmir valley and mountain lake landscape',
+    caption: 'Kashmir Valley, Jammu and Kashmir',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Srinagar & settle in',
+          description:
+            'Arrive through the confirmed gateway, transfer to Srinagar and check in. Keep the first evening for a gentle Dal Lake or boulevard-side walk, subject to local conditions.',
+        },
+        {
+          title: 'Srinagar heritage & gardens',
+          description:
+            'Choose a manageable combination of the Mughal gardens, old-city heritage or a locally operated Dal Lake experience. Check current access, weather and transport arrangements.',
+        },
+        {
+          title: 'Optional valley excursion & return planning',
+          description:
+            'Choose either a day excursion toward Gulmarg or Pahalgam only after checking road status and local advisories. These are separate routes; avoid trying to cover both in one day.',
+        },
+      ],
+      bn: [
+        {
+          title: 'শ্রীনগরে পৌঁছে হোটেলে ওঠা',
+          description:
+            'নিশ্চিত প্রবেশপথ দিয়ে পৌঁছে শ্রীনগরে যান এবং হোটেলে উঠুন। স্থানীয় পরিস্থিতি অনুকূলে থাকলে প্রথম সন্ধ্যায় ডাল লেক বা বুলেভার্ডের পাশে হালকা হাঁটুন।',
+        },
+        {
+          title: 'শ্রীনগরের ঐতিহ্য ও বাগান',
+          description:
+            'মুঘল উদ্যান, পুরনো শহরের ঐতিহ্য অথবা স্থানীয় পরিচালিত ডাল লেকের অভিজ্ঞতার মধ্যে সময় অনুযায়ী কয়েকটি বেছে নিন। বর্তমান প্রবেশ, আবহাওয়া ও যাতায়াত যাচাই করুন।',
+        },
+        {
+          title: 'ঐচ্ছিক উপত্যকা ভ্রমণ ও ফেরার পরিকল্পনা',
+          description:
+            'রাস্তার অবস্থা ও স্থানীয় নির্দেশিকা যাচাই করেই গুলমার্গ অথবা পহেলগামের মধ্যে একটি দিনের ভ্রমণ বেছে নিন। এগুলি আলাদা রুট—এক দিনে দুটিই ঘোরার চেষ্টা করবেন না।',
+        },
+      ],
+      hi: [
+        {
+          title: 'श्रीनगर पहुँचें और होटल में ठहरें',
+          description:
+            'पुष्ट प्रवेश-द्वार से पहुँचकर श्रीनगर जाएँ और होटल में चेक-इन करें। स्थानीय स्थिति अनुकूल हो तो पहली शाम डल झील या बुलेवार्ड के पास हल्की सैर करें।',
+        },
+        {
+          title: 'श्रीनगर की विरासत और बाग़',
+          description:
+            'मुगल बाग़, पुराने शहर की विरासत या स्थानीय संचालित डल झील अनुभव में से समय के अनुसार चुनें। वर्तमान प्रवेश, मौसम और परिवहन की पुष्टि करें।',
+        },
+        {
+          title: 'वैकल्पिक घाटी भ्रमण और वापसी योजना',
+          description:
+            'सड़क की स्थिति और स्थानीय सलाह जाँचकर गुलमर्ग या पहलगाम में से एक दिन का भ्रमण चुनें। ये अलग-अलग मार्ग हैं; एक दिन में दोनों को शामिल न करें।',
+        },
+      ],
+    },
+  },
+  Andaman: {
+    image: 'photo-1500375592092-40eb2168fd21',
+    alt: 'Tropical Andaman island beach and turquoise sea',
+    caption: 'Andaman Islands, Bay of Bengal',
+    days: {
+      en: [
+        {
+          title: 'Fly to Sri Vijaya Puram (Port Blair)',
+          description:
+            'Fly from the selected origin and allow time for airport transfer and check-in. Visit Cellular Jail only after checking current visiting hours and entry arrangements.',
+        },
+        {
+          title: 'Ferry to Swaraj Dweep',
+          description:
+            'Take a pre-confirmed inter-island ferry and keep a generous jetty buffer. Choose a beach visit or permitted water activity only after checking sea conditions and operator credentials.',
+        },
+        {
+          title: 'Return transfer or optional Shaheed Dweep',
+          description:
+            'Depending on the confirmed ferry schedule, either explore an approved local stop or return toward Sri Vijaya Puram. Do not plan a same-day flight with a tight ferry connection.',
+        },
+      ],
+      bn: [
+        {
+          title: 'বিমানে শ্রী বিজয়পুরম (পোর্ট ব্লেয়ার) পৌঁছন',
+          description:
+            'নির্বাচিত শহর থেকে বিমানে পৌঁছে বিমানবন্দর থেকে হোটেলে যাওয়ার জন্য পর্যাপ্ত সময় রাখুন। বর্তমান দর্শনসময় ও প্রবেশব্যবস্থা যাচাই করেই সেলুলার জেল ঘুরুন।',
+        },
+        {
+          title: 'ফেরিতে স্বরাজ দ্বীপ যাত্রা',
+          description:
+            'আগে থেকে নিশ্চিত আন্তঃদ্বীপ ফেরিতে উঠুন এবং জেটিতে পর্যাপ্ত সময় হাতে রাখুন। সমুদ্রের অবস্থা ও অপারেটরের যোগ্যতা যাচাই করে সৈকত বা অনুমোদিত জলক্রীড়া বেছে নিন।',
+        },
+        {
+          title: 'ফেরার যাত্রা অথবা ঐচ্ছিক শহীদ দ্বীপ',
+          description:
+            'নিশ্চিত ফেরির সময় অনুযায়ী অনুমোদিত স্থানীয় দর্শন করুন অথবা শ্রী বিজয়পুরমে ফিরুন। একই দিনে ফেরি থেকে বিমানে ওঠার জন্য খুব কম সময় রাখবেন না।',
+        },
+      ],
+      hi: [
+        {
+          title: 'उड़ान से श्री विजयपुरम (पोर्ट ब्लेयर) पहुँचें',
+          description:
+            'चुने हुए शहर से उड़ान लेकर पहुँचें और हवाई अड्डे से होटल तक पर्याप्त समय रखें। वर्तमान समय और प्रवेश व्यवस्था जाँचकर ही सेल्युलर जेल जाएँ।',
+        },
+        {
+          title: 'फेरी से स्वराज द्वीप जाएँ',
+          description:
+            'पहले से पुष्ट अंतर-द्वीपीय फेरी लें और जेटी पर पर्याप्त समय रखें। समुद्र की स्थिति और संचालक की विश्वसनीयता जाँचकर समुद्र तट या अनुमत जल गतिविधि चुनें।',
+        },
+        {
+          title: 'वापसी या वैकल्पिक शहीद द्वीप',
+          description:
+            'पुष्ट फेरी समय के अनुसार अनुमत स्थानीय भ्रमण करें या श्री विजयपुरम लौटें। उसी दिन फेरी और उड़ान के बीच बहुत कम समय न रखें।',
         },
       ],
     },
