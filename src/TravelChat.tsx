@@ -671,15 +671,8 @@ export default function TravelChat({
           <article className="travel-pdf-document" aria-hidden="true">
             <header className="travel-pdf-cover">
               <img
-                src={photoUrl(
-                  (destinationPdfPhotos[pdfTrip.destination.trim().toLowerCase()] ||
-                    fallbackPdfPhotos)[0].src,
-                  1800,
-                )}
-                alt={
-                  (destinationPdfPhotos[destination.trim().toLowerCase()] ||
-                    fallbackPdfPhotos)[0].alt
-                }
+                src={photoUrl(pdfPhotos[0].src, 1800)}
+                alt={pdfPhotos[0].alt}
                 loading="eager"
               />
               <div className="travel-pdf-cover-shade" />
