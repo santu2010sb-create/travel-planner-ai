@@ -89,6 +89,7 @@ const copy = {
       'Subject to final supplier confirmation, availability and written acceptance. This quotation is not a booking confirmation.',
     noAmount: 'Add at least one priced line to prepare a quotation.',
     clientRequired: 'Enter the client name before preparing a quotation.',
+    invalidValidity: 'Choose a quotation validity date that is today or later.',
     savedTitle: 'Recent local drafts',
     none: 'No drafts saved on this device yet.',
     sampleWarning:
@@ -138,6 +139,7 @@ const copy = {
       'সাপ্লায়ারের চূড়ান্ত সম্মতি, availability এবং লিখিত গ্রহণের উপর নির্ভরশীল। এটি বুকিং নিশ্চিতকরণ নয়।',
     noAmount: 'কোটেশন তৈরির জন্য অন্তত একটি খরচের অঙ্ক দিন।',
     clientRequired: 'কোটেশন তৈরির আগে গ্রাহকের নাম লিখুন।',
+    invalidValidity: 'কোটেশনের বৈধতার তারিখ আজ অথবা পরের কোনো দিন নির্বাচন করুন।',
     savedTitle: 'সাম্প্রতিক Local Draft',
     none: 'এই ডিভাইসে এখনও কোনো Draft সংরক্ষিত নেই।',
     sampleWarning:
@@ -187,6 +189,7 @@ const copy = {
       'अंतिम सप्लायर पुष्टि, उपलब्धता और लिखित स्वीकृति के अधीन। यह बुकिंग पुष्टि नहीं है।',
     noAmount: 'कोटेशन बनाने के लिए कम से कम एक मूल्य वाली मद जोड़ें।',
     clientRequired: 'कोटेशन तैयार करने से पहले ग्राहक का नाम दर्ज करें।',
+    invalidValidity: 'कोटेशन की वैधता के लिए आज या उसके बाद की तारीख चुनें।',
     savedTitle: 'हाल के स्थानीय ड्राफ्ट',
     none: 'इस डिवाइस पर अभी कोई ड्राफ्ट सेव नहीं है।',
     sampleWarning:
@@ -379,6 +382,10 @@ export default function AgentWorkspace({
       setNotice(t.clientRequired)
       return
     }
+    if (validUntil < today()) {
+      setNotice(t.invalidValidity)
+      return
+    }
     if (!total || !verified) {
       setNotice(!total ? t.noAmount : t.verified)
       return
@@ -399,6 +406,10 @@ export default function AgentWorkspace({
     }
     if (!clientPhone.replace(/\D/g, '')) {
       setNotice(t.phone)
+      return
+    }
+    if (validUntil < today()) {
+      setNotice(t.invalidValidity)
       return
     }
     if (!total || !verified) {
@@ -492,7 +503,7 @@ export default function AgentWorkspace({
               {routeSnapshot.origin} → {routeSnapshot.destination}
             </strong>
             <small>
-              {formattedDate} · {days} days · {travellers} travellers
+              {formattedDate} · {routeSnapshot.days} days · {routeSnapshot.travellers} travellers
             </small>
           </div>
           <div className="agent-lines-heading">
@@ -671,7 +682,7 @@ export default function AgentWorkspace({
           <small>{agencyPhone}</small>
           <h1>{t.printTitle}</h1>
           <p>
-            {origin} → {destination}
+            {routeSnapshot.origin} → {routeSnapshot.destination}
           </p>
         </header>
         <div className="agent-print-meta">
