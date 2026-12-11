@@ -164,6 +164,27 @@ test('includes destination-specific notes in the generated AI prompt', () => {
   assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
 })
 
+test('enforces Shree Jagannath Temple inside a numbered Puri itinerary day', () => {
+  const prompt = context.buildPrompt_({ ...validInput, destination: 'Puri' }, [])
+  assert.match(prompt, /MANDATORY PURI ITINERARY ANCHOR/)
+  assert.match(prompt, /specific numbered day/)
+  const corrected = context.ensureMandatoryDestinationAnchors_(
+    'Puri',
+    'Day 1: Arrive and relax. Day 2: Visit Puri Beach.',
+  )
+  assert.match(corrected, /Shree Jagannath Temple/)
+  assert.match(corrected, /first full sightseeing day/)
+  const alreadyPlanned = context.ensureMandatoryDestinationAnchors_(
+    'Puri',
+    'Day 2: Visit Shree Jagannath Temple precinct, subject to visitor rules.',
+  )
+  assert.equal(alreadyPlanned, 'Day 2: Visit Shree Jagannath Temple precinct, subject to visitor rules.')
+  assert.equal(
+    context.ensureMandatoryDestinationAnchors_('Digha', 'Day 1: Beach visit.'),
+    'Day 1: Beach visit.',
+  )
+})
+
 test('provides destination-specific planning guardrails for all remaining core destinations', () => {
   const kalimpong = context.getDestinationPlanningNotes_('কালিম্পং')
   assert.match(kalimpong, /KALIMPONG HILL-TOWN PLAN/)
