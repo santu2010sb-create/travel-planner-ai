@@ -235,3 +235,17 @@ test('builds the exact day-by-day calendar with weekdays', () => {
     ],
   )
 })
+
+
+test('provides destination-specific planning safeguards for the new India destinations', () => {
+  const shillong = context.getDestinationPlanningNotes_('শিলং')
+  assert.match(shillong, /Sohra|Cherrapunji/)
+  const varanasi = context.getDestinationPlanningNotes_('वाराणसी')
+  assert.match(varanasi, /Kashi Vishwanath/)
+  assert.match(varanasi, /official entry/)
+  const shimla = context.getDestinationPlanningNotes_('शिमला')
+  assert.match(shimla, /Kalka–Shimla railway/)
+  const manali = context.getDestinationPlanningNotes_('মানালি')
+  assert.match(manali, /Solang/)
+  assert.match(manali, /Do not guarantee snow/)
+})
