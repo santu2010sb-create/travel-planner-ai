@@ -405,7 +405,7 @@ export default function TravelChat({
   const latestPlan = [...messages]
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
-  // Keep the PDF tied to the exact trip inputs used for this AI response.
+  // Keep the PDF tied to the exact trip inputs used for this AI response,
   // even if the traveller edits the planner form afterwards.
   const pdfTrip = latestPlan?.tripSnapshot ?? {
     destination,
@@ -425,6 +425,10 @@ export default function TravelChat({
     style,
     costEstimate,
   }
+  const pdfPhotos =
+    destinationPdfPhotos[pdfTrip.destination.trim().toLowerCase()] ||
+    fallbackPdfPhotos
+  const pdfCostEstimate = pdfTrip.costEstimate
 
   async function downloadTripPdf() {
     const previousTitle = document.title
@@ -683,8 +687,8 @@ export default function TravelChat({
                 <span>TRAVEL PLANNER AI · PERSONAL JOURNEY GUIDE</span>
                 <h1>{pdfTrip.destination}</h1>
                 <p>
-                  {pdfTrip.origin} to {pdfTrip.destination} · {pdfTrip.days} days · {pdfTrip.travellers}{' '}
-                  travellers
+                  {pdfTrip.origin} to {pdfTrip.destination} · {pdfTrip.days} days ·{' '}
+                  {pdfTrip.travellers} travellers
                 </p>
               </div>
             </header>
@@ -754,24 +758,24 @@ export default function TravelChat({
                 locations, access and current conditions before visiting.
               </p>
             </section>
-            {pdfTrip.costEstimate && (
+            {pdfCostEstimate && (
               <section className="travel-pdf-budget">
                 <div className="travel-pdf-section-kicker">
                   BUDGET SNAPSHOT · INR
                 </div>
                 <h2>Estimated trip budget</h2>
                 <div className="travel-pdf-total">
-                  ₹{pdfTrip.costEstimate.total.low.toLocaleString('en-IN')} – ₹
-                  {pdfTrip.costEstimate.total.high.toLocaleString('en-IN')}
+                  ₹{pdfCostEstimate.total.low.toLocaleString('en-IN')} – ₹
+                  {pdfCostEstimate.total.high.toLocaleString('en-IN')}
                 </div>
                 <p>
-                  {pdfTrip.costEstimate.agencySample ||
-                  pdfTrip.costEstimate.rateStatus === 'PLACEHOLDER'
+                  {pdfCostEstimate.agencySample ||
+                  pdfCostEstimate.rateStatus === 'PLACEHOLDER'
                     ? 'Illustrative sample only — not a verified quotation.'
                     : 'Agency-provided estimate — confirm current rates before booking.'}
                 </p>
                 <div className="travel-pdf-cost-grid">
-                  {pdfTrip.costEstimate.lines.map((line) => (
+                  {pdfCostEstimate.lines.map((line) => (
                     <div key={line.key}>
                       <span>
                         {line.key
