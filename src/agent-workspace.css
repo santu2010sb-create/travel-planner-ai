@@ -688,3 +688,25 @@
     grid-column: auto;
   }
 }
+
+.enquiry-row {
+  grid-template-columns: minmax(0, 1fr) 150px 150px 36px;
+}
+@media (max-width: 760px) {
+  .enquiry-row {
+    grid-template-columns: minmax(0, 1fr) 120px 125px 32px;
+  }
+}
+@media (max-width: 420px) {
+  .enquiry-row {
+    grid-template-columns: minmax(0, 1fr) 34px;
+  }
+  .enquiry-row-followup {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .enquiry-row > label:not(.enquiry-row-followup) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
