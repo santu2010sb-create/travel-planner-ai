@@ -181,7 +181,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       alt: 'Mountain lake landscape',
       caption: 'Hill country views',
     },
-  ],,
+  ],
   gangtok: [
     { src: 'photo-1500530855697-b586d89ba3ee', alt: 'Sikkim Himalayan mountain scenery', caption: 'Sikkim mountain landscape' },
     { src: 'photo-1464822759023-fed622ff2c3b', alt: 'High Himalayan peaks', caption: 'Himalayan panoramas' },
