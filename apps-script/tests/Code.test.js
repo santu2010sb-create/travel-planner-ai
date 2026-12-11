@@ -49,9 +49,18 @@ test('accepts a complete valid trip payload', () => {
 })
 
 test('accepts the added India destinations and rejects destinations outside the India-first catalogue', () => {
-  assert.equal(context.validateInput({ ...validInput, destination: 'শিলং' }), null)
-  assert.equal(context.validateInput({ ...validInput, destination: 'वाराणसी' }), null)
-  assert.match(context.validateInput({ ...validInput, destination: 'Bangkok' }), /India destinations only/)
+  assert.equal(
+    context.validateInput({ ...validInput, destination: 'শিলং' }),
+    null,
+  )
+  assert.equal(
+    context.validateInput({ ...validInput, destination: 'वाराणसी' }),
+    null,
+  )
+  assert.match(
+    context.validateInput({ ...validInput, destination: 'Bangkok' }),
+    /India destinations only/,
+  )
 })
 
 test('rejects mismatched passenger totals', () => {
