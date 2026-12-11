@@ -35,6 +35,8 @@ jobs:
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node -e "const a = require('/tmp/npm-audit.json'); console.log('Dependency vulnerability summary:', a.metadata && a.metadata.vulnerabilities); console.log(Object.entries(a.vulnerabilities || {}).map(([name, item]) => ({ name, severity: item.severity, range: item.range, fixAvailable: item.fixAvailable })))"
+      - name: Diagnose Prettier formatting
+        run: npx prettier src/App.tsx src/TravelChat.tsx apps-script/tests/Code.test.js | diff -u /dev/null - || true
       - name: Format check
         run: npm run format:check
       - name: Unit tests
