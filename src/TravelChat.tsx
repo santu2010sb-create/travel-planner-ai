@@ -234,6 +234,26 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       caption: 'Himalayan scenery',
     },
   ],
+  shillong: [
+    { src: 'photo-1623059508780-5b9a9b1b5f6d', alt: 'Meghalaya green hill landscape', caption: 'Shillong and Meghalaya scenery' },
+    { src: 'photo-1470770841072-f978cf4d019e', alt: 'Green mountain landscape', caption: 'Hill country views' },
+    { src: 'photo-1500530855697-b586d89ba3ee', alt: 'River and green landscape', caption: 'Northeast nature inspiration' },
+  ],
+  varanasi: [
+    { src: 'photo-1561361513-2d000a50f0dc', alt: 'Varanasi riverfront architecture', caption: 'Ganga riverfront inspiration' },
+    { src: 'photo-1518005020951-eccb494ad742', alt: 'Historic Indian architecture', caption: 'Heritage architecture' },
+    { src: 'photo-1548013146-72479768bada', alt: 'Indian heritage monument', caption: 'Cultural heritage' },
+  ],
+  shimla: [
+    { src: 'photo-1597074866923-dc0589150358', alt: 'Shimla hill town landscape', caption: 'Himachal hill-town scenery' },
+    { src: 'photo-1519681393784-d120267933ba', alt: 'Snow-covered mountain peaks', caption: 'Mountain panoramas' },
+    { src: 'photo-1470770841072-f978cf4d019e', alt: 'Mountain lake landscape', caption: 'Himalayan views' },
+  ],
+  manali: [
+    { src: 'photo-1626621341517-bbf3d9990a23', alt: 'Manali mountain valley', caption: 'Kullu Valley scenery' },
+    { src: 'photo-1464822759023-fed622ff2c3b', alt: 'Himalayan mountain range', caption: 'High mountain landscape' },
+    { src: 'photo-1519681393784-d120267933ba', alt: 'Snow-capped mountain peaks', caption: 'Himalayan panoramas' },
+  ],
   andaman: [
     {
       src: 'photo-1500375592092-40eb2168fd21',
