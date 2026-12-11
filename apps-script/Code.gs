@@ -136,7 +136,21 @@ function canonicalDestinationForResearch_(destination) {
     'পুরি': 'Puri',
     'पुरी': 'Puri',
     'দার্জিলিং': 'Darjeeling',
-    'दार्जिलिंग': 'Darjeeling'
+    'दार्जिलिंग': 'Darjeeling',
+    'কালিম্পং': 'Kalimpong',
+    'कालिम्पोंग': 'Kalimpong',
+    'গ্যাংটক': 'Gangtok',
+    'গ্যাংটক / সিকিম': 'Gangtok',
+    'गंगटोक': 'Gangtok',
+    'गंगटोक / सिक्किम': 'Gangtok',
+    'সুন্দরবন': 'Sundarbans',
+    'सुंदरबन': 'Sundarbans',
+    'কাশ্মীর': 'Kashmir',
+    'कश्मीर': 'Kashmir',
+    'আন্দামান': 'Andaman',
+    'আন্দামান দ্বীপপুঞ্জ': 'Andaman',
+    'अंडमान': 'Andaman',
+    'अंडमान द्वीपसमूह': 'Andaman'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
@@ -165,6 +179,40 @@ function getDestinationPlanningNotes_(destination) {
       'DARJEELING HILL PLAN:',
       'Group Tiger Hill, Ghoom and Batasia Loop sensibly; weather, road congestion and seasonal opening can change plans. Do not guarantee Kanchenjunga views or toy-train availability.',
       'Check whether tea estates, ropeways, museums and railway services operate on the selected date before including them as confirmed activities.'
+    ].join(' '),
+    kalimpong: [
+      'KALIMPONG HILL-TOWN PLAN:',
+      'Keep Deolo Hill, Durpin Dara and town-centre attractions in a realistic sequence. Hill-road travel times vary; check road conditions, weather and local vehicle access.',
+      'Treat Lava, Loleygaon, Pedong and other outlying villages as separate excursions requiring substantial transfer time, not quick add-ons. Check monastery visitor etiquette and access.',
+      'Do not guarantee clear mountain views, nursery opening, ropeway operation or road access.'
+    ].join(' '),
+    gangtok: [
+      'GANGTOK / SIKKIM HIMALAYAN PLAN:',
+      'Keep the first day light for arrival and acclimatisation. Do not schedule a demanding high-altitude excursion immediately after arrival.',
+      'Tsomgo Lake, Nathula and other protected or high-altitude areas are conditional on permits, eligibility, weather, road status and official local instructions. Never guarantee permits or access.',
+      'Check current permit requirements for every traveller, vehicle rules, weather alerts and road closures. Keep a town-based alternative if an excursion is cancelled.',
+      'Do not invent permit fees, snow conditions, yak rides, attraction opening hours or live transport availability.'
+    ].join(' '),
+    sundarbans: [
+      'SUNDARBANS MANGROVE AND BOAT PLAN:',
+      'Treat the Sundarbans as a boat-and-tide-led nature itinerary. Use authorised routes, registered operators, permitted vessels and qualified local guides only.',
+      'Plan around tide tables, daylight, forest permissions, jetty transfers and weather. Do not promise tiger or other wildlife sightings.',
+      'Do not direct visitors to restricted forest areas, attempt unauthorised landings or approach wildlife. Follow forest department and boat safety instructions.',
+      'Never invent boat fares, permit fees, safari availability or exact wildlife encounter probabilities. Confirm the operator inclusions and route before payment.'
+    ].join(' '),
+    kashmir: [
+      'KASHMIR VALLEY FLEXIBLE BASE PLAN:',
+      'Use Srinagar as a practical base and group Dal Lake, Mughal gardens and old-city visits according to current access and local conditions.',
+      'Gulmarg and Pahalgam are separate excursions with significant transfer time; do not combine both in a single day. Check current road status, weather, local advisories and transport arrangements.',
+      'Keep a flexible alternative for snow, road closures or activity suspensions. Do not guarantee gondola tickets, snow, pony rides, shikara rates or attraction access.',
+      'Avoid making unsupported safety assurances. Ask travellers to review current official travel advisories before departure.'
+    ].join(' '),
+    andaman: [
+      'ANDAMAN ISLANDS FLIGHT AND FERRY PLAN:',
+      'Andaman is an air-and-sea itinerary from mainland India; do not calculate or suggest an all-road journey from Kolkata. Plan flights to Sri Vijaya Puram (Port Blair) and inter-island ferries separately.',
+      'Swaraj Dweep (Havelock) and Shaheed Dweep (Neil) require confirmed ferry transfers. Allow generous jetty buffers and never promise same-day flight connections after an inter-island ferry.',
+      'Ferry schedules, sea conditions, permitted water activities, beach access and weather can change. Confirm operator credentials, safety equipment and cancellation terms.',
+      'Respect Indigenous communities and restricted tribal reserve areas; never recommend unauthorised entry, contact or photography. Do not invent flight fares, ferry fares, permits or live availability.'
     ].join(' ')
   };
   return notes[canonical] || 'No destination-specific curated planning notes are available. Use retrieved sources where available, clearly label unverified details and do not invent prices, opening hours or availability.';
