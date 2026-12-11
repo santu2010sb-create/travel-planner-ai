@@ -390,6 +390,28 @@ const copy = {
 
 const places = [
   {
+    name: 'Kalimpong',
+    country: 'West Bengal, India',
+    image: 'photo-1519681393784-d120267933ba',
+    icon: Mountain,
+    tag: 'Eastern Himalaya',
+  },
+  {
+    name: 'Sundarbans',
+    country: 'West Bengal, India',
+    image: 'photo-1516026672322-bc52d61a55d5',
+    icon: Palmtree,
+    tag: 'Mangrove delta',
+  },
+  {
+    name: 'Kashmir',
+    country: 'India',
+    image: 'photo-1595815771614-ade9d652a65d',
+    icon: Mountain,
+    tag: 'Valley landscapes',
+  },
+
+  {
     name: 'Digha',
     country: 'West Bengal, India',
     image: 'photo-1500375592092-40eb2168fd21',
