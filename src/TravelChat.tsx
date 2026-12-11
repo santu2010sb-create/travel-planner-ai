@@ -405,7 +405,7 @@ export default function TravelChat({
   const latestPlan = [...messages]
     .reverse()
     .find((item) => item.role === 'assistant' && item.content !== t.welcome)
-  // Keep the PDF tied to the exact trip inputs used for this AI response,
+  // Keep the PDF tied to the exact trip inputs used for this AI response.
   // even if the traveller edits the planner form afterwards.
   const pdfTrip = latestPlan?.tripSnapshot ?? {
     destination,
