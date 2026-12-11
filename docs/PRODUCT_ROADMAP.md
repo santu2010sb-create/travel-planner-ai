@@ -54,7 +54,7 @@ The interface should remain simple for a first-time traveller while exposing pro
 
 ### C. Agent operations — next frontend increments
 
-- Enquiry pipeline: New → Contacted → Requirements captured → Quotation sent → Follow-up → Confirmed / Lost.
+- Enquiry pipeline: New → Contacted → Requirements captured → Quotation sent → Follow-up → Confirmed / Lost. The local frontend board now includes next follow-up dates, due-count visibility, search, stage filtering and CSV export with spreadsheet-formula protection.
 - Customer and traveller profile with consent-aware contact details.
 - Trip file: itinerary versions, quotation versions, supplier confirmations, payment milestones and service notes.
 - Reusable package templates and agency-branded proposal layouts.
