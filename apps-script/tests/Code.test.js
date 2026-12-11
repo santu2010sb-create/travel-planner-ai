@@ -263,3 +263,4 @@ test('provides destination-specific planning safeguards for the new India destin
   assert.match(manali, /Solang/)
   assert.match(manali, /Do not guarantee snow/)
 })
+
