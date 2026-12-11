@@ -181,6 +181,26 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       alt: 'Mountain lake landscape',
       caption: 'Hill country views',
     },
+  ],,
+  gangtok: [
+    { src: 'photo-1500530855697-b586d89ba3ee', alt: 'Sikkim Himalayan mountain scenery', caption: 'Sikkim mountain landscape' },
+    { src: 'photo-1464822759023-fed622ff2c3b', alt: 'High Himalayan peaks', caption: 'Himalayan panoramas' },
+    { src: 'photo-1519681393784-d120267933ba', alt: 'Snow-capped mountain peaks', caption: 'Mountain views' },
+  ],
+  sundarbans: [
+    { src: 'photo-1516026672322-bc52d61a55d5', alt: 'Mangrove forest landscape', caption: 'Mangrove forest inspiration' },
+    { src: 'photo-1473448912268-2022ce9509d8', alt: 'Dense green forest', caption: 'Forest waterways' },
+    { src: 'photo-1500530855697-b586d89ba3ee', alt: 'River landscape', caption: 'Delta scenery' },
+  ],
+  kashmir: [
+    { src: 'photo-1595815771614-ade9d652a65d', alt: 'Kashmir valley and lake scenery', caption: 'Kashmir Valley' },
+    { src: 'photo-1470770841072-f978cf4d019e', alt: 'Mountain lake landscape', caption: 'Alpine lake views' },
+    { src: 'photo-1464822759023-fed622ff2c3b', alt: 'Mountain range', caption: 'Himalayan scenery' },
+  ],
+  andaman: [
+    { src: 'photo-1500375592092-40eb2168fd21', alt: 'Tropical island beach', caption: 'Island coastline' },
+    { src: 'photo-1507525428034-b723cf961d3e', alt: 'Turquoise sea and sandy beach', caption: 'Bay of Bengal beach' },
+    { src: 'photo-1518837695005-2083093ee35b', alt: 'Ocean waves', caption: 'Island seascape' },
   ],
 }
 
