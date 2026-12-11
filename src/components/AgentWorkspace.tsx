@@ -503,7 +503,8 @@ export default function AgentWorkspace({
               {routeSnapshot.origin} → {routeSnapshot.destination}
             </strong>
             <small>
-              {formattedDate} · {routeSnapshot.days} days · {routeSnapshot.travellers} travellers
+              {formattedDate} · {routeSnapshot.days} days ·{' '}
+              {routeSnapshot.travellers} travellers
             </small>
           </div>
           <div className="agent-lines-heading">
