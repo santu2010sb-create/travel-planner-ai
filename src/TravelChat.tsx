@@ -687,6 +687,22 @@ export default function TravelChat({
                     : 'Private car from origin'}
                 </strong>
               </div>
+              <div>
+                <small>TRIP BUDGET</small>
+                <strong>₹{pdfTrip.budget.toLocaleString('en-IN')}</strong>
+              </div>
+              <div>
+                <small>HOTEL CATEGORY</small>
+                <strong>{pdfTrip.hotelCategory}</strong>
+              </div>
+              <div>
+                <small>SEASON</small>
+                <strong>{pdfTrip.season}</strong>
+              </div>
+              <div>
+                <small>LOCAL / HIRED VEHICLE</small>
+                <strong>{pdfTrip.vehicle}</strong>
+              </div>
             </section>
             <section className="travel-pdf-gallery">
               <div className="travel-pdf-section-kicker">
