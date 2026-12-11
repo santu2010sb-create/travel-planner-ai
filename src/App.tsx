@@ -2007,14 +2007,17 @@ function App() {
                 {costEstimate.daysTooFewForRoute && (
                   <p className="cost-estimate-warning">{ct.tooFew}</p>
                 )}
-                <p className="cost-estimate-budget">
-                  {costEstimate.budgetStatus === 'over'
-                    ? ct.budgetOver
-                    : costEstimate.budgetStatus === 'tight'
-                      ? ct.budgetTight
-                      : ct.budgetWithin}{' '}
-                  {ct.notQuote}
-                </p>
+                {costEstimate.rateStatus === 'AGENCY' &&
+                  !costEstimate.agencySample && (
+                    <p className="cost-estimate-budget">
+                      {costEstimate.budgetStatus === 'over'
+                        ? ct.budgetOver
+                        : costEstimate.budgetStatus === 'tight'
+                          ? ct.budgetTight
+                          : ct.budgetWithin}{' '}
+                      {ct.notQuote}
+                    </p>
+                  )}
               </>
             ) : (
               <p className="cost-estimate-warning">
