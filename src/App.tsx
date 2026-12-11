@@ -1960,7 +1960,9 @@ function App() {
                     <div className="cost-estimate-lines">
                       {costEstimate.lines.map((line) => (
                         <div key={line.key}>
-                          <span>{ct[line.key as keyof typeof ct] ?? line.key}</span>
+                          <span>
+                            {ct[line.key as keyof typeof ct] ?? line.key}
+                          </span>
                           <b>{formatINRRange(line.amount)}</b>
                         </div>
                       ))}
@@ -1996,8 +1998,8 @@ function App() {
                   {costEstimate.rateStatus === 'AGENCY' &&
                     !costEstimate.agencySample && (
                       <span>
-                        {ct.perPerson}: {formatINRRange(costEstimate.perPerson)} ·{' '}
-                        {ct.perDay}: {formatINRRange(costEstimate.perDay)}
+                        {ct.perPerson}: {formatINRRange(costEstimate.perPerson)}{' '}
+                        · {ct.perDay}: {formatINRRange(costEstimate.perDay)}
                       </span>
                     )}
                 </div>
