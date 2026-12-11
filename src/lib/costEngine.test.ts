@@ -45,12 +45,21 @@ describe('city validation', () => {
 
   it('normalizes all eight core destinations in English, Bengali and Hindi', () => {
     const aliases: [string, string][] = [
-      ['Gangtok', 'gangtok'], ['গ্যাংটক', 'gangtok'], ['गंगटोक', 'gangtok'],
-      ['Sundarbans', 'sundarbans'], ['সুন্দরবন', 'sundarbans'], ['सुंदरबन', 'sundarbans'],
-      ['Kashmir', 'kashmir'], ['কাশ্মীর', 'kashmir'], ['कश्मीर', 'kashmir'],
-      ['Andaman', 'andaman'], ['আন্দামান', 'andaman'], ['अंडमान', 'andaman'],
+      ['Gangtok', 'gangtok'],
+      ['গ্যাংটক', 'gangtok'],
+      ['गंगटोक', 'gangtok'],
+      ['Sundarbans', 'sundarbans'],
+      ['সুন্দরবন', 'sundarbans'],
+      ['सुंदरबन', 'sundarbans'],
+      ['Kashmir', 'kashmir'],
+      ['কাশ্মীর', 'kashmir'],
+      ['कश्मीर', 'kashmir'],
+      ['Andaman', 'andaman'],
+      ['আন্দামান', 'andaman'],
+      ['अंडमान', 'andaman'],
     ]
-    for (const [label, expected] of aliases) expect(normalizeDestination(label)).toBe(expected)
+    for (const [label, expected] of aliases)
+      expect(normalizeDestination(label)).toBe(expected)
   })
 
   it('returns destination-not-found separately', () => {

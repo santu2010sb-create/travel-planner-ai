@@ -120,8 +120,14 @@ test('normalizes Bengali and Hindi destination names before travel research', ()
     'Darjeeling',
   )
   assert.equal(context.canonicalDestinationForResearch_('কালিম্পং'), 'Kalimpong')
-  assert.equal(context.canonicalDestinationForResearch_('कालिम्पोंग'), 'Kalimpong')
-  assert.equal(context.canonicalDestinationForResearch_('গ্যাংটক / সিকিম'), 'Gangtok')
+  assert.equal(
+    context.canonicalDestinationForResearch_('कालिम्पोंग'),
+    'Kalimpong',
+  )
+  assert.equal(
+    context.canonicalDestinationForResearch_('গ্যাংটক / সিকিম'),
+    'Gangtok',
+  )
   assert.equal(context.canonicalDestinationForResearch_('गंगटोक'), 'Gangtok')
   assert.equal(context.canonicalDestinationForResearch_('সুন্দরবন'), 'Sundarbans')
   assert.equal(context.canonicalDestinationForResearch_('सुंदरबन'), 'Sundarbans')
@@ -157,7 +163,6 @@ test('includes destination-specific notes in the generated AI prompt', () => {
   assert.match(dighaPrompt, /DIGHA \/ DIGHA COASTAL PLAN/)
   assert.match(puriPrompt, /PURI \/ ODISHA COASTAL & HERITAGE PLAN/)
 })
-
 
 test('provides destination-specific planning guardrails for all remaining core destinations', () => {
   const kalimpong = context.getDestinationPlanningNotes_('কালিম্পং')
