@@ -789,9 +789,9 @@ export default function TravelChat({
                     <h2>Quotation not available</h2>
                     <p>
                       No verified agency rate card is connected for this
-                      destination and trip selection. Sample market figures
-                      are intentionally hidden and must not be used as a
-                      customer quotation.
+                      destination and trip selection. Sample market figures are
+                      intentionally hidden and must not be used as a customer
+                      quotation.
                     </p>
                     <p>
                       Request current vehicle, hotel, intercity transport,
