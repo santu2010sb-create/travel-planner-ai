@@ -392,21 +392,21 @@ const places = [
   {
     name: 'Kalimpong',
     country: 'West Bengal, India',
-    image: 'photo-1519681393784-d120267933ba',
+    image: 'https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2023/06/Deolo-Hill-Kalimpong-West-Bengal.jpg?resize=1024%2C620&ssl=1',
     icon: Mountain,
     tag: 'Eastern Himalaya',
   },
   {
     name: 'Sundarbans',
     country: 'West Bengal, India',
-    image: 'photo-1516026672322-bc52d61a55d5',
+    image: 'https://www.holidify.com/images/cmsuploads/compressed/Beauty_of_sundarban_04_20220509173753.jpg',
     icon: Palmtree,
     tag: 'Mangrove delta',
   },
   {
     name: 'Kashmir',
     country: 'India',
-    image: 'photo-1595815771614-ade9d652a65d',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Houseboat-_Dal_Lake%2C_srinagar_Kashmir.JPG/1280px-Houseboat-_Dal_Lake%2C_srinagar_Kashmir.JPG',
     icon: Mountain,
     tag: 'Valley landscapes',
   },
@@ -414,63 +414,63 @@ const places = [
   {
     name: 'Digha',
     country: 'West Bengal, India',
-    image: 'photo-1500375592092-40eb2168fd21',
+    image: 'https://holaciti.com/assets/place/1764436602place.webp',
     icon: Palmtree,
     tag: 'Bengal beach escape',
   },
   {
     name: 'Puri',
     country: 'Odisha, India',
-    image: 'photo-1507525428034-b723cf961d3e',
+    image: 'https://indiatourism.travel/wp-content/uploads/2025/02/puri-attractions.webp',
     icon: Palmtree,
     tag: 'Pilgrimage & coastline',
   },
   {
     name: 'Darjeeling',
     country: 'West Bengal, India',
-    image: 'photo-1544735716-392fe2489ffa',
+    image: 'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
     icon: Mountain,
     tag: 'Mountain escape',
   },
   {
     name: 'Shimla',
     country: 'Himachal Pradesh, India',
-    image: 'photo-1597074866923-dc0589150358',
+    image: 'https://cdn.kimkim.com/files/a/images/6ea2f6e9d12cc55eba916ead3bb19ad2b6cf771d/big-0200652ce3cdf11819464f9cfd7aefc4.jpg',
     icon: Mountain,
     tag: 'Hill station',
   },
   {
     name: 'Manali',
     country: 'Himachal Pradesh, India',
-    image: 'photo-1626621341517-bbf3d9990a23',
+    image: 'https://instahimachal.com/wp-content/uploads/2022/05/view-of-the-seven-sisters-Peak-Mountains-Solang-Valley-Manali-2048x1152.jpeg',
     icon: Mountain,
     tag: 'Mountain adventure',
   },
   {
     name: 'Gangtok',
     country: 'Sikkim, India',
-    image: 'photo-1605649487212-47bdab064df7',
+    image: 'https://www.felixferiatravel.com/images/1758004487Gangtok.jpeg',
     icon: Mountain,
     tag: 'Himalayan views',
   },
   {
     name: 'Shillong',
     country: 'Meghalaya, India',
-    image: 'photo-1623059508780-5b9a9b1b5f6d',
+    image: 'https://s7ap1.scene7.com/is/image/incredibleindia/umium-lake-shillong-tri-hero?qlt=82&ts=1727165717882&wid=800',
     icon: Mountain,
     tag: 'Green escapes',
   },
   {
     name: 'Varanasi',
     country: 'Uttar Pradesh, India',
-    image: 'photo-1561361513-2d000a50f0dc',
+    image: 'https://cdn.audleytravel.com/1050/750/79/209236-the-ghats-varanasi.jpg',
     icon: Compass,
     tag: 'Spiritual heritage',
   },
   {
     name: 'Andaman Islands',
     country: 'India',
-    image: 'photo-1582972236019-ea9f7c0a5e72',
+    image: 'https://taj-exotica-resort-spa-andamans-havelock-island.o-hotel.in/data/Photos/OriginalPhoto/15570/1557098/1557098401/Taj-Exotica-Resort-Spa-Andamans-Radhanagar-beach-Beach.JPEG',
     icon: Palmtree,
     tag: 'Island escape',
   },
@@ -704,7 +704,7 @@ type DestinationSamplePlan = {
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   Digha: {
-    image: 'photo-1500375592092-40eb2168fd21',
+    image: 'https://holaciti.com/assets/place/1764436602place.webp',
     alt: 'Digha coastline and Bay of Bengal',
     caption: 'Digha coast, West Bengal',
     days: {
@@ -762,7 +762,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Puri: {
-    image: 'photo-1507525428034-b723cf961d3e',
+    image: 'https://indiatourism.travel/wp-content/uploads/2025/02/puri-attractions.webp',
     alt: 'Puri coastline and Bay of Bengal',
     caption: 'Puri coast, Odisha',
     days: {
@@ -820,7 +820,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Kalimpong: {
-    image: 'photo-1519681393784-d120267933ba',
+    image: 'https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2023/06/Deolo-Hill-Kalimpong-West-Bengal.jpg?resize=1024%2C620&ssl=1',
     alt: 'Eastern Himalayan mountain landscape near Kalimpong',
     caption: 'Kalimpong hills, West Bengal',
     days: {
@@ -878,7 +878,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Darjeeling: {
-    image: 'photo-1544735716-392fe2489ffa',
+    image: 'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
     alt: 'Darjeeling Himalayan mountain landscape',
     caption: 'Darjeeling Himalayas, West Bengal',
     days: {
@@ -994,7 +994,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Sundarbans: {
-    image: 'photo-1516026672322-bc52d61a55d5',
+    image: 'https://www.holidify.com/images/cmsuploads/compressed/Beauty_of_sundarban_04_20220509173753.jpg',
     alt: 'Mangrove forest and tidal waterway',
     caption: 'Indian Sundarbans mangrove landscape, West Bengal',
     days: {
@@ -1052,7 +1052,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Kashmir: {
-    image: 'photo-1595815771614-ade9d652a65d',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Houseboat-_Dal_Lake%2C_srinagar_Kashmir.JPG/1280px-Houseboat-_Dal_Lake%2C_srinagar_Kashmir.JPG',
     alt: 'Kashmir valley and mountain lake landscape',
     caption: 'Kashmir Valley, Jammu and Kashmir',
     days: {
@@ -1110,7 +1110,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Andaman: {
-    image: 'photo-1500375592092-40eb2168fd21',
+    image: 'https://holaciti.com/assets/place/1764436602place.webp',
     alt: 'Tropical Andaman island beach and turquoise sea',
     caption: 'Andaman Islands, Bay of Bengal',
     days: {
@@ -1168,7 +1168,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Shillong: {
-    image: 'photo-1623059508780-5b9a9b1b5f6d',
+    image: 'https://s7ap1.scene7.com/is/image/incredibleindia/umium-lake-shillong-tri-hero?qlt=82&ts=1727165717882&wid=800',
     alt: 'Shillong green hill scenery',
     caption: 'Shillong, Meghalaya',
     days: {
@@ -1226,7 +1226,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Varanasi: {
-    image: 'photo-1561361513-2d000a50f0dc',
+    image: 'https://cdn.audleytravel.com/1050/750/79/209236-the-ghats-varanasi.jpg',
     alt: 'Varanasi ghats',
     caption: 'Varanasi, Uttar Pradesh',
     days: {
@@ -1284,7 +1284,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Shimla: {
-    image: 'photo-1597074866923-dc0589150358',
+    image: 'https://cdn.kimkim.com/files/a/images/6ea2f6e9d12cc55eba916ead3bb19ad2b6cf771d/big-0200652ce3cdf11819464f9cfd7aefc4.jpg',
     alt: 'Shimla hill town',
     caption: 'Shimla, Himachal Pradesh',
     days: {
@@ -1340,7 +1340,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Manali: {
-    image: 'photo-1626621341517-bbf3d9990a23',
+    image: 'https://instahimachal.com/wp-content/uploads/2022/05/view-of-the-seven-sisters-Peak-Mountains-Solang-Valley-Manali-2048x1152.jpeg',
     alt: 'Manali mountain valley',
     caption: 'Manali, Himachal Pradesh',
     days: {
@@ -1654,7 +1654,7 @@ function App() {
   const destinationAgencies = getAgenciesServingDestination(trip.destination)
   const canonicalDestination = canonicalDestinationName(trip.destination)
   const samplePlan = destinationSamplePlans[canonicalDestination] || {
-    image: 'photo-1544735716-392fe2489ffa',
+    image: 'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
     alt: 'Himalayan mountain landscape',
     caption: 'The Himalayas, India',
     days: {
@@ -2258,7 +2258,7 @@ function App() {
                   }}
                 >
                   <img
-                    src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=900&q=85`}
+                    src={place.image.startsWith("http") ? place.image : `https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=900&q=85`}
                     alt={`${place.name} travel destination`}
                   />
                   <span className="destination-overlay" />
@@ -2429,7 +2429,7 @@ function App() {
         <section className="sample-section section-wrap">
           <div className="sample-image">
             <img
-              src={`https://images.unsplash.com/${samplePlan.image}?auto=format&fit=crop&w=1100&q=85`}
+              src={samplePlan.image.startsWith("http") ? samplePlan.image : `https://images.unsplash.com/${samplePlan.image}?auto=format&fit=crop&w=1100&q=85`}
               alt={samplePlan.alt}
             />
             <span className="image-caption">
