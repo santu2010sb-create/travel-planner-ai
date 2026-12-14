@@ -88,3 +88,11 @@ See [Product and Delivery Roadmap](docs/PRODUCT_ROADMAP.md) for the traveller/ag
 ## Security
 
 Never put provider secrets in frontend code or commit them to this repository. The current Google Apps Script backend reads `GEMINI_API_KEY` and optional `GEMINI_MODEL` from Script Properties. It is a public prototype endpoint with a global daily request cap, not a user-authenticated production API. Review the deployment guide before exposing it to significant traffic.
+
+## Destination photo assets
+
+- Destination cards and sample itineraries use destination-specific image URLs defined in `src/App.tsx`.
+- The frontend accepts either a full HTTPS image URL or a legacy Unsplash photo ID.
+- External image hosts may change availability or block hotlinking; verify all twelve destination cards and sample itinerary images after each Pages deployment.
+- Before commercial promotion, record each image's original source, licence or permission, attribution requirements and verification date. A working URL alone does not establish reuse rights.
+- Keep each destination's card image and sample itinerary image aligned; do not reuse a different destination's photo as a fallback.
