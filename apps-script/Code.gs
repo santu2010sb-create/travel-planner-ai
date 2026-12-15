@@ -31,7 +31,7 @@ function doPost(e) {
     const research = getDestinationResearch_(input.destination);
     const prompt = buildPrompt_(input, research);
     const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-    const response = UrlFetchApp.fetch(endpoint, {
+    const response = fetchGeminiWithRetry_(endpoint, {
       method: 'post',
       contentType: 'application/json',
       headers: { 'x-goog-api-key': key },
@@ -80,6 +80,28 @@ function doPost(e) {
     }
     return jsonOutput({ error: 'server-error', message: 'The travel service could not complete this request. Please try again.' });
   }
+}
+
+
+/**
+ * Retries only transient Gemini overload/rate-limit responses.
+ * Three total attempts with short exponential delays; no model/key changes.
+ */
+function fetchGeminiWithRetry_(endpoint, options) {
+  var retryableStatuses = [429, 500, 502, 503, 504];
+  var delaysMs = [1000, 2000];
+  var response = null;
+
+  for (var attempt = 0; attempt < 3; attempt++) {
+    response = UrlFetchApp.fetch(endpoint, options);
+    var status = response.getResponseCode();
+    if (retryableStatuses.indexOf(status) === -1 || attempt === 2) {
+      return response;
+    }
+    Utilities.sleep(delaysMs[attempt]);
+  }
+
+  return response;
 }
 
 function validateInput(value) {
