@@ -343,8 +343,12 @@ function photoUrl(photoId: string, width: number) {
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
 }
 
-
-type TravelResourceLink = { category: string; title: string; url: string; note: string }
+type TravelResourceLink = {
+  category: string
+  title: string
+  url: string
+  note: string
+}
 
 function getTravelResourceLinks(destination: string): TravelResourceLink[] {
   const place = encodeURIComponent(destination.trim())
@@ -432,7 +436,8 @@ const labels = {
     researching: 'Researching your trip…',
     sources: 'Research sources',
     travelLinks: 'Useful booking & local contact links',
-    linkDisclaimer: 'These are search and booking portals, not verified endorsements. Confirm operator identity, current rates, availability and terms before paying.',
+    linkDisclaimer:
+      'These are search and booking portals, not verified endorsements. Confirm operator identity, current rates, availability and terms before paying.',
     online: 'TRAVEL INTELLIGENCE',
     quick: [
       'Plan a 3-day trip',
@@ -458,7 +463,8 @@ const labels = {
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
     travelLinks: 'প্রয়োজনীয় বুকিং ও স্থানীয় যোগাযোগের লিংক',
-    linkDisclaimer: 'এগুলি অনুসন্ধান ও বুকিং পোর্টাল—যাচাইকৃত সুপারিশ নয়। টাকা দেওয়ার আগে অপারেটরের পরিচয়, বর্তমান ভাড়া, উপলভ্যতা ও শর্ত যাচাই করুন।',
+    linkDisclaimer:
+      'এগুলি অনুসন্ধান ও বুকিং পোর্টাল—যাচাইকৃত সুপারিশ নয়। টাকা দেওয়ার আগে অপারেটরের পরিচয়, বর্তমান ভাড়া, উপলভ্যতা ও শর্ত যাচাই করুন।',
     online: 'ভ্রমণ সহায়ক',
     quick: [
       '৩ দিনের ভ্রমণ পরিকল্পনা',
@@ -482,7 +488,8 @@ const labels = {
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
     travelLinks: 'बुकिंग और स्थानीय संपर्क लिंक',
-    linkDisclaimer: 'ये खोज और बुकिंग पोर्टल हैं, सत्यापित समर्थन नहीं। भुगतान से पहले ऑपरेटर, वर्तमान किराया, उपलब्धता और शर्तें जाँचें।',
+    linkDisclaimer:
+      'ये खोज और बुकिंग पोर्टल हैं, सत्यापित समर्थन नहीं। भुगतान से पहले ऑपरेटर, वर्तमान किराया, उपलब्धता और शर्तें जाँचें।',
     online: 'यात्रा सहायक',
     quick: ['3 दिन की यात्रा योजना', 'स्थानीय भोजन', 'परिवार के लिए अच्छी जगहें'],
     character: 'अक्षर',
@@ -750,15 +757,20 @@ export default function TravelChat({
               {item.role === 'assistant' && item.tripSnapshot && (
                 <div className="travel-chat-resource-links">
                   <b>{t.travelLinks}</b>
-                  {getTravelResourceLinks(item.tripSnapshot.destination).map((link) => (
-                    <div className="travel-chat-resource-item" key={link.title}>
-                      <span>{link.category}</span>
-                      <a href={link.url} target="_blank" rel="noreferrer">
-                        {link.title} ↗
-                      </a>
-                      <small>{link.note}</small>
-                    </div>
-                  ))}
+                  {getTravelResourceLinks(item.tripSnapshot.destination).map(
+                    (link) => (
+                      <div
+                        className="travel-chat-resource-item"
+                        key={link.title}
+                      >
+                        <span>{link.category}</span>
+                        <a href={link.url} target="_blank" rel="noreferrer">
+                          {link.title} ↗
+                        </a>
+                        <small>{link.note}</small>
+                      </div>
+                    ),
+                  )}
                   <p>{t.linkDisclaimer}</p>
                 </div>
               )}

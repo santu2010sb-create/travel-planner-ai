@@ -710,7 +710,6 @@
   }
 }
 
-
 /* Destination-specific hotel, transport and local sightseeing resource links */
 .travel-chat-resource-links {
   display: grid;
@@ -736,7 +735,7 @@
   color: #927447;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 .travel-chat-resource-item a {
