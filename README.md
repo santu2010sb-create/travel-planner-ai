@@ -100,3 +100,6 @@ Never put provider secrets in frontend code or commit them to this repository. T
 ## Recent image update
 
 - The Andaman sample itinerary now uses a dedicated Radhanagar Beach image from Wikimedia Commons. The file is listed under CC BY-SA 4.0; preserve attribution and comply with the licence before reuse.
+
+## Deployment note
+- Latest Andaman itinerary image update is merged; GitHub Actions applies Prettier formatting before the Pages build. Verify the live sample itinerary image after deployment.
