@@ -217,6 +217,12 @@ export function normalizeDestination(value: string): string | undefined {
     gangtoksikkim: 'gangtok',
     andamanislands: 'andaman',
     sundarban: 'sundarbans',
+    shantiniketan: 'shantiniketan-bolpur',
+    bolpur: 'shantiniketan-bolpur',
+    mayapur: 'mayapur-nabadwip',
+    nabadwip: 'mayapur-nabadwip',
+    dooars: 'dooars-lataguri',
+    lataguri: 'dooars-lataguri',
   }
   const normalized = aliases[key] ?? key
 
