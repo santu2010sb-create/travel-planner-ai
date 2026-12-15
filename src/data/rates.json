@@ -3,7 +3,7 @@
     "status": "PLACEHOLDER",
     "currency": "INR",
     "lastUpdated": "2026-12-06",
-    "notice": "All numeric values including route distances are editable PLACEHOLDER assumptions, not verified fares, road distances or market rates. Replace and verify before customer quotations.",
+    "notice": "All numeric values including route distances are editable PLACEHOLDER assumptions, not verified fares, road distances or market rates. Replace and verify before customer quotations. New West Bengal destination route and rate fields are zeroed until researched; do not interpret zero as free travel.",
     "childPolicy": {
       "childUnderAge": 5,
       "foodShare": 0.5,
@@ -727,6 +727,318 @@
           "roundTripToll": {
             "low": 800,
             "high": 2200
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "shantiniketan-bolpur": {
+      "label": "Shantiniketan / Bolpur",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 900,
+          "high": 1700
+        },
+        "standard": {
+          "low": 1700,
+          "high": 3200
+        },
+        "premium": {
+          "low": 3500,
+          "high": 6500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 500,
+        "high": 1500
+      },
+      "activitiesPerPerson": {
+        "low": 150,
+        "high": 500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 350
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "bishnupur": {
+      "label": "Bishnupur",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 900,
+          "high": 1700
+        },
+        "standard": {
+          "low": 1700,
+          "high": 3200
+        },
+        "premium": {
+          "low": 3500,
+          "high": 6500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 500,
+        "high": 1500
+      },
+      "activitiesPerPerson": {
+        "low": 150,
+        "high": 500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 350
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "dooars-lataguri": {
+      "label": "Dooars (Lataguri)",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1000,
+          "high": 1900
+        },
+        "standard": {
+          "low": 1900,
+          "high": 3500
+        },
+        "premium": {
+          "low": 4000,
+          "high": 7500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 1000,
+        "high": 2600
+      },
+      "activitiesPerPerson": {
+        "low": 250,
+        "high": 800
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 150,
+        "high": 500
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "murshidabad": {
+      "label": "Murshidabad",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 900,
+          "high": 1700
+        },
+        "standard": {
+          "low": 1700,
+          "high": 3200
+        },
+        "premium": {
+          "low": 3500,
+          "high": 6500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 500,
+        "high": 1500
+      },
+      "activitiesPerPerson": {
+        "low": 150,
+        "high": 500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 350
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "mayapur-nabadwip": {
+      "label": "Mayapur / Nabadwip",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 900,
+          "high": 1700
+        },
+        "standard": {
+          "low": 1700,
+          "high": 3200
+        },
+        "premium": {
+          "low": 3500,
+          "high": 6500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 500,
+        "high": 1500
+      },
+      "activitiesPerPerson": {
+        "low": 150,
+        "high": 500
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 100,
+        "high": 350
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "cooch-behar": {
+      "label": "Cooch Behar",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 1000,
+          "high": 1900
+        },
+        "standard": {
+          "low": 1900,
+          "high": 3500
+        },
+        "premium": {
+          "low": 4000,
+          "high": 7500
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 300,
+        "high": 650
+      },
+      "intercityPerPerson": {
+        "low": 1000,
+        "high": 2600
+      },
+      "activitiesPerPerson": {
+        "low": 250,
+        "high": 800
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 200
+      },
+      "tollParkingPerDay": {
+        "low": 150,
+        "high": 500
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
           },
           "carHireRouteApplicable": true
         }
