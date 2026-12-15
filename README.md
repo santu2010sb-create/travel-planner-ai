@@ -96,3 +96,6 @@ Never put provider secrets in frontend code or commit them to this repository. T
 - External image hosts may change availability or block hotlinking; verify all twelve destination cards and sample itinerary images after each Pages deployment.
 - Before commercial promotion, record each image's original source, licence or permission, attribution requirements and verification date. A working URL alone does not establish reuse rights.
 - Keep each destination's card image and sample itinerary image aligned; do not reuse a different destination's photo as a fallback.
+
+## Recent image update
+- The Andaman sample itinerary now uses a dedicated Radhanagar Beach image from Wikimedia Commons. The file is listed under CC BY-SA 4.0; preserve attribution and comply with the licence before reuse.
