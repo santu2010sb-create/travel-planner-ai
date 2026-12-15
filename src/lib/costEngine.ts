@@ -210,6 +210,21 @@ export function normalizeDestination(value: string): string | undefined {
     'আন্দামান দ্বীপপুঞ্জ': 'andaman',
     अंडमान: 'andaman',
     'अंडमान द्वीपसमूह': 'andaman',
+    শান্তিনিকেতন: 'shantiniketan',
+    বোলপুর: 'bolpur',
+    বিষ্ণুপুর: 'bishnupur',
+    बिष्णुपुर: 'bishnupur',
+    ডুয়ার্স: 'dooars',
+    লাটাগুড়ি: 'lataguri',
+    डुआर्स: 'dooars',
+    মুর্শিদাবাদ: 'murshidabad',
+    मुर्शिदाबाद: 'murshidabad',
+    মায়াপুর: 'mayapur',
+    নবদ্বীপ: 'nabadwip',
+    मायापुर: 'mayapur',
+    কুচবিহার: 'cooch-behar',
+    কোচবিহার: 'cooch-behar',
+    कूचबिहार: 'cooch-behar',
   }
   const key = (scriptAliases[original] ?? original).replace(/[^a-z]/g, '')
   const aliases: Record<string, string> = {
@@ -217,6 +232,16 @@ export function normalizeDestination(value: string): string | undefined {
     gangtoksikkim: 'gangtok',
     andamanislands: 'andaman',
     sundarban: 'sundarbans',
+    shantiniketan: 'shantiniketan-bolpur',
+    bolpur: 'shantiniketan-bolpur',
+    mayapur: 'mayapur-nabadwip',
+    nabadwip: 'mayapur-nabadwip',
+    dooars: 'dooars-lataguri',
+    lataguri: 'dooars-lataguri',
+    coochbehar: 'cooch-behar',
+    shantiniketanbolpur: 'shantiniketan-bolpur',
+    mayapurnabadwip: 'mayapur-nabadwip',
+    dooarslataguri: 'dooars-lataguri',
   }
   const normalized = aliases[key] ?? key
 

@@ -69,6 +69,12 @@ describe('city validation', () => {
       ['मनाली', 'manali'],
       ['আন্দামান', 'andaman'],
       ['अंडमान', 'andaman'],
+      ['শান্তিনিকেতন', 'shantiniketan-bolpur'],
+      ['বিষ্ণুপুর', 'bishnupur'],
+      ['ডুয়ার্স', 'dooars-lataguri'],
+      ['মুর্শিদাবাদ', 'murshidabad'],
+      ['মায়াপুর', 'mayapur-nabadwip'],
+      ['কোচবিহার', 'cooch-behar'],
     ]
     for (const [label, expected] of aliases)
       expect(normalizeDestination(label)).toBe(expected)

@@ -119,7 +119,7 @@ A feature is not complete merely because code was committed.
 
 ### Domestic destination backlog
 
-The current India-first implementation batch targets twelve supported destinations: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. New additions must pass every completion gate below before release.
+The current India-first implementation batch targets twelve previously supported destinations plus a first West Bengal expansion (Shantiniketan/Bolpur, Bishnupur, Dooars/Lataguri, Murshidabad, Mayapur/Nabadwip and Cooch Behar), pending CI and release verification: Digha, Puri, Darjeeling, Kalimpong, Gangtok/Sikkim, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali. New additions must pass every completion gate below before release.
 
 Expand the India catalogue in practical batches, prioritising trips that are useful to travellers starting from Kolkata:
 

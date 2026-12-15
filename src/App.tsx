@@ -136,6 +136,12 @@ const copy = {
       'Varanasi',
       'Shimla',
       'Manali',
+      'Shantiniketan / Bolpur',
+      'Bishnupur',
+      'Dooars (Lataguri)',
+      'Murshidabad',
+      'Mayapur / Nabadwip',
+      'Cooch Behar',
     ],
     destinationDesc: [
       'Sea beaches & coastal escapes',
@@ -150,6 +156,12 @@ const copy = {
       'Ghats & Ganga heritage',
       'Himachal hill town',
       'Kullu Valley & mountain escapes',
+      'Tagore heritage, art and Baul culture',
+      'Terracotta temples and Bishnupur gharana',
+      'Forests, tea gardens and wildlife gateways',
+      'Nawabi history and riverfront heritage',
+      'Pilgrimage, river ghats and devotional culture',
+      'Royal heritage and North Bengal culture',
     ],
     currency: 'INR',
   },
@@ -234,6 +246,12 @@ const copy = {
       'বারাণসী',
       'শিমলা',
       'মানালি',
+      'শান্তিনিকেতন / বোলপুর',
+      'বিষ্ণুপুর',
+      'ডুয়ার্স (লাটাগুড়ি)',
+      'মুর্শিদাবাদ',
+      'মায়াপুর / নবদ্বীপ',
+      'কোচবিহার',
     ],
     destinationDesc: [
       'সমুদ্রসৈকত ও উপকূল',
@@ -248,6 +266,12 @@ const copy = {
       'ঘাট ও গঙ্গার ঐতিহ্য',
       'হিমাচলের পাহাড়ি শহর',
       'কুলু উপত্যকা ও পাহাড়',
+      'রবীন্দ্র ঐতিহ্য, শিল্প ও বাউল সংস্কৃতি',
+      'টেরাকোটা মন্দির ও বিষ্ণুপুর ঘরানা',
+      'অরণ্য, চা-বাগান ও বন্যপ্রাণীর প্রবেশদ্বার',
+      'নবাবি ইতিহাস ও নদীতীরের ঐতিহ্য',
+      'তীর্থ, নদীর ঘাট ও বৈষ্ণব সংস্কৃতি',
+      'রাজ ঐতিহ্য ও উত্তরবঙ্গের সংস্কৃতি',
     ],
     currency: 'INR',
   },
@@ -325,6 +349,12 @@ const copy = {
       'वाराणसी',
       'शिमला',
       'मनाली',
+      'शांतिनिकेतन / बोलपुर',
+      'बिष्णुपुर',
+      'डुआर्स (लाटागुड़ी)',
+      'मुर्शिदाबाद',
+      'मायापुर / नवद्वीप',
+      'कूचबिहार',
     ],
     destinationDesc: [
       'समुद्र तट और तटीय सैर',
@@ -339,6 +369,12 @@ const copy = {
       'घाट और गंगा की विरासत',
       'हिमाचल का पहाड़ी शहर',
       'कुल्लू घाटी और पहाड़',
+      'टैगोर विरासत, कला और बाउल संस्कृति',
+      'टेराकोटा मंदिर और बिष्णुपुर घराना',
+      'वन, चाय बागान और वन्यजीव क्षेत्र',
+      'नवाबी इतिहास और नदी किनारे की विरासत',
+      'तीर्थ, नदी घाट और भक्ति संस्कृति',
+      'राजसी विरासत और उत्तर बंगाल की संस्कृति',
     ],
     currency: 'INR',
   },
@@ -385,6 +421,73 @@ const copy = {
       'Hadimba Devi Temple, Manu Temple area, Old Manali, Vashisht and the Kullu Valley. Solang Valley and Rohtang/Atal Tunnel excursions require separate route, permit and weather checks.',
     experience:
       'Do not combine distant excursions in one day. Keep snow, paragliding, rafting and high-mountain access conditional on official advisories and authorised operators.',
+  },
+
+  'Shantiniketan / Bolpur': {
+    history:
+      'Shantiniketan grew around Rabindranath Tagore’s educational and cultural vision; the Visva-Bharati campus is a major heritage and learning destination.',
+    culture:
+      'Explore Tagore heritage, open-air learning traditions, local crafts and Baul music respectfully. Check campus visitor rules and museum schedules.',
+    food: 'Try Bengali home-style meals and local snacks in established eateries; verify opening hours and hygiene.',
+    attractions:
+      'Visva-Bharati campus areas open to visitors, Uttarayan complex subject to access, Kala Bhavana surroundings, Amar Kutir and Sonajhuri Haat on operating days.',
+    experience:
+      'Plan a culture-led 2–3 day stay. Haat schedules and campus access can vary; avoid promising entry to restricted university buildings.',
+  },
+  Bishnupur: {
+    history:
+      'Bishnupur in Bankura is renowned for its Malla-era heritage and distinctive terracotta temple architecture.',
+    culture:
+      'The town is known for terracotta craft, Baluchari silk and Bishnupur gharana music.',
+    food: 'Explore local Bengali cuisine and traditional sweets from established shops.',
+    attractions:
+      'Rasmancha, Jor Bangla Temple, Shyam Rai Temple, Madan Mohan Temple and local craft outlets; confirm monument timings and conservation restrictions.',
+    experience:
+      'A relaxed 2-day heritage circuit works best; allow time between monuments and keep craft-shopping optional.',
+  },
+  'Dooars (Lataguri)': {
+    history:
+      'The Dooars is a forested foothill region of North Bengal, with gateways to protected landscapes and tea-growing areas.',
+    culture:
+      'The region includes diverse communities and tea-garden settlements. Follow forest department and community guidance.',
+    food: 'Try North Bengal and regional Bengali meals at registered stays and established eateries.',
+    attractions:
+      'Lataguri and the Gorumara landscape, Jaldapara region and tea-garden viewpoints. Safaris and protected-area access are subject to official permits, zone allocation and availability.',
+    experience:
+      'Keep safari bookings with authorised forest channels only. Never promise wildlife sightings; plan separate days for distant forest gateways and check seasonal closures.',
+  },
+  Murshidabad: {
+    history:
+      'Murshidabad was a historic capital of Bengal under the Nawabs and preserves important eighteenth-century heritage.',
+    culture:
+      'The district is associated with Nawabi history, silk weaving, riverine trade and Bengali cultural traditions.',
+    food: 'Explore local Bengali cuisine and the district’s well-known traditional sweets at reputable shops.',
+    attractions:
+      'Hazarduari Palace Museum, Nizamat Imambara, Katra Mosque, Kathgola gardens and historic riverfront areas; verify museum closure days and ticket rules.',
+    experience:
+      'A 2–3 day heritage trip allows time for the major monuments. Check official museum notices before fixing the visit sequence.',
+  },
+  'Mayapur / Nabadwip': {
+    history:
+      'Mayapur and Nabadwip are important religious and cultural centres in Nadia, associated with the life and teachings of Chaitanya Mahaprabhu.',
+    culture:
+      'Respect temple customs, dress guidance, photography rules and crowd-management instructions.',
+    food: 'Vegetarian and temple-style meals are widely associated with the pilgrimage experience; confirm meal service times.',
+    attractions:
+      'ISKCON Mayapur campus, Nabadwip’s historic temples and ghats, and river crossings where operating.',
+    experience:
+      'Plan a 1–2 day pilgrimage with realistic ferry/road transfer buffers. Confirm temple schedules and river transport locally.',
+  },
+  'Cooch Behar': {
+    history:
+      'Cooch Behar is a North Bengal heritage town associated with the former Koch kingdom and its distinctive royal architecture.',
+    culture:
+      'The town reflects Rajbanshi and wider North Bengal traditions, local markets and regional food culture.',
+    food: 'Try North Bengal Bengali dishes at established local eateries; check current opening times.',
+    attractions:
+      'Cooch Behar Palace, Madan Mohan Temple, Sagar Dighi and nearby heritage sites; confirm palace museum access and weekly closures.',
+    experience:
+      'A 1–2 day heritage visit can be combined with a separately routed North Bengal itinerary, but do not compress long inter-district transfers into a sightseeing day.',
   },
 }
 
@@ -482,6 +585,54 @@ const places = [
       'https://instahimachal.com/wp-content/uploads/2022/05/view-of-the-seven-sisters-Peak-Mountains-Solang-Valley-Manali-2048x1152.jpeg',
     icon: Mountain,
     tag: 'Mountain adventure',
+  },
+  {
+    name: 'Shantiniketan / Bolpur',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Amar_Kutir_Santiniketan.jpg',
+    icon: Compass,
+    tag: 'Tagore heritage, art and Baul culture',
+  },
+  {
+    name: 'Bishnupur',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jor_Bangla_Temple_Bishnupur.jpg',
+    icon: Compass,
+    tag: 'Terracotta temples and Bishnupur gharana',
+  },
+  {
+    name: 'Dooars (Lataguri)',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Gorumara_National_Park.jpg',
+    icon: Palmtree,
+    tag: 'Forests, tea gardens and wildlife gateways',
+  },
+  {
+    name: 'Murshidabad',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Hazarduari_Palace_Murshidabad.jpg',
+    icon: Compass,
+    tag: 'Nawabi history and riverfront heritage',
+  },
+  {
+    name: 'Mayapur / Nabadwip',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/ISKCON_Mayapur.jpg',
+    icon: Compass,
+    tag: 'Pilgrimage, river ghats and devotional culture',
+  },
+  {
+    name: 'Cooch Behar',
+    country: 'West Bengal, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Cooch_Behar_Palace.jpg',
+    icon: Compass,
+    tag: 'Royal heritage and North Bengal culture',
   },
 ]
 

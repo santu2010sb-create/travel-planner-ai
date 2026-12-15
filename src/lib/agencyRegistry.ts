@@ -28,6 +28,12 @@ const knownDestinations = new Set([
   'varanasi',
   'shimla',
   'manali',
+  'shantiniketan-bolpur',
+  'bishnupur',
+  'dooars-lataguri',
+  'murshidabad',
+  'mayapur-nabadwip',
+  'cooch-behar',
 ])
 const knownVehicles = new Set(['sedan', 'innova', 'tempoTraveller'])
 
