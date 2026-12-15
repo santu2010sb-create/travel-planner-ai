@@ -9,6 +9,7 @@ const context = {
   LockService: {},
   ContentService: {},
   Utilities: {
+    sleep() {},
     formatDate(date, timezone, pattern) {
       if (pattern === 'EEEE')
         return new Intl.DateTimeFormat('en-US', {
@@ -262,4 +263,54 @@ test('provides destination-specific planning safeguards for the new India destin
   const manali = context.getDestinationPlanningNotes_('মানালি')
   assert.match(manali, /Solang/)
   assert.match(manali, /Do not guarantee snow/)
+})
+
+test('retries transient Gemini 503 responses and succeeds when service recovers', () => {
+  const statuses = [503, 200]
+  const waits = []
+  context.Utilities.sleep = (milliseconds) => waits.push(milliseconds)
+  context.UrlFetchApp = {
+    fetch() {
+      const status = statuses.shift()
+      return { getResponseCode: () => status }
+    },
+  }
+
+  const response = context.fetchGeminiWithRetry_('https://example.test', {})
+  assert.equal(response.getResponseCode(), 200)
+  assert.deepEqual(waits, [1000])
+})
+
+test('does not retry non-transient Gemini client errors', () => {
+  let calls = 0
+  const waits = []
+  context.Utilities.sleep = (milliseconds) => waits.push(milliseconds)
+  context.UrlFetchApp = {
+    fetch() {
+      calls += 1
+      return { getResponseCode: () => 400 }
+    },
+  }
+
+  const response = context.fetchGeminiWithRetry_('https://example.test', {})
+  assert.equal(response.getResponseCode(), 400)
+  assert.equal(calls, 1)
+  assert.deepEqual(waits, [])
+})
+
+test('stops after three transient Gemini failures', () => {
+  let calls = 0
+  const waits = []
+  context.Utilities.sleep = (milliseconds) => waits.push(milliseconds)
+  context.UrlFetchApp = {
+    fetch() {
+      calls += 1
+      return { getResponseCode: () => 503 }
+    },
+  }
+
+  const response = context.fetchGeminiWithRetry_('https://example.test', {})
+  assert.equal(response.getResponseCode(), 503)
+  assert.equal(calls, 3)
+  assert.deepEqual(waits, [1000, 2000])
 })
