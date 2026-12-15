@@ -104,4 +104,3 @@ Never put provider secrets in frontend code or commit them to this repository. T
 ## Deployment note
 
 - Latest Andaman itinerary image update is merged; GitHub Actions applies Prettier formatting before the Pages build. Verify the live sample itinerary image after deployment.
-
