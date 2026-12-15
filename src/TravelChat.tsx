@@ -951,6 +951,39 @@ export default function TravelChat({
                 )}
               </section>
             )}
+            <section className="travel-pdf-sources">
+              <div className="travel-pdf-section-kicker">
+                {lang === 'bn'
+                  ? 'বুকিং ও প্রয়োজনীয় লিংক'
+                  : lang === 'hi'
+                    ? 'बुकिंग और उपयोगी लिंक'
+                    : 'BOOKING & USEFUL LINKS'}
+              </div>
+              <h2>
+                {lang === 'bn'
+                  ? 'হোটেল, যাতায়াত ও স্থানীয় Sightseeing'
+                  : lang === 'hi'
+                    ? 'होटल, परिवहन और स्थानीय Sightseeing'
+                    : 'Hotels, transport and local sightseeing'}
+              </h2>
+              <p>
+                {lang === 'bn'
+                  ? 'নিচের লিংকগুলি সরাসরি সার্চ বা বুকিং পোর্টালে নিয়ে যাবে। এগুলি যাচাইকৃত অপারেটর, নিশ্চিত ভাড়া বা বুকিং নয়। টাকা দেওয়ার আগে নিজে যাচাই করুন।'
+                  : lang === 'hi'
+                    ? 'ये लिंक खोज या बुकिंग पोर्टल खोलते हैं। ये सत्यापित ऑपरेटर, निश्चित किराया या बुकिंग की पुष्टि नहीं हैं। भुगतान से पहले स्वयं जाँचें।'
+                    : 'These links open search or booking portals. They are not verified operator endorsements, confirmed fares or bookings. Verify details directly before payment.'}
+              </p>
+              <div className="travel-pdf-resource-list">
+                {getTravelResourceLinks(pdfTrip.destination).map((link) => (
+                  <div className="travel-pdf-resource-item" key={link.title}>
+                    <strong>{link.category}</strong>
+                    <a href={link.url}>{link.title}</a>
+                    <small>{link.note}</small>
+                    <small>{link.url}</small>
+                  </div>
+                ))}
+              </div>
+            </section>
             <section className="travel-pdf-itinerary">
               <div className="travel-pdf-section-kicker">
                 YOUR JOURNEY, DAY BY DAY
