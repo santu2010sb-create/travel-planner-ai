@@ -390,12 +390,42 @@ const copy = {
 
 const places = [
   {
+    name: 'Digha',
+    country: 'West Bengal, India',
+    image: 'https://holaciti.com/assets/place/1764436602place.webp',
+    icon: Palmtree,
+    tag: 'Bengal beach escape',
+  },
+  {
+    name: 'Puri',
+    country: 'Odisha, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jagannath_temple_Puri.jpg',
+    icon: Palmtree,
+    tag: 'Pilgrimage & coastline',
+  },
+  {
+    name: 'Darjeeling',
+    country: 'West Bengal, India',
+    image:
+      'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
+    icon: Mountain,
+    tag: 'Mountain escape',
+  },
+  {
     name: 'Kalimpong',
     country: 'West Bengal, India',
     image:
       'https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2023/06/Deolo-Hill-Kalimpong-West-Bengal.jpg?resize=1024%2C620&ssl=1',
     icon: Mountain,
     tag: 'Eastern Himalaya',
+  },
+  {
+    name: 'Gangtok',
+    country: 'Sikkim, India',
+    image: 'https://www.felixferiatravel.com/images/1758004487Gangtok.jpeg',
+    icon: Mountain,
+    tag: 'Himalayan views',
   },
   {
     name: 'Sundarbans',
@@ -413,52 +443,13 @@ const places = [
     icon: Mountain,
     tag: 'Valley landscapes',
   },
-
   {
-    name: 'Digha',
-    country: 'West Bengal, India',
-    image: 'https://holaciti.com/assets/place/1764436602place.webp',
+    name: 'Andaman Islands',
+    country: 'India',
+    image:
+      'https://taj-exotica-resort-spa-andamans-havelock-island.o-hotel.in/data/Photos/OriginalPhoto/15570/1557098/1557098401/Taj-Exotica-Resort-Spa-Andamans-Radhanagar-beach-Beach.JPEG',
     icon: Palmtree,
-    tag: 'Bengal beach escape',
-  },
-  {
-    name: 'Puri',
-    country: 'Odisha, India',
-    image:
-      'https://indiatourism.travel/wp-content/uploads/2025/02/puri-attractions.webp',
-    icon: Palmtree,
-    tag: 'Pilgrimage & coastline',
-  },
-  {
-    name: 'Darjeeling',
-    country: 'West Bengal, India',
-    image:
-      'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
-    icon: Mountain,
-    tag: 'Mountain escape',
-  },
-  {
-    name: 'Shimla',
-    country: 'Himachal Pradesh, India',
-    image:
-      'https://cdn.kimkim.com/files/a/images/6ea2f6e9d12cc55eba916ead3bb19ad2b6cf771d/big-0200652ce3cdf11819464f9cfd7aefc4.jpg',
-    icon: Mountain,
-    tag: 'Hill station',
-  },
-  {
-    name: 'Manali',
-    country: 'Himachal Pradesh, India',
-    image:
-      'https://instahimachal.com/wp-content/uploads/2022/05/view-of-the-seven-sisters-Peak-Mountains-Solang-Valley-Manali-2048x1152.jpeg',
-    icon: Mountain,
-    tag: 'Mountain adventure',
-  },
-  {
-    name: 'Gangtok',
-    country: 'Sikkim, India',
-    image: 'https://www.felixferiatravel.com/images/1758004487Gangtok.jpeg',
-    icon: Mountain,
-    tag: 'Himalayan views',
+    tag: 'Island escape',
   },
   {
     name: 'Shillong',
@@ -477,12 +468,20 @@ const places = [
     tag: 'Spiritual heritage',
   },
   {
-    name: 'Andaman Islands',
-    country: 'India',
+    name: 'Shimla',
+    country: 'Himachal Pradesh, India',
     image:
-      'https://taj-exotica-resort-spa-andamans-havelock-island.o-hotel.in/data/Photos/OriginalPhoto/15570/1557098/1557098401/Taj-Exotica-Resort-Spa-Andamans-Radhanagar-beach-Beach.JPEG',
-    icon: Palmtree,
-    tag: 'Island escape',
+      'https://cdn.kimkim.com/files/a/images/6ea2f6e9d12cc55eba916ead3bb19ad2b6cf771d/big-0200652ce3cdf11819464f9cfd7aefc4.jpg',
+    icon: Mountain,
+    tag: 'Hill station',
+  },
+  {
+    name: 'Manali',
+    country: 'Himachal Pradesh, India',
+    image:
+      'https://instahimachal.com/wp-content/uploads/2022/05/view-of-the-seven-sisters-Peak-Mountains-Solang-Valley-Manali-2048x1152.jpeg',
+    icon: Mountain,
+    tag: 'Mountain adventure',
   },
 ]
 
