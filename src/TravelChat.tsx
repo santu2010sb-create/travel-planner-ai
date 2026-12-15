@@ -343,6 +343,54 @@ function photoUrl(photoId: string, width: number) {
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
 }
 
+
+type TravelResourceLink = { category: string; title: string; url: string; note: string }
+
+function getTravelResourceLinks(destination: string): TravelResourceLink[] {
+  const place = encodeURIComponent(destination.trim())
+  const mapsSearch = (query: string) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ' in ' + destination)}`
+
+  return [
+    {
+      category: 'Hotels',
+      title: `Find hotels in ${destination}`,
+      url: mapsSearch('hotels'),
+      note: 'Compare location, recent reviews, amenities and cancellation terms.',
+    },
+    {
+      category: 'Hotels',
+      title: `Search stays on Booking.com`,
+      url: `https://www.booking.com/searchresults.html?ss=${place}`,
+      note: 'Check the final price, taxes and property policies before payment.',
+    },
+    {
+      category: 'Intercity transport',
+      title: 'IRCTC train booking',
+      url: 'https://www.irctc.co.in/nget/train-search',
+      note: 'Official railway booking portal; confirm route, date and seat availability.',
+    },
+    {
+      category: 'Intercity transport',
+      title: 'Search bus services on redBus',
+      url: 'https://www.redbus.in/',
+      note: 'Compare operators and verify boarding point, schedule and cancellation policy.',
+    },
+    {
+      category: 'Local transport',
+      title: `Find local car / taxi operators in ${destination}`,
+      url: mapsSearch('car rental taxi operators'),
+      note: 'Contact operators directly; verify vehicle, permit, insurance and written fare.',
+    },
+    {
+      category: 'Local sightseeing',
+      title: `Find sightseeing tour operators in ${destination}`,
+      url: mapsSearch('local sightseeing tour operators'),
+      note: 'Check recent reviews, inclusions, guide credentials and pickup arrangements.',
+    },
+  ]
+}
+
 type Props = {
   lang: 'en' | 'bn' | 'hi'
   initialPrompt?: string
@@ -383,6 +431,8 @@ const labels = {
       'The AI service is temporarily busy. Please wait a moment and try again.',
     researching: 'Researching your trip…',
     sources: 'Research sources',
+    travelLinks: 'Useful booking & local contact links',
+    linkDisclaimer: 'These are search and booking portals, not verified endorsements. Confirm operator identity, current rates, availability and terms before paying.',
     online: 'TRAVEL INTELLIGENCE',
     quick: [
       'Plan a 3-day trip',
@@ -407,6 +457,8 @@ const labels = {
       'AI পরিষেবায় এই মুহূর্তে অতিরিক্ত চাপ রয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।',
     researching: 'আপনার ভ্রমণের তথ্য খোঁজা হচ্ছে…',
     sources: 'তথ্যের উৎস',
+    travelLinks: 'প্রয়োজনীয় বুকিং ও স্থানীয় যোগাযোগের লিংক',
+    linkDisclaimer: 'এগুলি অনুসন্ধান ও বুকিং পোর্টাল—যাচাইকৃত সুপারিশ নয়। টাকা দেওয়ার আগে অপারেটরের পরিচয়, বর্তমান ভাড়া, উপলভ্যতা ও শর্ত যাচাই করুন।',
     online: 'ভ্রমণ সহায়ক',
     quick: [
       '৩ দিনের ভ্রমণ পরিকল্পনা',
@@ -429,6 +481,8 @@ const labels = {
     temporary: 'AI सेवा अभी व्यस्त है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
     researching: 'आपकी यात्रा की जानकारी खोजी जा रही है…',
     sources: 'जानकारी के स्रोत',
+    travelLinks: 'बुकिंग और स्थानीय संपर्क लिंक',
+    linkDisclaimer: 'ये खोज और बुकिंग पोर्टल हैं, सत्यापित समर्थन नहीं। भुगतान से पहले ऑपरेटर, वर्तमान किराया, उपलब्धता और शर्तें जाँचें।',
     online: 'यात्रा सहायक',
     quick: ['3 दिन की यात्रा योजना', 'स्थानीय भोजन', 'परिवार के लिए अच्छी जगहें'],
     character: 'अक्षर',
@@ -691,6 +745,21 @@ export default function TravelChat({
                       {source.title} ↗
                     </a>
                   ))}
+                </div>
+              )}
+              {item.role === 'assistant' && item.tripSnapshot && (
+                <div className="travel-chat-resource-links">
+                  <b>{t.travelLinks}</b>
+                  {getTravelResourceLinks(item.tripSnapshot.destination).map((link) => (
+                    <div className="travel-chat-resource-item" key={link.title}>
+                      <span>{link.category}</span>
+                      <a href={link.url} target="_blank" rel="noreferrer">
+                        {link.title} ↗
+                      </a>
+                      <small>{link.note}</small>
+                    </div>
+                  ))}
+                  <p>{t.linkDisclaimer}</p>
                 </div>
               )}
             </div>
