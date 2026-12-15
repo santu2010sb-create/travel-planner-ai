@@ -1124,8 +1124,8 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Andaman: {
-    image: 'https://holaciti.com/assets/place/1764436602place.webp',
-    alt: 'Tropical Andaman island beach and turquoise sea',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Radhanagar_Beach_in_the_Andaman_Islands.jpg',
+    alt: 'Radhanagar Beach in the Andaman Islands',
     caption: 'Andaman Islands, Bay of Bengal',
     days: {
       en: [
