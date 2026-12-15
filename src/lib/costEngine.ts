@@ -238,6 +238,10 @@ export function normalizeDestination(value: string): string | undefined {
     nabadwip: 'mayapur-nabadwip',
     dooars: 'dooars-lataguri',
     lataguri: 'dooars-lataguri',
+    coochbehar: 'cooch-behar',
+    shantiniketanbolpur: 'shantiniketan-bolpur',
+    mayapurnabadwip: 'mayapur-nabadwip',
+    dooarslataguri: 'dooars-lataguri',
   }
   const normalized = aliases[key] ?? key
 
