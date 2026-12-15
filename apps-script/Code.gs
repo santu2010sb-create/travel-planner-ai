@@ -107,7 +107,7 @@ function fetchGeminiWithRetry_(endpoint, options) {
 function validateInput(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Request must be a JSON object.';
   if (typeof value.destination !== 'string' || !value.destination.trim() || value.destination.length > 100) return 'Please enter a destination under 100 characters.';
-  if (!isSupportedIndiaDestination_(value.destination)) return 'This prototype currently supports India destinations only: Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla and Manali.';
+  if (!isSupportedIndiaDestination_(value.destination)) return 'This prototype currently supports India destinations only: Digha, Puri, Darjeeling, Kalimpong, Gangtok, Sundarbans, Kashmir, Andaman, Shillong, Varanasi, Shimla, Manali, Shantiniketan, Bishnupur, Dooars, Murshidabad, Mayapur and Cooch Behar.';
   if (typeof value.origin !== 'string' || !value.origin.trim() || value.origin.length > 100) return 'Please enter a starting city under 100 characters.';
   if (typeof value.startDate !== 'string' || value.startDate.length > 30) return 'Travel date is invalid.';
   if (value.startDate) {
@@ -178,7 +178,14 @@ function canonicalDestinationForResearch_(destination) {
     'শিলং': 'Shillong', 'शिलांग': 'Shillong',
     'বারাণসী': 'Varanasi', 'वाराणसी': 'Varanasi',
     'শিমলা': 'Shimla', 'शिमला': 'Shimla',
-    'মানালি': 'Manali', 'मनाली': 'Manali'
+    'মানালি': 'Manali', 'मनाली': 'Manali',
+    'শান্তিনিকেতন': 'Shantiniketan / Bolpur', 'বোলপুর': 'Shantiniketan / Bolpur',
+    'शांतिनिकेतन': 'Shantiniketan / Bolpur',
+    'বিষ্ণুপুর': 'Bishnupur', 'बिष्णुपुर': 'Bishnupur',
+    'ডুয়ার্স': 'Dooars (Lataguri)', 'লাটাগুড়ি': 'Dooars (Lataguri)', 'डुआर्स': 'Dooars (Lataguri)',
+    'মুর্শিদাবাদ': 'Murshidabad', 'मुर्शिदाबाद': 'Murshidabad',
+    'মায়াপুর': 'Mayapur / Nabadwip', 'নবদ্বীপ': 'Mayapur / Nabadwip', 'मायापुर': 'Mayapur / Nabadwip',
+    'কোচবিহার': 'Cooch Behar', 'कूचबिहार': 'Cooch Behar'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
@@ -189,7 +196,7 @@ function isSupportedIndiaDestination_(destination) {
   return [
     'digha', 'puri', 'darjeeling', 'kalimpong', 'gangtok',
     'sundarbans', 'kashmir', 'andaman', 'shillong', 'varanasi',
-    'shimla', 'manali'
+    'shimla', 'manali', 'shantiniketan / bolpur', 'bishnupur', 'dooars (lataguri)', 'murshidabad', 'mayapur / nabadwip', 'cooch behar'
   ].indexOf(canonical) !== -1;
 }
 
