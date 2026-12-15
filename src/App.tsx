@@ -586,7 +586,6 @@ const places = [
     icon: Mountain,
     tag: 'Mountain adventure',
   },
-  ,
   {
     name: 'Shantiniketan / Bolpur',
     country: 'West Bengal, India',
