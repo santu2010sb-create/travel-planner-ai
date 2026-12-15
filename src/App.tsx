@@ -1124,7 +1124,8 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Andaman: {
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Radhanagar_Beach_in_the_Andaman_Islands.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Radhanagar_Beach_in_the_Andaman_Islands.jpg',
     alt: 'Radhanagar Beach in the Andaman Islands',
     caption: 'Andaman Islands, Bay of Bengal',
     days: {
