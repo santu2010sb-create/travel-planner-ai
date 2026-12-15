@@ -392,7 +392,8 @@ const places = [
   {
     name: 'Digha',
     country: 'West Bengal, India',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
     icon: Palmtree,
     tag: 'Bengal beach escape',
   },
@@ -415,8 +416,7 @@ const places = [
   {
     name: 'Kalimpong',
     country: 'West Bengal, India',
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
     icon: Mountain,
     tag: 'Eastern Himalaya',
   },
@@ -713,7 +713,8 @@ type DestinationSamplePlan = {
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   Digha: {
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
     alt: 'Digha coastline and Bay of Bengal',
     caption: 'Digha coast, West Bengal',
     days: {
@@ -830,8 +831,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
     },
   },
   Kalimpong: {
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
     alt: 'Eastern Himalayan mountain landscape near Kalimpong',
     caption: 'Kalimpong hills, West Bengal',
     days: {
