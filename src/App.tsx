@@ -392,7 +392,7 @@ const places = [
   {
     name: 'Digha',
     country: 'West Bengal, India',
-    image: 'https://holaciti.com/assets/place/1764436602place.webp',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
     icon: Palmtree,
     tag: 'Bengal beach escape',
   },
@@ -416,7 +416,7 @@ const places = [
     name: 'Kalimpong',
     country: 'West Bengal, India',
     image:
-      'https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2023/06/Deolo-Hill-Kalimpong-West-Bengal.jpg?resize=1024%2C620&ssl=1',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
     icon: Mountain,
     tag: 'Eastern Himalaya',
   },
@@ -713,7 +713,7 @@ type DestinationSamplePlan = {
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   Digha: {
-    image: 'https://holaciti.com/assets/place/1764436602place.webp',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
     alt: 'Digha coastline and Bay of Bengal',
     caption: 'Digha coast, West Bengal',
     days: {
@@ -831,7 +831,7 @@ const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   },
   Kalimpong: {
     image:
-      'https://i0.wp.com/www.tusktravel.com/blog/wp-content/uploads/2023/06/Deolo-Hill-Kalimpong-West-Bengal.jpg?resize=1024%2C620&ssl=1',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Deolo.jpg',
     alt: 'Eastern Himalayan mountain landscape near Kalimpong',
     caption: 'Kalimpong hills, West Bengal',
     days: {
