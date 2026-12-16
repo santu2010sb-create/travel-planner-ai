@@ -189,7 +189,8 @@ function canonicalDestinationForResearch_(destination) {
     'পুরুলিয়া': 'Purulia / Ayodhya Hills', 'অযোধ্যা পাহাড়': 'Purulia / Ayodhya Hills', 'पुरुलिया': 'Purulia / Ayodhya Hills', 'अयोध्या पहाड़ियाँ': 'Purulia / Ayodhya Hills',
     'মুকুটমণিপুর': 'Mukutmanipur', 'मुकुटमणिपुर': 'Mukutmanipur',
     'ঝাড়গ্রাম': 'Jhargram', 'ঝাড়গ্রাম': 'Jhargram', 'झाड़ग्राम': 'Jhargram',
-    'বকখালি': 'Bakkhali', 'বকখালী': 'Bakkhali', 'बक्खाली': 'Bakkhali'
+    'বকখালি': 'Bakkhali', 'বকখালী': 'Bakkhali', 'बक्खाली': 'Bakkhali',
+    'गोवा': 'Goa', 'गोवा राज्य': 'Goa'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
@@ -200,7 +201,7 @@ function isSupportedIndiaDestination_(destination) {
   return [
     'digha', 'puri', 'darjeeling', 'kalimpong', 'gangtok',
     'sundarbans', 'kashmir', 'andaman', 'shillong', 'varanasi',
-    'shimla', 'manali', 'shantiniketan / bolpur', 'bishnupur', 'dooars (lataguri)', 'murshidabad', 'mayapur / nabadwip', 'cooch behar', 'purulia / ayodhya hills', 'mukutmanipur', 'jhargram', 'bakkhali'
+    'shimla', 'manali', 'shantiniketan / bolpur', 'bishnupur', 'dooars (lataguri)', 'murshidabad', 'mayapur / nabadwip', 'cooch behar', 'purulia / ayodhya hills', 'mukutmanipur', 'jhargram', 'bakkhali', 'goa'
   ].indexOf(canonical) !== -1;
 }
 
@@ -302,6 +303,15 @@ function getDestinationPlanningNotes_(destination) {
       'Possible stops include Bakkhali Beach, Frasergunj and Henry’s Island only where public access is currently permitted.',
       'Plan around tides, weather and local safety directions. Never promise safe swimming, beach driving, boat rides or water activities.',
       'Do not invent ferry or boat fares, opening hours, road distances or accommodation rates.'
+    ].join(' '),
+    goa: [
+      'GOA COASTAL, HERITAGE AND REGIONAL-CLUSTER PLAN:',
+      'Plan Goa by geographic clusters: North Goa (Fort Aguada, Candolim, Calangute, Baga, Anjuna and Vagator); Panaji / Old Goa (Fontainhas, Basilica of Bom Jesus and Se Cathedral); South Goa (Colva, Benaulim, Agonda and Palolem). These are planning clusters, not a promise that every stop fits one day. Check exact road transfers and current visitor access.',
+      'Keep arrival and departure days light. Do not combine North Goa, Old Goa and far South Goa as if transfers were short local hops. Treat Dudhsagar, wildlife sanctuaries and inland waterfall trips as separate excursions subject to road access, weather, permissions and seasonal operation.',
+      'MANDATORY BEACH SAFETY: Never promise safe swimming, water sports, boat trips or beach access. Check current beach flags, lifeguard instructions, weather and official restrictions on the travel date. Do not enter the sea during monsoon restrictions or when warned; never drive vehicles on beaches.',
+      'Respect church, temple and heritage-site dress and conduct rules. Verify current opening days, visitor access, ticketing and photography rules for Old Goa monuments and other protected sites.',
+      'For Kolkata-origin travel, compare flights or trains to Goa followed by local transport. Do not imply a whole-route hired car is a practical default or double-charge an origin car with public intercity transport. Dabolim (GOI) and Manohar International (GOX) are separate airports; match the onward transfer to the actual arrival airport.',
+      'Do not invent hotel rates, taxi fares, activity prices, flight/train fares, opening hours or live availability. Use official tourism and provider pages for current details and label any unverified estimate as a placeholder.'
     ].join(' '),
     andaman: [
       'ANDAMAN ISLANDS FLIGHT AND FERRY PLAN:',
