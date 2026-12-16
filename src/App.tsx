@@ -922,6 +922,8 @@ function canonicalDestinationName(value: string): string {
     शिमला: 'Shimla',
     মানালি: 'Manali',
     मनाली: 'Manali',
+    'গোয়া': 'Goa',
+    गोवा: 'Goa',
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
@@ -947,6 +949,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'Varanasi' },
     { value: 'Shimla', label: 'Shimla' },
     { value: 'Manali', label: 'Manali' },
+    { value: 'Goa', label: 'Goa' },
   ],
   bn: [
     { value: 'Digha', label: 'দিঘা' },
@@ -961,6 +964,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'বারাণসী' },
     { value: 'Shimla', label: 'শিমলা' },
     { value: 'Manali', label: 'মানালি' },
+    { value: 'Goa', label: 'গোয়া' },
   ],
   hi: [
     { value: 'Digha', label: 'दीघा' },
@@ -975,6 +979,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'वाराणसी' },
     { value: 'Shimla', label: 'शिमला' },
     { value: 'Manali', label: 'मनाली' },
+    { value: 'Goa', label: 'गोवा' },
   ],
 }
 
@@ -987,6 +992,65 @@ type DestinationSamplePlan = {
 }
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
+  Goa: {
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    alt: 'Fort Aguada overlooking the Arabian Sea',
+    caption: 'Fort Aguada, North Goa',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Goa & settle in',
+          description:
+            'Arrive at Dabolim or Manohar International Airport, transfer to your stay and keep the first evening local. Match the transfer to your actual airport and accommodation area.',
+        },
+        {
+          title: 'North Goa heritage & coast',
+          description:
+            'Group Fort Aguada, Candolim and one or two nearby beaches such as Calangute or Anjuna. Check monument access, road conditions and beach flags; do not enter the sea when warned.',
+        },
+        {
+          title: 'Panaji / Old Goa or South Goa & departure',
+          description:
+            'Choose either Panaji and Old Goa heritage OR a South Goa coastal area such as Colva or Palolem, depending on your departure airport and time. Do not combine distant clusters in a rushed day.',
+        },
+      ],
+      bn: [
+        {
+          title: 'গোয়ায় পৌঁছে হোটেলে ওঠা',
+          description:
+            'Dabolim অথবা Manohar International Airport-এ পৌঁছে নিজের হোটেলে যান। কোন বিমানবন্দরে নামছেন এবং হোটেল কোথায়—তার ভিত্তিতে গাড়ির ব্যবস্থা করুন। প্রথম দিন হালকা রাখুন।',
+        },
+        {
+          title: 'উত্তর গোয়া: ঐতিহ্য ও সমুদ্রতট',
+          description:
+            'Fort Aguada, Candolim এবং কাছাকাছি Calangute অথবা Anjuna-র মধ্যে এক-দুটি জায়গা বেছে নিন। দুর্গে প্রবেশের নিয়ম, রাস্তার অবস্থা ও সমুদ্রসৈকতের সতর্কতা যাচাই করুন। নিষেধ থাকলে সমুদ্রে নামবেন না।',
+        },
+        {
+          title: 'পানাজি–ওল্ড গোয়া অথবা দক্ষিণ গোয়া ও ফেরা',
+          description:
+            'ফেরার সময় ও বিমানবন্দরের অবস্থান অনুযায়ী Panaji ও Old Goa-র ঐতিহ্যস্থল অথবা Colva/Palolem-এর মতো দক্ষিণ গোয়ার একটি এলাকা বেছে নিন। দূরের দুই অঞ্চল একই দিনে তাড়াহুড়ো করে ঘুরবেন না।',
+        },
+      ],
+      hi: [
+        {
+          title: 'गोवा पहुँचें और होटल में ठहरें',
+          description:
+            'डाबोलिम या मनोहर अंतरराष्ट्रीय हवाई अड्डे पर पहुँचें और अपने होटल तक जाएँ। वास्तविक हवाई अड्डे और होटल के स्थान के अनुसार स्थानीय वाहन चुनें। पहला दिन हल्का रखें।',
+        },
+        {
+          title: 'उत्तर गोवा: विरासत और समुद्र तट',
+          description:
+            'फोर्ट अगुआड़ा, कैंडोलिम और पास के कैलंगुट या अंजुना में से एक-दो स्थान चुनें। किले में प्रवेश, सड़क की स्थिति और समुद्र तट के चेतावनी संकेत जाँचें। चेतावनी होने पर समुद्र में न उतरें।',
+        },
+        {
+          title: 'पणजी–ओल्ड गोवा या दक्षिण गोवा और वापसी',
+          description:
+            'वापसी के समय और हवाई अड्डे के अनुसार पणजी तथा ओल्ड गोवा की विरासत या कोलवा/पालोलेम जैसे दक्षिण गोवा के एक क्षेत्र को चुनें। दूर के दोनों क्षेत्रों को एक जल्दबाज़ दिन में न जोड़ें।',
+        },
+      ],
+    },
+  },
   Digha: {
     image:
       'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
