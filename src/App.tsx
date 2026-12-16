@@ -653,28 +653,32 @@ const places = [
   {
     name: 'Purulia / Ayodhya Hills',
     country: 'West Bengal, India',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ayodhya_Hills_Purulia.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Ayodhya_Hills_Purulia.jpg',
     icon: Mountain,
     tag: 'Rocky hills, forests and rural escapes',
   },
   {
     name: 'Mukutmanipur',
     country: 'West Bengal, India',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur_Dam.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur_Dam.jpg',
     icon: Palmtree,
     tag: 'Dam, reservoir and quiet nature',
   },
   {
     name: 'Jhargram',
     country: 'West Bengal, India',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram_Raj_Palace.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram_Raj_Palace.jpg',
     icon: Compass,
     tag: 'Forest heritage and tribal culture',
   },
   {
     name: 'Bakkhali',
     country: 'West Bengal, India',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bakkhali_Beach.jpg',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Bakkhali_Beach.jpg',
     icon: Palmtree,
     tag: 'Quiet coastal and beach getaway',
   },
@@ -691,32 +695,48 @@ const destinationGuides: Record<
   }
 > = {
   'Purulia / Ayodhya Hills': {
-    history: 'Purulia is a western West Bengal district known for its distinctive landscape, rural heritage and Chhau dance traditions.',
-    culture: 'Explore local communities and regional culture respectfully; check local event dates rather than assuming performances are available.',
+    history:
+      'Purulia is a western West Bengal district known for its distinctive landscape, rural heritage and Chhau dance traditions.',
+    culture:
+      'Explore local communities and regional culture respectfully; check local event dates rather than assuming performances are available.',
     food: 'Try regional Bengali and local village-style meals from established eateries; confirm availability and hygiene.',
-    attractions: 'Ayodhya Hills, Bamni Falls, Turga Falls and nearby village landscapes, subject to weather, access and local conditions.',
-    experience: 'Plan a nature-focused stay with realistic road buffers. Waterfalls and forest trails can be seasonal; avoid unsafe rocks, pools and closed areas.',
+    attractions:
+      'Ayodhya Hills, Bamni Falls, Turga Falls and nearby village landscapes, subject to weather, access and local conditions.',
+    experience:
+      'Plan a nature-focused stay with realistic road buffers. Waterfalls and forest trails can be seasonal; avoid unsafe rocks, pools and closed areas.',
   },
   Mukutmanipur: {
-    history: 'Mukutmanipur in Bankura district is known for the Kangsabati reservoir and dam landscape.',
-    culture: 'A quiet regional getaway with nearby rural and local craft traditions.',
+    history:
+      'Mukutmanipur in Bankura district is known for the Kangsabati reservoir and dam landscape.',
+    culture:
+      'A quiet regional getaway with nearby rural and local craft traditions.',
     food: 'Choose established local eateries and confirm operating hours and menu availability.',
-    attractions: 'Mukutmanipur Dam, reservoir viewpoints and nearby Bankura countryside; boat services, if offered, require on-site safety and schedule confirmation.',
-    experience: 'Keep the plan relaxed around reservoir viewpoints and sunset where permitted. Do not assume boat rides, fares or water access are available.',
+    attractions:
+      'Mukutmanipur Dam, reservoir viewpoints and nearby Bankura countryside; boat services, if offered, require on-site safety and schedule confirmation.',
+    experience:
+      'Keep the plan relaxed around reservoir viewpoints and sunset where permitted. Do not assume boat rides, fares or water access are available.',
   },
   Jhargram: {
-    history: 'Jhargram is a forested district in south-western West Bengal with a distinctive royal and regional history.',
-    culture: 'The area is associated with Adivasi communities and local traditions; approach cultural visits respectfully and use authorised local guides.',
+    history:
+      'Jhargram is a forested district in south-western West Bengal with a distinctive royal and regional history.',
+    culture:
+      'The area is associated with Adivasi communities and local traditions; approach cultural visits respectfully and use authorised local guides.',
     food: 'Explore regional Bengali and tribal-influenced cuisine at established eateries; verify current availability.',
-    attractions: 'Jhargram Raj Palace area, Jhargram Deer Park subject to current access, and nearby forest and rural landscapes.',
-    experience: 'Combine heritage and nature at an unhurried pace. Forest access, wildlife viewing and park opening are conditional on official local guidance.',
+    attractions:
+      'Jhargram Raj Palace area, Jhargram Deer Park subject to current access, and nearby forest and rural landscapes.',
+    experience:
+      'Combine heritage and nature at an unhurried pace. Forest access, wildlife viewing and park opening are conditional on official local guidance.',
   },
   Bakkhali: {
-    history: 'Bakkhali is a coastal destination in South 24 Parganas, West Bengal, known for its quieter beach setting.',
-    culture: 'A small coastal holiday area with fishing communities and local markets.',
+    history:
+      'Bakkhali is a coastal destination in South 24 Parganas, West Bengal, known for its quieter beach setting.',
+    culture:
+      'A small coastal holiday area with fishing communities and local markets.',
     food: 'Try local Bengali coastal food at reputable establishments and check hygiene and availability.',
-    attractions: 'Bakkhali Beach, Frasergunj and Henry’s Island where access is officially permitted.',
-    experience: 'Plan a calm coastal break with tide, weather and local safety guidance. Never promise safe swimming, beach driving or boat activities.',
+    attractions:
+      'Bakkhali Beach, Frasergunj and Henry’s Island where access is officially permitted.',
+    experience:
+      'Plan a calm coastal break with tide, weather and local safety guidance. Never promise safe swimming, beach driving or boat activities.',
   },
   Digha: {
     history:

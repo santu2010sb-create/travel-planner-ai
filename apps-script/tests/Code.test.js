@@ -324,13 +324,19 @@ test('accepts the second West Bengal destination batch and normalizes Bengali/Hi
     ['বকখালি', 'Bakkhali'],
   ]) {
     assert.equal(context.canonicalDestinationForResearch_(name), canonical)
-    assert.equal(context.validateInput({ ...validInput, destination: name }), null)
+    assert.equal(
+      context.validateInput({ ...validInput, destination: name }),
+      null,
+    )
   }
 })
 
 test('provides planning safeguards for the second West Bengal destination batch', () => {
   assert.match(context.getDestinationPlanningNotes_('পুরুলিয়া'), /Ayodhya Hills/)
-  assert.match(context.getDestinationPlanningNotes_('মুকুটমণিপুর'), /Kangsabati Dam/)
+  assert.match(
+    context.getDestinationPlanningNotes_('মুকুটমণিপুর'),
+    /Kangsabati Dam/,
+  )
   assert.match(context.getDestinationPlanningNotes_('ঝাড়গ্রাম'), /authorised/)
   assert.match(context.getDestinationPlanningNotes_('বকখালি'), /tides/)
 })
