@@ -73,4 +73,4 @@ The existing product roadmap lists East/North-East before West/Central and South
 - GoaMiles taxi service: https://www.goamiles.com/
 - Incredible India Goa overview: https://www.incredibleindia.gov.in/en/goa/goa
 
-The Goa itinerary must treat North Goa, Panaji/Old Goa and South Goa as separate clusters. Beach and water activity access is conditional on current official advisories, lifeguard flags and weather.
+Every Goa itinerary must treat North Goa, Panaji/Old Goa and South Goa as separate clusters. Beach and water activity access is conditional on current official advisories, lifeguard flags and weather.
