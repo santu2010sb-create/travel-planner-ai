@@ -922,7 +922,7 @@ function canonicalDestinationName(value: string): string {
     शिमला: 'Shimla',
     মানালি: 'Manali',
     मनाली: 'Manali',
-    'গোয়া': 'Goa',
+    গোয়া: 'Goa',
     गोवा: 'Goa',
   }
   const trimmed = value.trim()
@@ -993,8 +993,7 @@ type DestinationSamplePlan = {
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   Goa: {
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
     alt: 'Fort Aguada overlooking the Arabian Sea',
     caption: 'Fort Aguada, North Goa',
     days: {

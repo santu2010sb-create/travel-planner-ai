@@ -600,7 +600,6 @@ describe('agency rate source selection', () => {
   })
 })
 
-
 describe('Goa expansion release gate', () => {
   it('does not invent a Goa cost estimate before route and rate data are verified', () => {
     expect(
