@@ -190,7 +190,7 @@ function canonicalDestinationForResearch_(destination) {
     'মুকুটমণিপুর': 'Mukutmanipur', 'मुकुटमणिपुर': 'Mukutmanipur',
     'ঝাড়গ্রাম': 'Jhargram', 'ঝাড়গ্রাম': 'Jhargram', 'झाड़ग्राम': 'Jhargram',
     'বকখালি': 'Bakkhali', 'বকখালী': 'Bakkhali', 'बक्खाली': 'Bakkhali',
-    'गोवा': 'Goa', 'गोवा राज्य': 'Goa'
+    'গোয়া': 'Goa', 'गोवा': 'Goa', 'गोয়া রাজ্য': 'Goa'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
