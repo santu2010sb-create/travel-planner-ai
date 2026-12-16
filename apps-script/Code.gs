@@ -185,7 +185,11 @@ function canonicalDestinationForResearch_(destination) {
     'ডুয়ার্স': 'Dooars (Lataguri)', 'লাটাগুড়ি': 'Dooars (Lataguri)', 'डुआर्स': 'Dooars (Lataguri)',
     'মুর্শিদাবাদ': 'Murshidabad', 'मुर्शिदाबाद': 'Murshidabad',
     'মায়াপুর': 'Mayapur / Nabadwip', 'নবদ্বীপ': 'Mayapur / Nabadwip', 'मायापुर': 'Mayapur / Nabadwip',
-    'কোচবিহার': 'Cooch Behar', 'कूचबिहार': 'Cooch Behar'
+    'কোচবিহার': 'Cooch Behar', 'कूचबिहार': 'Cooch Behar',
+    'পুরুলিয়া': 'Purulia / Ayodhya Hills', 'অযোধ্যা পাহাড়': 'Purulia / Ayodhya Hills', 'पुरुलिया': 'Purulia / Ayodhya Hills',
+    'মুকুটমণিপুর': 'Mukutmanipur', 'मुकुटमणिपुर': 'Mukutmanipur',
+    'ঝাড়গ্রাম': 'Jhargram', 'ঝাড়গ্রাম': 'Jhargram', 'झाड़ग्राम': 'Jhargram',
+    'বকখালি': 'Bakkhali', 'বকখালী': 'Bakkhali', 'बक्खाली': 'Bakkhali'
   };
   var trimmed = String(destination || '').trim();
   return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
@@ -196,7 +200,7 @@ function isSupportedIndiaDestination_(destination) {
   return [
     'digha', 'puri', 'darjeeling', 'kalimpong', 'gangtok',
     'sundarbans', 'kashmir', 'andaman', 'shillong', 'varanasi',
-    'shimla', 'manali', 'shantiniketan / bolpur', 'bishnupur', 'dooars (lataguri)', 'murshidabad', 'mayapur / nabadwip', 'cooch behar'
+    'shimla', 'manali', 'shantiniketan / bolpur', 'bishnupur', 'dooars (lataguri)', 'murshidabad', 'mayapur / nabadwip', 'cooch behar', 'purulia / ayodhya hills', 'mukutmanipur', 'jhargram', 'bakkhali'
   ].indexOf(canonical) !== -1;
 }
 
@@ -275,6 +279,29 @@ function getDestinationPlanningNotes_(destination) {
       'Keep local Manali sights separate from longer excursions to Solang, Atal Tunnel or other high-altitude areas. Check road status, weather, permits and local instructions.',
       'Outdoor activities such as skiing, paragliding, rafting and snow experiences are conditional on season, authorised operators and safety conditions.',
       'Do not guarantee snow, activity availability, Rohtang access, permits, fares or travel times.'
+    ].join(' '),
+    'purulia / ayodhya hills': [
+      'PURULIA / AYODHYA HILLS NATURE PLAN:',
+      'Use Ayodhya Hills as the main nature base. Possible stops include Bamni Falls and Turga Falls, but access and seasonal water flow must be checked locally.',
+      'Do not schedule waterfall swimming, climbing on wet rocks or off-trail forest access. Respect forest rules and local community guidance.',
+      'Allow realistic road buffers and do not invent distances, entry fees, guide charges or accommodation rates.'
+    ].join(' '),
+    mukutmanipur: [
+      'MUKUTMANIPUR RESERVOIR PLAN:',
+      'Focus on Kangsabati Dam and authorised reservoir viewpoints. Treat boat rides as conditional on current operator availability, weather, safety equipment and local permission.',
+      'Do not assume water access or boat schedules. Do not invent boat fares, opening hours or road distances.'
+    ].join(' '),
+    jhargram: [
+      'JHARGRAM FOREST AND HERITAGE PLAN:',
+      'Possible focus: Jhargram Raj Palace area, Deer Park only if currently open to visitors, and authorised nearby forest or rural experiences.',
+      'Do not promise wildlife sightings or access to restricted forest areas. Use authorised guides and respect Adivasi communities and local customs.',
+      'Verify park opening, permits, road conditions and local access before scheduling; do not invent fees or rates.'
+    ].join(' '),
+    bakkhali: [
+      'BAKKHALI COASTAL PLAN:',
+      'Possible stops include Bakkhali Beach, Frasergunj and Henry’s Island only where public access is currently permitted.',
+      'Plan around tides, weather and local safety directions. Never promise safe swimming, beach driving, boat rides or water activities.',
+      'Do not invent ferry or boat fares, opening hours, road distances or accommodation rates.'
     ].join(' '),
     andaman: [
       'ANDAMAN ISLANDS FLIGHT AND FERRY PLAN:',
