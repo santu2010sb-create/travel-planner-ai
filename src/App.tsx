@@ -146,6 +146,7 @@ const copy = {
       'Mukutmanipur',
       'Jhargram',
       'Bakkhali',
+      'Goa',
     ],
     destinationDesc: [
       'Sea beaches & coastal escapes',
@@ -170,6 +171,7 @@ const copy = {
       'Kangsabati reservoir and dam views',
       'Forests, heritage and local culture',
       'Quiet beaches and coastal escapes',
+      'Coastal heritage and beach escapes',
     ],
     currency: 'INR',
   },
@@ -264,6 +266,7 @@ const copy = {
       'মুকুটমণিপুর',
       'ঝাড়গ্রাম',
       'বকখালি',
+      'গোয়া',
     ],
     destinationDesc: [
       'সমুদ্রসৈকত ও উপকূল',
@@ -288,6 +291,7 @@ const copy = {
       'কংসাবতী জলাধার ও বাঁধের দৃশ্য',
       'অরণ্য, ঐতিহ্য ও স্থানীয় সংস্কৃতি',
       'নিরিবিলি সমুদ্রসৈকত ও উপকূল',
+      'উপকূল, ঐতিহ্য ও সমুদ্রসৈকত',
     ],
     currency: 'INR',
   },
@@ -375,6 +379,7 @@ const copy = {
       'मुकुटमणिपुर',
       'झाड़ग्राम',
       'बक्खाली',
+      'गोवा',
     ],
     destinationDesc: [
       'समुद्र तट और तटीय सैर',
@@ -399,6 +404,7 @@ const copy = {
       'कांग्साबती जलाशय और बांध के दृश्य',
       'वन, विरासत और स्थानीय संस्कृति',
       'शांत समुद्र तट और तटीय सैर',
+      'तटीय विरासत और समुद्र तट',
     ],
     currency: 'INR',
   },
@@ -512,6 +518,18 @@ const copy = {
       'Cooch Behar Palace, Madan Mohan Temple, Sagar Dighi and nearby heritage sites; confirm palace museum access and weekly closures.',
     experience:
       'A 1–2 day heritage visit can be combined with a separately routed North Bengal itinerary, but do not compress long inter-district transfers into a sightseeing day.',
+  },
+  Goa: {
+    history:
+      'Goa is a coastal state on India’s west coast with a layered history shaped by maritime trade and Portuguese-era heritage. Old Goa’s churches and convents form a UNESCO World Heritage site.',
+    culture:
+      'Goa’s Konkani-speaking communities have Hindu, Christian and other cultural traditions. Respect worship spaces, village customs and local rules at heritage sites.',
+    food:
+      'Explore Goan dishes such as fish curry rice, xacuti, cafreal, sorpotel and bebinca at established eateries. Ask about ingredients, allergens and dietary preferences.',
+    attractions:
+      'North Goa: Fort Aguada, Candolim, Calangute, Baga, Anjuna and Vagator. Panaji / Old Goa: Fontainhas, Basilica of Bom Jesus and Se Cathedral. South Goa: Colva, Benaulim, Agonda and Palolem. Dudhsagar and inland heritage/nature sites need separate transfer and access checks.',
+    experience:
+      'Plan Goa by geographic clusters rather than crossing the state repeatedly. Keep arrival and departure days light, compare local taxi and rental options, and verify seasonal operations, access and safety notices before travel.',
   },
 }
 
@@ -689,6 +707,14 @@ const places = [
       'https://commons.wikimedia.org/wiki/Special:FilePath/Bakkhali_Beach.jpg',
     icon: Palmtree,
     tag: 'Quiet coastal and beach getaway',
+  },
+  {
+    name: 'Goa',
+    country: 'Goa, India',
+    image:
+      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    icon: Palmtree,
+    tag: 'Coastal heritage and beach escapes',
   },
 ]
 
