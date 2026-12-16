@@ -1,6 +1,6 @@
 # India Destination Expansion — Research & Implementation Plan
 
-**Status:** Research scope prepared; destinations in this document are NOT yet enabled in the public destination picker.  
+**Status:** Goa frontend/AI planning support is being added in the expansion branch. Cost estimates remain unsupported until route and rate inputs are independently researched; this is not a production release.  
 **Project rule:** India-only expansion. No invented rates, live inventory, operator endorsements or booking confirmations.
 
 ## Delivery order
@@ -14,7 +14,7 @@ The previously discussed candidate batch is retained, with practical staging so 
 
 The existing product roadmap lists East/North-East before West/Central and South. This document records the user-approved Goa/Kerala/Rajasthan candidates while keeping North-East in the same expansion programme; implementation can be split into reviewable batches.
 
-## Destination design requirements
+## First implementation increment — Goa\n\n- Added Goa to the English, Bengali and Hindi destination picker and the English destination overview.\n- Added an illustrative Goa image set for PDF export and destination-specific official/third-party links for accommodation discovery, local taxi, GTDC tours, trains and flights. Links are discovery/booking destinations, not endorsements or confirmations.\n- Added AI-side Goa alias support and curated regional route/safety instructions, with tests.\n- The deterministic cost engine intentionally does not yet calculate Goa. Do not interpret an absent estimate as zero cost. Add a destination cost schema only after route distances and provider fares are verified or clearly marked as non-zero placeholders with a strong warning.\n\n## Destination design requirements
 
 ### Goa
 - Avoid treating the whole state as one short sightseeing loop.
@@ -63,3 +63,14 @@ The existing product roadmap lists East/North-East before West/Central and South
 - Arunachal Pradesh Tourism: https://www.arunachaltourism.com/
 
 **Research note:** Official tourism portals are discovery and visitor-information starting points. They are not hotel, transport or sightseeing booking confirmations. Each external booking link must be checked individually before being added to the PDF.
+
+
+### Goa official references checked for this implementation
+- Goa Tourism Development Corporation: https://goa-tourism.com/
+- GTDC travel safety: https://goa-tourism.com/media-room/travel-safety/
+- Government tourism department: https://goatourism.gov.in/
+- GTDC tours: https://goa-tourism.com/booking-type/tours/
+- GoaMiles taxi service: https://www.goamiles.com/
+- Incredible India Goa overview: https://www.incredibleindia.gov.in/en/goa/goa
+
+The Goa itinerary must treat North Goa, Panaji/Old Goa and South Goa as separate clusters. Beach and water activity access is conditional on current official advisories, lifeguard flags and weather.
