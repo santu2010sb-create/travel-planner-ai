@@ -931,7 +931,9 @@ function canonicalDestinationName(value: string): string {
 
 // Only destinations with a curated guide, three-language sample plan and
 // destination-specific Apps Script planning notes are offered in this picker.
-// Add a destination here only after its full destination work is complete.
+// A destination may still have no deterministic cost estimate until verified
+// route and rate inputs exist; in that case show the explicit unsupported-rate
+// message rather than inventing a zero-cost estimate.
 const completedDestinationOptions: Record<
   Lang,
   { value: string; label: string }[]
