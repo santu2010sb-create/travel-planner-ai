@@ -314,3 +314,23 @@ test('stops after three transient Gemini failures', () => {
   assert.equal(calls, 3)
   assert.deepEqual(waits, [1000, 2000])
 })
+
+test('accepts the second West Bengal destination batch and normalizes Bengali/Hindi names', () => {
+  for (const [name, canonical] of [
+    ['পুরুলিয়া', 'Purulia / Ayodhya Hills'],
+    ['अयोध्या पहाड़ियाँ', 'Purulia / Ayodhya Hills'],
+    ['মুকুটমণিপুর', 'Mukutmanipur'],
+    ['झाड़ग्राम', 'Jhargram'],
+    ['বকখালি', 'Bakkhali'],
+  ]) {
+    assert.equal(context.canonicalDestinationForResearch_(name), canonical)
+    assert.equal(context.validateInput({ ...validInput, destination: name }), null)
+  }
+})
+
+test('provides planning safeguards for the second West Bengal destination batch', () => {
+  assert.match(context.getDestinationPlanningNotes_('পুরুলিয়া'), /Ayodhya Hills/)
+  assert.match(context.getDestinationPlanningNotes_('মুকুটমণিপুর'), /Kangsabati Dam/)
+  assert.match(context.getDestinationPlanningNotes_('ঝাড়গ্রাম'), /authorised/)
+  assert.match(context.getDestinationPlanningNotes_('বকখালি'), /tides/)
+})
