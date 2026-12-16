@@ -186,7 +186,7 @@ function canonicalDestinationForResearch_(destination) {
     'মুর্শিদাবাদ': 'Murshidabad', 'मुर्शिदाबाद': 'Murshidabad',
     'মায়াপুর': 'Mayapur / Nabadwip', 'নবদ্বীপ': 'Mayapur / Nabadwip', 'मायापुर': 'Mayapur / Nabadwip',
     'কোচবিহার': 'Cooch Behar', 'कूचबिहार': 'Cooch Behar',
-    'পুরুলিয়া': 'Purulia / Ayodhya Hills', 'অযোধ্যা পাহাড়': 'Purulia / Ayodhya Hills', 'पुरुलिया': 'Purulia / Ayodhya Hills',
+    'পুরুলিয়া': 'Purulia / Ayodhya Hills', 'অযোধ্যা পাহাড়': 'Purulia / Ayodhya Hills', 'पुरुलिया': 'Purulia / Ayodhya Hills', 'अयोध्या पहाड़ियाँ': 'Purulia / Ayodhya Hills',
     'মুকুটমণিপুর': 'Mukutmanipur', 'मुकुटमणिपुर': 'Mukutmanipur',
     'ঝাড়গ্রাম': 'Jhargram', 'ঝাড়গ্রাম': 'Jhargram', 'झाड़ग्राम': 'Jhargram',
     'বকখালি': 'Bakkhali', 'বকখালী': 'Bakkhali', 'बक्खाली': 'Bakkhali'
