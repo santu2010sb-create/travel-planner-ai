@@ -710,8 +710,7 @@ const places = [
   {
     name: 'Goa',
     country: 'Goa, India',
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
     icon: Palmtree,
     tag: 'Coastal heritage and beach escapes',
   },
@@ -996,8 +995,7 @@ type DestinationSamplePlan = {
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
   Goa: {
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
     alt: 'Fort Aguada overlooking the Arabian Sea',
     caption: 'Fort Aguada, North Goa',
     days: {
