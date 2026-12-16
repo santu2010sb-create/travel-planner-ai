@@ -631,7 +631,7 @@ const places = [
     name: 'Shantiniketan / Bolpur',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Amar_Kutir_Santiniketan.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/INSIDE%20VIEW%20UPASANA%20GRIHA%20SANTINIKETAN%20VISVA%20BHARATI.jpg',
     icon: Compass,
     tag: 'Tagore heritage, art and Baul culture',
   },
@@ -639,7 +639,7 @@ const places = [
     name: 'Bishnupur',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Jor_Bangla_Temple_Bishnupur.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jore%20Bangla%20Temple.Bishnupur.jpg',
     icon: Compass,
     tag: 'Terracotta temples and Bishnupur gharana',
   },
@@ -647,7 +647,7 @@ const places = [
     name: 'Dooars (Lataguri)',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Gorumara_National_Park.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Gorumara%20National%20Park%20-%20Lataguri%20-%20Jalpaiguri%2020211218%20130411.jpg',
     icon: Palmtree,
     tag: 'Forests, tea gardens and wildlife gateways',
   },
@@ -671,7 +671,7 @@ const places = [
     name: 'Cooch Behar',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Cooch_Behar_Palace.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/COOCH%20BEHAR%20PALACE.jpg',
     icon: Compass,
     tag: 'Royal heritage and North Bengal culture',
   },
@@ -679,7 +679,7 @@ const places = [
     name: 'Purulia / Ayodhya Hills',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Ayodhya_Hills_Purulia.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Ayodha%20Hills.jpg',
     icon: Mountain,
     tag: 'Rocky hills, forests and rural escapes',
   },
@@ -687,7 +687,7 @@ const places = [
     name: 'Mukutmanipur',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur_Dam.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur%20dam.jpg',
     icon: Palmtree,
     tag: 'Dam, reservoir and quiet nature',
   },
@@ -695,7 +695,7 @@ const places = [
     name: 'Jhargram',
     country: 'West Bengal, India',
     image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram_Raj_Palace.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram%20Palace.jpg',
     icon: Compass,
     tag: 'Forest heritage and tribal culture',
   },
@@ -2456,20 +2456,33 @@ function App() {
             costEstimate={costEstimate}
           />
           <div className="cost-estimate-card" aria-live="polite">
-            <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
+            {costEstimate?.rateStatus === 'PLACEHOLDER' && (
+              <p className="cost-estimate-demo-banner">{ct.demoBanner}</p>
+            )}
             <div className="cost-estimate-heading">
               <div>
                 <div className="kicker">DETERMINISTIC COST PREVIEW</div>
                 <h3>
-                  {lang === 'bn'
-                    ? 'প্রাথমিক খরচের হিসাব'
-                    : lang === 'hi'
-                      ? 'प्रारंभिक लागत अनुमान'
-                      : 'Starter cost estimate'}
+                  {costEstimate
+                    ? lang === 'bn'
+                      ? 'প্রাথমিক খরচের হিসাব'
+                      : lang === 'hi'
+                        ? 'प्रारंभिक लागत अनुमान'
+                        : 'Starter cost estimate'
+                    : lang === 'bn'
+                      ? 'এখনও খরচের হিসাব উপলভ্য নয়'
+                      : lang === 'hi'
+                        ? 'लागत अनुमान अभी उपलब्ध नहीं'
+                        : 'Cost estimate not available yet'}
                 </h3>
               </div>
               <span className="estimate-label">
-                {costEstimate?.rateSource ?? 'Market reference – placeholder'}
+                {costEstimate?.rateSource ??
+                  (lang === 'bn'
+                    ? 'যাচাইকৃত রেটের অপেক্ষায়'
+                    : lang === 'hi'
+                      ? 'सत्यापित दरों की प्रतीक्षा'
+                      : 'Awaiting verified rates')}
               </span>
             </div>
             {costEstimate ? (
