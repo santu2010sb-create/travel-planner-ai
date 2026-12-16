@@ -342,7 +342,7 @@ test('provides planning safeguards for the second West Bengal destination batch'
 })
 
 test('accepts Goa as an India destination and recognises Bengali/Hindi aliases', () => {
-  for (const name of ['Goa', 'गोवा']) {
+  for (const name of ['Goa', 'গোয়া', 'गोवा']) {
     assert.equal(context.canonicalDestinationForResearch_(name), 'Goa')
     assert.equal(
       context.validateInput({ ...validInput, destination: name }),
