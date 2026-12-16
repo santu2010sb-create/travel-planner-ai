@@ -3,7 +3,7 @@
     "status": "PLACEHOLDER",
     "currency": "INR",
     "lastUpdated": "2026-12-06",
-    "notice": "All numeric values including route distances are editable PLACEHOLDER assumptions, not verified fares, road distances or market rates. Replace and verify before customer quotations. New West Bengal destination route and rate fields are zeroed until researched; do not interpret zero as free travel.",
+    "notice": "All numeric values including route distances are editable PLACEHOLDER assumptions, not verified fares, road distances or market rates. Replace and verify before customer quotations. New West Bengal destination route and rate fields are zeroed until researched; do not interpret zero as free travel. Four additional West Bengal destinations (Purulia/Ayodhya Hills, Mukutmanipur, Jhargram and Bakkhali) have zeroed PLACEHOLDER rates and route distances until researched; zero is not free travel.",
     "childPolicy": {
       "childUnderAge": 5,
       "foodShare": 0.5,
@@ -1028,6 +1028,214 @@
       "tollParkingPerDay": {
         "low": 150,
         "high": 500
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "purulia-ayodhya-hills": {
+      "label": "Purulia / Ayodhya Hills",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 0,
+          "high": 0
+        },
+        "standard": {
+          "low": 0,
+          "high": 0
+        },
+        "premium": {
+          "low": 0,
+          "high": 0
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 0,
+        "high": 0
+      },
+      "intercityPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "activitiesPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 0,
+        "high": 0
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "mukutmanipur": {
+      "label": "Mukutmanipur",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 0,
+          "high": 0
+        },
+        "standard": {
+          "low": 0,
+          "high": 0
+        },
+        "premium": {
+          "low": 0,
+          "high": 0
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 0,
+        "high": 0
+      },
+      "intercityPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "activitiesPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 0,
+        "high": 0
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "jhargram": {
+      "label": "Jhargram",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 0,
+          "high": 0
+        },
+        "standard": {
+          "low": 0,
+          "high": 0
+        },
+        "premium": {
+          "low": 0,
+          "high": 0
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 0,
+        "high": 0
+      },
+      "intercityPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "activitiesPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 0,
+        "high": 0
+      },
+      "routes": {
+        "kolkata": {
+          "distanceKmOneWay": 0,
+          "intercityFarePerPersonOneWay": {
+            "low": 0,
+            "high": 0
+          },
+          "roundTripToll": {
+            "low": 0,
+            "high": 0
+          },
+          "carHireRouteApplicable": true
+        }
+      }
+    },
+    "bakkhali": {
+      "label": "Bakkhali",
+      "dailyKm": 0,
+      "hotelPerRoomNight": {
+        "budget": {
+          "low": 0,
+          "high": 0
+        },
+        "standard": {
+          "low": 0,
+          "high": 0
+        },
+        "premium": {
+          "low": 0,
+          "high": 0
+        }
+      },
+      "foodPerPersonDay": {
+        "low": 0,
+        "high": 0
+      },
+      "intercityPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "activitiesPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "permitPerPerson": {
+        "low": 0,
+        "high": 0
+      },
+      "tollParkingPerDay": {
+        "low": 0,
+        "high": 0
       },
       "routes": {
         "kolkata": {
