@@ -1,6 +1,6 @@
 # India Destination Expansion — Research & Implementation Plan
 
-**Status:** Goa frontend/AI planning support is being added in the expansion branch. Cost estimates remain unsupported until route and rate inputs are independently researched; this is not a production release.  
+**Status:** Goa is now in the English/Bengali/Hindi picker and has a three-language sample itinerary, English destination guide, PDF imagery/resource links and AI planning safeguards in this expansion branch. Cost estimates remain unsupported until route and rate inputs are independently researched; this is not a production release.  
 **Project rule:** India-only expansion. No invented rates, live inventory, operator endorsements or booking confirmations.
 
 ## Delivery order
@@ -14,7 +14,7 @@ The previously discussed candidate batch is retained, with practical staging so 
 
 The existing product roadmap lists East/North-East before West/Central and South. This document records the user-approved Goa/Kerala/Rajasthan candidates while keeping North-East in the same expansion programme; implementation can be split into reviewable batches.
 
-## First implementation increment — Goa\n\n- Added Goa to the English, Bengali and Hindi destination picker and the English destination overview.\n- Added an illustrative Goa image set for PDF export and destination-specific official/third-party links for accommodation discovery, local taxi, GTDC tours, trains and flights. Links are discovery/booking destinations, not endorsements or confirmations.\n- Added AI-side Goa alias support and curated regional route/safety instructions, with tests.\n- The deterministic cost engine intentionally does not yet calculate Goa. Do not interpret an absent estimate as zero cost. Add a destination cost schema only after route distances and provider fares are verified or clearly marked as non-zero placeholders with a strong warning.\n\n## Destination design requirements
+## First implementation increment — Goa\n\n- Added Goa to the curated English, Bengali and Hindi destination picker, the destination overview and a three-language three-day sample itinerary.\n- Added an illustrative Goa image set for PDF export and destination-specific official/third-party links for accommodation discovery, local taxi, GTDC tours, trains and flights. Links are discovery/booking destinations, not endorsements or confirmations.\n- Added AI-side Goa alias support and curated regional route/safety instructions, with tests.\n- The deterministic cost engine intentionally does not yet calculate Goa. Do not interpret an absent estimate as zero cost. Add a destination cost schema only after route distances and provider fares are verified or clearly marked as non-zero placeholders with a strong warning.\n\n## Destination design requirements
 
 ### Goa
 - Avoid treating the whole state as one short sightseeing loop.
