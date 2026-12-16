@@ -341,7 +341,6 @@ test('provides planning safeguards for the second West Bengal destination batch'
   assert.match(context.getDestinationPlanningNotes_('বকখালি'), /tides/)
 })
 
-
 test('accepts Goa as an India destination and recognises Bengali/Hindi aliases', () => {
   for (const name of ['Goa', 'गोवा']) {
     assert.equal(context.canonicalDestinationForResearch_(name), 'Goa')
@@ -359,5 +358,8 @@ test('provides Goa-specific regional routing and beach-safety guardrails', () =>
   assert.match(notes, /South Goa/)
   assert.match(notes, /Never promise safe swimming/)
   assert.match(notes, /Dabolim/)
-  assert.match(context.buildPrompt_({ ...validInput, destination: 'Goa' }, []), /GOA COASTAL, HERITAGE AND REGIONAL-CLUSTER PLAN/)
+  assert.match(
+    context.buildPrompt_({ ...validInput, destination: 'Goa' }, []),
+    /GOA COASTAL, HERITAGE AND REGIONAL-CLUSTER PLAN/,
+  )
 })

@@ -524,8 +524,7 @@ const copy = {
       'Goa is a coastal state on India’s west coast with a layered history shaped by maritime trade and Portuguese-era heritage. Old Goa’s churches and convents form a UNESCO World Heritage site.',
     culture:
       'Goa’s Konkani-speaking communities have Hindu, Christian and other cultural traditions. Respect worship spaces, village customs and local rules at heritage sites.',
-    food:
-      'Explore Goan dishes such as fish curry rice, xacuti, cafreal, sorpotel and bebinca at established eateries. Ask about ingredients, allergens and dietary preferences.',
+    food: 'Explore Goan dishes such as fish curry rice, xacuti, cafreal, sorpotel and bebinca at established eateries. Ask about ingredients, allergens and dietary preferences.',
     attractions:
       'North Goa: Fort Aguada, Candolim, Calangute, Baga, Anjuna and Vagator. Panaji / Old Goa: Fontainhas, Basilica of Bom Jesus and Se Cathedral. South Goa: Colva, Benaulim, Agonda and Palolem. Dudhsagar and inland heritage/nature sites need separate transfer and access checks.',
     experience:
@@ -711,8 +710,7 @@ const places = [
   {
     name: 'Goa',
     country: 'Goa, India',
-    image:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
     icon: Palmtree,
     tag: 'Coastal heritage and beach escapes',
   },
