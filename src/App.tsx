@@ -929,11 +929,10 @@ function canonicalDestinationName(value: string): string {
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
 }
 
-// Only destinations with a curated guide, three-language sample plan and
-// destination-specific Apps Script planning notes are offered in this picker.
-// A destination may still have no deterministic cost estimate until verified
-// route and rate inputs exist; in that case show the explicit unsupported-rate
-// message rather than inventing a zero-cost estimate.
+// Keep the planner picker aligned with every destination card and the
+// Apps Script-supported India destination catalogue. Some destinations do not
+// yet have deterministic fares; those must show the unsupported-rate message,
+// never a fabricated zero-cost estimate.
 const completedDestinationOptions: Record<
   Lang,
   { value: string; label: string }[]
@@ -951,6 +950,16 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'Varanasi' },
     { value: 'Shimla', label: 'Shimla' },
     { value: 'Manali', label: 'Manali' },
+    { value: 'Shantiniketan / Bolpur', label: 'Shantiniketan / Bolpur' },
+    { value: 'Bishnupur', label: 'Bishnupur' },
+    { value: 'Dooars (Lataguri)', label: 'Dooars (Lataguri)' },
+    { value: 'Murshidabad', label: 'Murshidabad' },
+    { value: 'Mayapur / Nabadwip', label: 'Mayapur / Nabadwip' },
+    { value: 'Cooch Behar', label: 'Cooch Behar' },
+    { value: 'Purulia / Ayodhya Hills', label: 'Purulia / Ayodhya Hills' },
+    { value: 'Mukutmanipur', label: 'Mukutmanipur' },
+    { value: 'Jhargram', label: 'Jhargram' },
+    { value: 'Bakkhali', label: 'Bakkhali' },
     { value: 'Goa', label: 'Goa' },
   ],
   bn: [
@@ -966,6 +975,16 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'বারাণসী' },
     { value: 'Shimla', label: 'শিমলা' },
     { value: 'Manali', label: 'মানালি' },
+    { value: 'Shantiniketan / Bolpur', label: 'শান্তিনিকেতন / বোলপুর' },
+    { value: 'Bishnupur', label: 'বিষ্ণুপুর' },
+    { value: 'Dooars (Lataguri)', label: 'ডুয়ার্স (লাটাগুড়ি)' },
+    { value: 'Murshidabad', label: 'মুর্শিদাবাদ' },
+    { value: 'Mayapur / Nabadwip', label: 'মায়াপুর / নবদ্বীপ' },
+    { value: 'Cooch Behar', label: 'কোচবিহার' },
+    { value: 'Purulia / Ayodhya Hills', label: 'পুরুলিয়া / অযোধ্যা পাহাড়' },
+    { value: 'Mukutmanipur', label: 'মুকুটমণিপুর' },
+    { value: 'Jhargram', label: 'ঝাড়গ্রাম' },
+    { value: 'Bakkhali', label: 'বকখালি' },
     { value: 'Goa', label: 'গোয়া' },
   ],
   hi: [
@@ -981,6 +1000,16 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'वाराणसी' },
     { value: 'Shimla', label: 'शिमला' },
     { value: 'Manali', label: 'मनाली' },
+    { value: 'Shantiniketan / Bolpur', label: 'शांतिनिकेतन / बोलपुर' },
+    { value: 'Bishnupur', label: 'बिष्णुपुर' },
+    { value: 'Dooars (Lataguri)', label: 'डुआर्स (लाटागुड़ी)' },
+    { value: 'Murshidabad', label: 'मुर्शिदाबाद' },
+    { value: 'Mayapur / Nabadwip', label: 'मायापुर / नवद्वीप' },
+    { value: 'Cooch Behar', label: 'कूचबिहार' },
+    { value: 'Purulia / Ayodhya Hills', label: 'पुरुलिया / अयोध्या पहाड़ियाँ' },
+    { value: 'Mukutmanipur', label: 'मुकुटमणिपुर' },
+    { value: 'Jhargram', label: 'झाड़ग्राम' },
+    { value: 'Bakkhali', label: 'बक्खाली' },
     { value: 'Goa', label: 'गोवा' },
   ],
 }
