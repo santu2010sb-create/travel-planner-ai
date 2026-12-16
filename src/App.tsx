@@ -1950,6 +1950,9 @@ function App() {
   const update = (key: keyof Trip, value: string | number) =>
     setTrip((current) => {
       const next = { ...current, [key]: value }
+      if (key === 'destination' && value === 'Goa') {
+        next.travelMode = 'public-to-hub'
+      }
       if (key === 'adults' || key === 'children' || key === 'seniors') {
         const otherTravellers =
           (key === 'adults' ? 0 : Number(next.adults)) +
@@ -2208,7 +2211,14 @@ function App() {
                   value={trip.travelMode}
                   onChange={(e) => update('travelMode', e.target.value)}
                 >
-                  <option value="car-from-origin">{ct.carMode}</option>
+                  <option
+                    value="car-from-origin"
+                    disabled={trip.destination === 'Goa'}
+                  >
+                    {trip.destination === 'Goa'
+                      ? `${ct.carMode} — ${lang === 'bn' ? 'গোয়ার জন্য নয়' : lang === 'hi' ? 'गोवा के लिए नहीं' : 'not for Goa'}`
+                      : ct.carMode}
+                  </option>
                   <option value="public-to-hub">{ct.publicMode}</option>
                 </select>
               </label>
