@@ -146,6 +146,7 @@ const copy = {
       'Mukutmanipur',
       'Jhargram',
       'Bakkhali',
+      'Goa',
     ],
     destinationDesc: [
       'Sea beaches & coastal escapes',
@@ -170,6 +171,7 @@ const copy = {
       'Kangsabati reservoir and dam views',
       'Forests, heritage and local culture',
       'Quiet beaches and coastal escapes',
+      'Coastal heritage and beach escapes',
     ],
     currency: 'INR',
   },
@@ -264,6 +266,7 @@ const copy = {
       'মুকুটমণিপুর',
       'ঝাড়গ্রাম',
       'বকখালি',
+      'গোয়া',
     ],
     destinationDesc: [
       'সমুদ্রসৈকত ও উপকূল',
@@ -288,10 +291,7 @@ const copy = {
       'কংসাবতী জলাধার ও বাঁধের দৃশ্য',
       'অরণ্য, ঐতিহ্য ও স্থানীয় সংস্কৃতি',
       'নিরিবিলি সমুদ্রসৈকত ও উপকূল',
-      'অযোধ্যা পাহাড়, ঝরনা ও গ্রামীণ প্রকৃতি',
-      'কংসাবতী জলাধার ও বাঁধের দৃশ্য',
-      'অরণ্য, ঐতিহ্য ও স্থানীয় সংস্কৃতি',
-      'নিরিবিলি সমুদ্রসৈকত ও উপকূল',
+      'উপকূল, ঐতিহ্য ও সমুদ্রসৈকত',
     ],
     currency: 'INR',
   },
@@ -379,6 +379,7 @@ const copy = {
       'मुकुटमणिपुर',
       'झाड़ग्राम',
       'बक्खाली',
+      'गोवा',
     ],
     destinationDesc: [
       'समुद्र तट और तटीय सैर',
@@ -403,10 +404,7 @@ const copy = {
       'कांग्साबती जलाशय और बांध के दृश्य',
       'वन, विरासत और स्थानीय संस्कृति',
       'शांत समुद्र तट और तटीय सैर',
-      'अयोध्या पहाड़ियाँ, झरने और ग्रामीण प्रकृति',
-      'कांग्साबती जलाशय और बांध के दृश्य',
-      'वन, विरासत और स्थानीय संस्कृति',
-      'शांत समुद्र तट और तटीय सैर',
+      'तटीय विरासत और समुद्र तट',
     ],
     currency: 'INR',
   },
@@ -520,6 +518,17 @@ const copy = {
       'Cooch Behar Palace, Madan Mohan Temple, Sagar Dighi and nearby heritage sites; confirm palace museum access and weekly closures.',
     experience:
       'A 1–2 day heritage visit can be combined with a separately routed North Bengal itinerary, but do not compress long inter-district transfers into a sightseeing day.',
+  },
+  Goa: {
+    history:
+      'Goa is a coastal state on India’s west coast with a layered history shaped by maritime trade and Portuguese-era heritage. Old Goa’s churches and convents form a UNESCO World Heritage site.',
+    culture:
+      'Goa’s Konkani-speaking communities have Hindu, Christian and other cultural traditions. Respect worship spaces, village customs and local rules at heritage sites.',
+    food: 'Explore Goan dishes such as fish curry rice, xacuti, cafreal, sorpotel and bebinca at established eateries. Ask about ingredients, allergens and dietary preferences.',
+    attractions:
+      'North Goa: Fort Aguada, Candolim, Calangute, Baga, Anjuna and Vagator. Panaji / Old Goa: Fontainhas, Basilica of Bom Jesus and Se Cathedral. South Goa: Colva, Benaulim, Agonda and Palolem. Dudhsagar and inland heritage/nature sites need separate transfer and access checks.',
+    experience:
+      'Plan Goa by geographic clusters rather than crossing the state repeatedly. Keep arrival and departure days light, compare local taxi and rental options, and verify seasonal operations, access and safety notices before travel.',
   },
 }
 
@@ -697,6 +706,13 @@ const places = [
       'https://commons.wikimedia.org/wiki/Special:FilePath/Bakkhali_Beach.jpg',
     icon: Palmtree,
     tag: 'Quiet coastal and beach getaway',
+  },
+  {
+    name: 'Goa',
+    country: 'Goa, India',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    icon: Palmtree,
+    tag: 'Coastal heritage and beach escapes',
   },
 ]
 
@@ -906,6 +922,8 @@ function canonicalDestinationName(value: string): string {
     शिमला: 'Shimla',
     মানালি: 'Manali',
     मनाली: 'Manali',
+    গোয়া: 'Goa',
+    गोवा: 'Goa',
   }
   const trimmed = value.trim()
   return aliases[trimmed.toLowerCase()] || aliases[trimmed] || trimmed
@@ -913,7 +931,9 @@ function canonicalDestinationName(value: string): string {
 
 // Only destinations with a curated guide, three-language sample plan and
 // destination-specific Apps Script planning notes are offered in this picker.
-// Add a destination here only after its full destination work is complete.
+// A destination may still have no deterministic cost estimate until verified
+// route and rate inputs exist; in that case show the explicit unsupported-rate
+// message rather than inventing a zero-cost estimate.
 const completedDestinationOptions: Record<
   Lang,
   { value: string; label: string }[]
@@ -931,6 +951,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'Varanasi' },
     { value: 'Shimla', label: 'Shimla' },
     { value: 'Manali', label: 'Manali' },
+    { value: 'Goa', label: 'Goa' },
   ],
   bn: [
     { value: 'Digha', label: 'দিঘা' },
@@ -945,6 +966,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'বারাণসী' },
     { value: 'Shimla', label: 'শিমলা' },
     { value: 'Manali', label: 'মানালি' },
+    { value: 'Goa', label: 'গোয়া' },
   ],
   hi: [
     { value: 'Digha', label: 'दीघा' },
@@ -959,6 +981,7 @@ const completedDestinationOptions: Record<
     { value: 'Varanasi', label: 'वाराणसी' },
     { value: 'Shimla', label: 'शिमला' },
     { value: 'Manali', label: 'मनाली' },
+    { value: 'Goa', label: 'गोवा' },
   ],
 }
 
@@ -971,6 +994,64 @@ type DestinationSamplePlan = {
 }
 
 const destinationSamplePlans: Record<string, DestinationSamplePlan> = {
+  Goa: {
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/FortAguada.jpg',
+    alt: 'Fort Aguada overlooking the Arabian Sea',
+    caption: 'Fort Aguada, North Goa',
+    days: {
+      en: [
+        {
+          title: 'Arrive in Goa & settle in',
+          description:
+            'Arrive at Dabolim or Manohar International Airport, transfer to your stay and keep the first evening local. Match the transfer to your actual airport and accommodation area.',
+        },
+        {
+          title: 'North Goa heritage & coast',
+          description:
+            'Group Fort Aguada, Candolim and one or two nearby beaches such as Calangute or Anjuna. Check monument access, road conditions and beach flags; do not enter the sea when warned.',
+        },
+        {
+          title: 'Panaji / Old Goa or South Goa & departure',
+          description:
+            'Choose either Panaji and Old Goa heritage OR a South Goa coastal area such as Colva or Palolem, depending on your departure airport and time. Do not combine distant clusters in a rushed day.',
+        },
+      ],
+      bn: [
+        {
+          title: 'গোয়ায় পৌঁছে হোটেলে ওঠা',
+          description:
+            'Dabolim অথবা Manohar International Airport-এ পৌঁছে নিজের হোটেলে যান। কোন বিমানবন্দরে নামছেন এবং হোটেল কোথায়—তার ভিত্তিতে গাড়ির ব্যবস্থা করুন। প্রথম দিন হালকা রাখুন।',
+        },
+        {
+          title: 'উত্তর গোয়া: ঐতিহ্য ও সমুদ্রতট',
+          description:
+            'Fort Aguada, Candolim এবং কাছাকাছি Calangute অথবা Anjuna-র মধ্যে এক-দুটি জায়গা বেছে নিন। দুর্গে প্রবেশের নিয়ম, রাস্তার অবস্থা ও সমুদ্রসৈকতের সতর্কতা যাচাই করুন। নিষেধ থাকলে সমুদ্রে নামবেন না।',
+        },
+        {
+          title: 'পানাজি–ওল্ড গোয়া অথবা দক্ষিণ গোয়া ও ফেরা',
+          description:
+            'ফেরার সময় ও বিমানবন্দরের অবস্থান অনুযায়ী Panaji ও Old Goa-র ঐতিহ্যস্থল অথবা Colva/Palolem-এর মতো দক্ষিণ গোয়ার একটি এলাকা বেছে নিন। দূরের দুই অঞ্চল একই দিনে তাড়াহুড়ো করে ঘুরবেন না।',
+        },
+      ],
+      hi: [
+        {
+          title: 'गोवा पहुँचें और होटल में ठहरें',
+          description:
+            'डाबोलिम या मनोहर अंतरराष्ट्रीय हवाई अड्डे पर पहुँचें और अपने होटल तक जाएँ। वास्तविक हवाई अड्डे और होटल के स्थान के अनुसार स्थानीय वाहन चुनें। पहला दिन हल्का रखें।',
+        },
+        {
+          title: 'उत्तर गोवा: विरासत और समुद्र तट',
+          description:
+            'फोर्ट अगुआड़ा, कैंडोलिम और पास के कैलंगुट या अंजुना में से एक-दो स्थान चुनें। किले में प्रवेश, सड़क की स्थिति और समुद्र तट के चेतावनी संकेत जाँचें। चेतावनी होने पर समुद्र में न उतरें।',
+        },
+        {
+          title: 'पणजी–ओल्ड गोवा या दक्षिण गोवा और वापसी',
+          description:
+            'वापसी के समय और हवाई अड्डे के अनुसार पणजी तथा ओल्ड गोवा की विरासत या कोलवा/पालोलेम जैसे दक्षिण गोवा के एक क्षेत्र को चुनें। दूर के दोनों क्षेत्रों को एक जल्दबाज़ दिन में न जोड़ें।',
+        },
+      ],
+    },
+  },
   Digha: {
     image:
       'https://commons.wikimedia.org/wiki/Special:FilePath/Digha_Sea_Beach.jpg',
@@ -1869,6 +1950,9 @@ function App() {
   const update = (key: keyof Trip, value: string | number) =>
     setTrip((current) => {
       const next = { ...current, [key]: value }
+      if (key === 'destination' && value === 'Goa') {
+        next.travelMode = 'public-to-hub'
+      }
       if (key === 'adults' || key === 'children' || key === 'seniors') {
         const otherTravellers =
           (key === 'adults' ? 0 : Number(next.adults)) +
@@ -2127,7 +2211,14 @@ function App() {
                   value={trip.travelMode}
                   onChange={(e) => update('travelMode', e.target.value)}
                 >
-                  <option value="car-from-origin">{ct.carMode}</option>
+                  <option
+                    value="car-from-origin"
+                    disabled={trip.destination === 'Goa'}
+                  >
+                    {trip.destination === 'Goa'
+                      ? `${ct.carMode} — ${lang === 'bn' ? 'গোয়ার জন্য নয়' : lang === 'hi' ? 'गोवा के लिए नहीं' : 'not for Goa'}`
+                      : ct.carMode}
+                  </option>
                   <option value="public-to-hub">{ct.publicMode}</option>
                 </select>
               </label>

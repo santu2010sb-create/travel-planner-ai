@@ -599,3 +599,16 @@ describe('agency rate source selection', () => {
     expect(result.ratesMayBeOutdated).toBe(true)
   })
 })
+
+describe('Goa expansion release gate', () => {
+  it('does not invent a Goa cost estimate before route and rate data are verified', () => {
+    const result = calculateTripCost({
+      origin: 'Kolkata',
+      destination: 'Goa',
+      days: 4,
+      adults: 2,
+      travelMode: 'public-to-hub',
+    })
+    expect(result).toMatchObject({ error: 'destination-not-found' })
+  })
+})

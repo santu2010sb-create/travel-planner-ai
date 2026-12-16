@@ -115,6 +115,23 @@ function MarkdownMessage({ content }: { content: string }) {
 type PdfPhoto = { src: string; alt: string; caption: string }
 
 const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
+  goa: [
+    {
+      src: 'photo-1512343879784-a960bf40e7f2',
+      alt: 'Goa coastline and palm-lined beach',
+      caption: 'Goa coastal scenery · illustrative image',
+    },
+    {
+      src: 'photo-1519046904884-53103b34b206',
+      alt: 'Sandy tropical beach',
+      caption: 'Beach inspiration · illustrative image',
+    },
+    {
+      src: 'photo-1500375592092-40eb2168fd21',
+      alt: 'Ocean waves and shoreline',
+      caption: 'Arabian Sea coast inspiration · illustrative image',
+    },
+  ],
   digha: [
     {
       src: 'photo-1500375592092-40eb2168fd21',
@@ -354,6 +371,59 @@ function getTravelResourceLinks(destination: string): TravelResourceLink[] {
   const place = encodeURIComponent(destination.trim())
   const mapsSearch = (query: string) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ' in ' + destination)}`
+
+  if (/^goa$/i.test(destination.trim())) {
+    return [
+      {
+        category: 'Official destination information',
+        title: 'Goa Tourism — official visitor information',
+        url: 'https://goa-tourism.com/',
+        note: 'Check current visitor guidance, attractions, seasonal information and official advisories.',
+      },
+      {
+        category: 'Hotels',
+        title: 'GTDC accommodation and activities portal',
+        url: 'https://bookings.goa-tourism.com/',
+        note: 'Government tourism corporation portal; confirm the exact property, inclusions, taxes and cancellation terms.',
+      },
+      {
+        category: 'Hotels',
+        title: 'Compare hotels in Goa on Booking.com',
+        url: 'https://www.booking.com/searchresults.html?ss=Goa%2C%20India',
+        note: 'Compare recent reviews, location, taxes and cancellation terms before paying.',
+      },
+      {
+        category: 'Local transport',
+        title: 'GoaMiles — local taxi information and booking',
+        url: 'https://www.goamiles.com/',
+        note: 'Check current service area, fare estimate, vehicle class and booking confirmation in the official service.',
+      },
+      {
+        category: 'Local sightseeing',
+        title: 'GTDC official tours',
+        url: 'https://goa-tourism.com/booking-type/tours/',
+        note: 'Check current tour routes, operating days, departure point and availability before booking.',
+      },
+      {
+        category: 'Local sightseeing',
+        title: 'Find local sightseeing operators in Goa',
+        url: mapsSearch('registered local sightseeing tour operators'),
+        note: 'Verify current tourism registration, recent reviews, inclusions, guide credentials and pickup arrangements.',
+      },
+      {
+        category: 'Intercity transport',
+        title: 'IRCTC train booking',
+        url: 'https://www.irctc.co.in/nget/train-search',
+        note: 'Official railway booking portal; compare arrival stations and onward transfer time.',
+      },
+      {
+        category: 'Intercity transport',
+        title: 'Search flights to Goa',
+        url: 'https://www.google.com/travel/flights',
+        note: 'Compare Dabolim (GOI) and Manohar International (GOX); verify airport, baggage, fare rules and onward transfer.',
+      },
+    ]
+  }
 
   return [
     {
