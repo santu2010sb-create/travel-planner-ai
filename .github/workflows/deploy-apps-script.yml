@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'apps-script/**'
+      - '.claspignore'
 
 permissions:
   contents: read
