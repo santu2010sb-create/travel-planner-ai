@@ -42,7 +42,6 @@ jobs:
         run: clasp push --force
 
       - name: Update existing Apps Script deployment
-        env:
         run: |
           # Keep this ID aligned with the public /exec URL in src/config.ts.
           clasp deploy --deploymentId "AKfycby6HM4GPrTKDxy_J1mKU-td-SBt18TRQHIof3V6AOpXOiBF3Dr68dDXJNynLybtyN-33w" --description "Travel Planner AI backend - ${GITHUB_SHA}"
