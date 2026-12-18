@@ -1,0 +1,5 @@
+apps-script/tests/**
+**/*.test.js
+**/*.spec.js
+**/*.test.gs
+**/*.spec.gs
