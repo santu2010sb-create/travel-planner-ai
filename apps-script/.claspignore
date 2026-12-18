@@ -1,4 +1,7 @@
+tests/
 tests/**
+/tests/**
+**/Code.test.gs
 **/*.test.js
 **/*.spec.js
 **/*.test.gs
