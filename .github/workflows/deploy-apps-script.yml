@@ -43,7 +43,6 @@ jobs:
 
       - name: Update existing Apps Script deployment
         env:
-          DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DEPLOYMENT_ID }}
         run: |
-          test -n "$DEPLOYMENT_ID" || (echo "Missing APPS_SCRIPT_DEPLOYMENT_ID secret" && exit 1)
-          clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "Travel Planner AI backend - ${GITHUB_SHA}"
+          # Keep this ID aligned with the public /exec URL in src/config.ts.
+          clasp deploy --deploymentId "AKfycby6HM4GPrTKDxy_J1mKU-td-SBt18TRQHIof3V6AOpXOiBF3Dr68dDXJNynLybtyN-33w" --description "Travel Planner AI backend - ${GITHUB_SHA}"
