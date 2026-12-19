@@ -112,6 +112,66 @@ function MarkdownMessage({ content }: { content: string }) {
   )
 }
 
+type TravelApiResponse = {
+  answer?: string
+  sources?: { title: string; url: string }[]
+  error?: string
+  message?: string
+}
+
+function requestTravelPlan(
+  payload: Record<string, unknown>,
+): Promise<TravelApiResponse> {
+  return new Promise((resolve, reject) => {
+    const callbackName = `__travelPlannerCallback_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+    const script = document.createElement('script')
+    const cleanup = () => {
+      delete (window as unknown as Record<string, unknown>)[callbackName]
+      script.remove()
+    }
+    const timer = window.setTimeout(() => {
+      cleanup()
+      reject(
+        new Error(
+          'The travel service took too long to respond. Please try again.',
+        ),
+      )
+    }, 60000)
+    ;(window as unknown as Record<string, unknown>)[callbackName] = (
+      data: TravelApiResponse,
+    ) => {
+      window.clearTimeout(timer)
+      cleanup()
+      resolve(data)
+    }
+    const query = new URLSearchParams({
+      callback: callbackName,
+      payload: JSON.stringify(payload),
+    })
+    const url = `${TRAVEL_API_URL}?${query.toString()}`
+    if (url.length > 7500) {
+      window.clearTimeout(timer)
+      cleanup()
+      reject(
+        new Error(
+          'Your request is too long. Please shorten the message and try again.',
+        ),
+      )
+      return
+    }
+    script.src = url
+    script.async = true
+    script.onerror = () => {
+      window.clearTimeout(timer)
+      cleanup()
+      reject(
+        new Error('Could not connect to the travel service. Please try again.'),
+      )
+    }
+    document.head.appendChild(script)
+  })
+}
+
 type PdfPhoto = { src: string; alt: string; caption: string }
 
 const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
@@ -708,52 +768,47 @@ export default function TravelChat({
     setLoading(true)
 
     try {
-      const response = await fetch(TRAVEL_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          destination,
-          origin,
-          startDate,
-          days,
-          travellers,
-          adults,
-          children,
-          youngChildren,
-          seniors,
-          budget,
-          vehicle,
-          hotelCategory,
-          season,
-          travelMode,
-          style,
-          costEstimate: costEstimate
-            ? {
-                total: costEstimate.total,
-                perPerson: costEstimate.perPerson,
-                perDay: costEstimate.perDay,
-                rateStatus: costEstimate.rateStatus,
-                agencySample: costEstimate.agencySample,
-                ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
-                confirmBeforeBooking: costEstimate.confirmBeforeBooking,
-                rateSource: costEstimate.rateSource,
-                rateUpdatedAt: costEstimate.rateUpdatedAt,
-                lines: costEstimate.lines.map((line) => ({
-                  key: line.key,
-                  amount: line.amount,
-                })),
-              }
-            : null,
-          language: lang,
-          message,
-          history: messages.slice(-4).map(({ role, content }) => ({
-            role,
-            content: content.slice(0, 800),
-          })),
-        }),
+      const data = await requestTravelPlan({
+        destination,
+        origin,
+        startDate,
+        days,
+        travellers,
+        adults,
+        children,
+        youngChildren,
+        seniors,
+        budget,
+        vehicle,
+        hotelCategory,
+        season,
+        travelMode,
+        style,
+        costEstimate: costEstimate
+          ? {
+              total: costEstimate.total,
+              perPerson: costEstimate.perPerson,
+              perDay: costEstimate.perDay,
+              rateStatus: costEstimate.rateStatus,
+              agencySample: costEstimate.agencySample,
+              ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
+              confirmBeforeBooking: costEstimate.confirmBeforeBooking,
+              rateSource: costEstimate.rateSource,
+              rateUpdatedAt: costEstimate.rateUpdatedAt,
+              lines: costEstimate.lines.map((line) => ({
+                key: line.key,
+                amount: line.amount,
+              })),
+            }
+          : null,
+        language: lang,
+        message,
+        history: messages.slice(-4).map(({ role, content }) => ({
+          role,
+          content: content.slice(0, 800),
+        })),
       })
-      const data = await response.json()
-      if (!response.ok || !data.answer) {
+      if (!data.answer) {
         if (data.error === 'ai-temporarily-unavailable') {
           throw new Error(t.temporary)
         }
