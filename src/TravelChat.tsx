@@ -119,7 +119,9 @@ type TravelApiResponse = {
   message?: string
 }
 
-function requestTravelPlan(payload: Record<string, unknown>): Promise<TravelApiResponse> {
+function requestTravelPlan(
+  payload: Record<string, unknown>,
+): Promise<TravelApiResponse> {
   return new Promise((resolve, reject) => {
     const callbackName = `__travelPlannerCallback_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
     const script = document.createElement('script')
@@ -129,9 +131,15 @@ function requestTravelPlan(payload: Record<string, unknown>): Promise<TravelApiR
     }
     const timer = window.setTimeout(() => {
       cleanup()
-      reject(new Error('The travel service took too long to respond. Please try again.'))
+      reject(
+        new Error(
+          'The travel service took too long to respond. Please try again.',
+        ),
+      )
     }, 60000)
-    ;(window as unknown as Record<string, unknown>)[callbackName] = (data: TravelApiResponse) => {
+    ;(window as unknown as Record<string, unknown>)[callbackName] = (
+      data: TravelApiResponse,
+    ) => {
       window.clearTimeout(timer)
       cleanup()
       resolve(data)
@@ -144,7 +152,11 @@ function requestTravelPlan(payload: Record<string, unknown>): Promise<TravelApiR
     if (url.length > 7500) {
       window.clearTimeout(timer)
       cleanup()
-      reject(new Error('Your request is too long. Please shorten the message and try again.'))
+      reject(
+        new Error(
+          'Your request is too long. Please shorten the message and try again.',
+        ),
+      )
       return
     }
     script.src = url
@@ -152,7 +164,9 @@ function requestTravelPlan(payload: Record<string, unknown>): Promise<TravelApiR
     script.onerror = () => {
       window.clearTimeout(timer)
       cleanup()
-      reject(new Error('Could not connect to the travel service. Please try again.'))
+      reject(
+        new Error('Could not connect to the travel service. Please try again.'),
+      )
     }
     document.head.appendChild(script)
   })
@@ -755,44 +769,44 @@ export default function TravelChat({
 
     try {
       const data = await requestTravelPlan({
-          destination,
-          origin,
-          startDate,
-          days,
-          travellers,
-          adults,
-          children,
-          youngChildren,
-          seniors,
-          budget,
-          vehicle,
-          hotelCategory,
-          season,
-          travelMode,
-          style,
-          costEstimate: costEstimate
-            ? {
-                total: costEstimate.total,
-                perPerson: costEstimate.perPerson,
-                perDay: costEstimate.perDay,
-                rateStatus: costEstimate.rateStatus,
-                agencySample: costEstimate.agencySample,
-                ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
-                confirmBeforeBooking: costEstimate.confirmBeforeBooking,
-                rateSource: costEstimate.rateSource,
-                rateUpdatedAt: costEstimate.rateUpdatedAt,
-                lines: costEstimate.lines.map((line) => ({
-                  key: line.key,
-                  amount: line.amount,
-                })),
-              }
-            : null,
-          language: lang,
-          message,
-          history: messages.slice(-4).map(({ role, content }) => ({
-            role,
-            content: content.slice(0, 800),
-          })),
+        destination,
+        origin,
+        startDate,
+        days,
+        travellers,
+        adults,
+        children,
+        youngChildren,
+        seniors,
+        budget,
+        vehicle,
+        hotelCategory,
+        season,
+        travelMode,
+        style,
+        costEstimate: costEstimate
+          ? {
+              total: costEstimate.total,
+              perPerson: costEstimate.perPerson,
+              perDay: costEstimate.perDay,
+              rateStatus: costEstimate.rateStatus,
+              agencySample: costEstimate.agencySample,
+              ratesMayBeOutdated: costEstimate.ratesMayBeOutdated,
+              confirmBeforeBooking: costEstimate.confirmBeforeBooking,
+              rateSource: costEstimate.rateSource,
+              rateUpdatedAt: costEstimate.rateUpdatedAt,
+              lines: costEstimate.lines.map((line) => ({
+                key: line.key,
+                amount: line.amount,
+              })),
+            }
+          : null,
+        language: lang,
+        message,
+        history: messages.slice(-4).map(({ role, content }) => ({
+          role,
+          content: content.slice(0, 800),
+        })),
       })
       if (!data.answer) {
         if (data.error === 'ai-temporarily-unavailable') {
