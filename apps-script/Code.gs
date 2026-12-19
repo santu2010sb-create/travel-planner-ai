@@ -2,20 +2,37 @@ const DEFAULT_MODEL = 'gemini-3.1-flash-lite';
 const DAILY_REQUEST_LIMIT = 150;
 const MAX_BODY_CHARS = 12000;
 
-function doGet() {
-  return jsonOutput({ service: 'Travel Planner AI', status: 'ready', endpoint: 'POST' });
+function doGet(e) {
+  var callback = e && e.parameter ? String(e.parameter.callback || '') : '';
+  var payload = e && e.parameter ? String(e.parameter.payload || '') : '';
+  if (!callback) return jsonOutput({ service: 'Travel Planner AI', status: 'ready', endpoint: 'GET JSONP / POST' });
+  if (!/^__travelPlannerCallback_[A-Za-z0-9_]{8,64}$/.test(callback)) {
+    return ContentService.createTextOutput('/* invalid callback */').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  if (!payload || payload.length > 7000) {
+    var invalid = { error: 'invalid-request-size', message: 'Request is empty or too large for the browser transport.' };
+    return ContentService.createTextOutput(callback + '(' + JSON.stringify(invalid) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  var result;
+  try { result = processRequest_(payload); }
+  catch (error) { result = { error: 'server-error', message: 'The travel service could not complete this request. Please try again.' }; }
+  return ContentService.createTextOutput(callback + '(' + JSON.stringify(result) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
 
 function doPost(e) {
+  var raw = e && e.postData && e.postData.contents ? e.postData.contents : '';
+  return jsonOutput(processRequest_(raw));
+}
+
+function processRequest_(raw) {
   const lock = LockService.getScriptLock();
   try {
-    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '';
     if (!raw || raw.length > MAX_BODY_CHARS) {
-      return jsonOutput({ error: 'invalid-request-size', message: 'Request is empty or too large.' });
+      return ({ error: 'invalid-request-size', message: 'Request is empty or too large.' });
     }
     const input = JSON.parse(raw);
     const validation = validateInput(input);
-    if (validation) return jsonOutput({ error: 'invalid-input', message: validation });
+    if (validation) return ({ error: 'invalid-input', message: validation });
 
     lock.waitLock(10000);
     try {
@@ -26,7 +43,7 @@ function doPost(e) {
 
     const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
     const model = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || DEFAULT_MODEL;
-    if (!key) return jsonOutput({ error: 'ai-not-configured', message: 'The Gemini API key has not been added to Script Properties.' });
+    if (!key) return ({ error: 'ai-not-configured', message: 'The Gemini API key has not been added to Script Properties.' });
 
     const research = getDestinationResearch_(input.destination);
     const prompt = buildPrompt_(input, research);
@@ -54,7 +71,7 @@ function doPost(e) {
         providerMessage = body.slice(0, 300) || providerMessage;
       }
       console.error('Gemini provider error ' + status + ' (' + providerCode + '): ' + providerMessage);
-      return jsonOutput({
+      return ({
         error: 'ai-provider-error',
         message: 'Gemini API error (' + status + '): ' + providerMessage,
         providerStatus: status,
@@ -64,10 +81,10 @@ function doPost(e) {
     const result = JSON.parse(body);
     const answer = (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || [])
       .map(function(part) { return part.text || ''; }).join('\n').trim();
-    if (!answer) return jsonOutput({ error: 'empty-response', message: 'The AI did not return a travel plan. Please try again.' });
+    if (!answer) return ({ error: 'empty-response', message: 'The AI did not return a travel plan. Please try again.' });
     const finalAnswer = ensureMandatoryDestinationAnchors_(input.destination, answer);
 
-    return jsonOutput({
+    return ({
       answer: finalAnswer,
       sources: research.map(function(item) { return { title: item.title, url: item.url }; }),
       disclaimer: 'Planning aid only. Prices, schedules, opening hours and availability are not confirmed bookings.'
@@ -76,9 +93,9 @@ function doPost(e) {
     const message = String(error || '');
     console.error(message);
     if (message.indexOf('Daily prototype request limit reached') !== -1) {
-      return jsonOutput({ error: 'rate-limit', message: 'The daily prototype request limit has been reached. Please try again tomorrow.' });
+      return ({ error: 'rate-limit', message: 'The daily prototype request limit has been reached. Please try again tomorrow.' });
     }
-    return jsonOutput({ error: 'server-error', message: 'The travel service could not complete this request. Please try again.' });
+    return ({ error: 'server-error', message: 'The travel service could not complete this request. Please try again.' });
   }
 }
 
