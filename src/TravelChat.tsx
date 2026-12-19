@@ -395,7 +395,57 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       alt: 'Ocean waves',
       caption: 'Island seascape',
     },
+  ],,
+  'shantiniketan / bolpur': [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/INSIDE%20VIEW%20UPASANA%20GRIHA%20SANTINIKETAN%20VISVA%20BHARATI.jpg', alt: 'Upasana Griha at Santiniketan', caption: 'Upasana Griha, Santiniketan' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sonajhuri_Haat.jpg', alt: 'Sonajhuri Haat in Santiniketan', caption: 'Sonajhuri Haat' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Visva-Bharati_University_Santiniketan.jpg', alt: 'Visva-Bharati campus', caption: 'Visva-Bharati, Santiniketan' },
   ],
+  bishnupur: [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jore%20Bangla%20Temple.Bishnupur.jpg', alt: 'Jor Bangla terracotta temple in Bishnupur', caption: 'Jor Bangla Temple' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rasmancha_Bishnupur.jpg', alt: 'Rasmancha temple in Bishnupur', caption: 'Rasmancha' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Madan_Mohan_Temple_Bishnupur.jpg', alt: 'Madan Mohan Temple in Bishnupur', caption: 'Madan Mohan Temple' },
+  ],
+  'dooars (lataguri)': [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorumara%20National%20Park%20-%20Lataguri%20-%20Jalpaiguri%2020211218%20130411.jpg', alt: 'Gorumara National Park in the Dooars', caption: 'Gorumara National Park' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jaldapara_National_Park.jpg', alt: 'Jaldapara forest landscape', caption: 'Jaldapara National Park' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dooars_tea_garden.jpg', alt: 'Tea garden landscape in the Dooars', caption: 'Dooars tea gardens' },
+  ],
+  murshidabad: [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hazarduari_Palace_Murshidabad.jpg', alt: 'Hazarduari Palace in Murshidabad', caption: 'Hazarduari Palace' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Katra_Mosque_Murshidabad.jpg', alt: 'Katra Mosque in Murshidabad', caption: 'Katra Mosque' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nizamat_Imambara_Murshidabad.jpg', alt: 'Nizamat Imambara in Murshidabad', caption: 'Nizamat Imambara' },
+  ],
+  'mayapur / nabadwip': [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/ISKCON_Mayapur.jpg', alt: 'ISKCON temple complex in Mayapur', caption: 'ISKCON Mayapur' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mayapur_Chandrodaya_Temple.jpg', alt: 'Chandrodaya Temple in Mayapur', caption: 'Chandrodaya Temple' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nabadwip_Ganga_ghat.jpg', alt: 'Ganga riverfront at Nabadwip', caption: 'Nabadwip riverfront' },
+  ],
+  'cooch behar': [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/COOCH%20BEHAR%20PALACE.jpg', alt: 'Cooch Behar Palace', caption: 'Cooch Behar Palace' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Madan_Mohan_Temple_Cooch_Behar.jpg', alt: 'Madan Mohan Temple in Cooch Behar', caption: 'Madan Mohan Temple' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sagar_Dighi_Cooch_Behar.jpg', alt: 'Sagar Dighi in Cooch Behar', caption: 'Sagar Dighi' },
+  ],
+  'purulia / ayodhya hills': [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ayodha%20Hills.jpg', alt: 'Ayodhya Hills in Purulia', caption: 'Ayodhya Hills' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bamni_Falls_Purulia.jpg', alt: 'Bamni Falls in Purulia', caption: 'Bamni Falls' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Turga_Falls_Purulia.jpg', alt: 'Turga Falls in Purulia', caption: 'Turga Falls' },
+  ],
+  mukutmanipur: [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur%20dam.jpg', alt: 'Mukutmanipur Dam and reservoir', caption: 'Mukutmanipur Dam' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kangsabati_Dam_Mukutmanipur.jpg', alt: 'Kangsabati reservoir at Mukutmanipur', caption: 'Kangsabati reservoir' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mukutmanipur_Lake.jpg', alt: 'Lake landscape at Mukutmanipur', caption: 'Mukutmanipur reservoir' },
+  ],
+  jhargram: [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram%20Palace.jpg', alt: 'Jhargram Palace', caption: 'Jhargram Palace' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanak_Durga_Temple_Jhargram.jpg', alt: 'Kanak Durga Temple near Jhargram', caption: 'Kanak Durga Temple' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jhargram_forest.jpg', alt: 'Forest landscape near Jhargram', caption: 'Jhargram forest' },
+  ],
+  bakkhali: [
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bakkhali_Beach.jpg', alt: 'Bakkhali Beach in West Bengal', caption: 'Bakkhali Beach' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Frasergunj_beach.jpg', alt: 'Frasergunj coast near Bakkhali', caption: 'Frasergunj coast' },
+    { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Henry_Island_West_Bengal.jpg', alt: 'Henry Island near Bakkhali', caption: 'Henry Island' },
+  ]
 }
 
 const fallbackPdfPhotos: PdfPhoto[] = [
