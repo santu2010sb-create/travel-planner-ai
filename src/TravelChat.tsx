@@ -396,7 +396,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       caption: 'Island seascape',
     },
   ],,
-  shantiniketan: [
+  'shantiniketan / bolpur': [
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/INSIDE%20VIEW%20UPASANA%20GRIHA%20SANTINIKETAN%20VISVA%20BHARATI.jpg', alt: 'Upasana Griha at Santiniketan', caption: 'Upasana Griha, Santiniketan' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sonajhuri_Haat.jpg', alt: 'Sonajhuri Haat in Santiniketan', caption: 'Sonajhuri Haat' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Visva-Bharati_University_Santiniketan.jpg', alt: 'Visva-Bharati campus', caption: 'Visva-Bharati, Santiniketan' },
@@ -406,7 +406,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rasmancha_Bishnupur.jpg', alt: 'Rasmancha temple in Bishnupur', caption: 'Rasmancha' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Madan_Mohan_Temple_Bishnupur.jpg', alt: 'Madan Mohan Temple in Bishnupur', caption: 'Madan Mohan Temple' },
   ],
-  dooars: [
+  'dooars (lataguri)': [
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorumara%20National%20Park%20-%20Lataguri%20-%20Jalpaiguri%2020211218%20130411.jpg', alt: 'Gorumara National Park in the Dooars', caption: 'Gorumara National Park' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jaldapara_National_Park.jpg', alt: 'Jaldapara forest landscape', caption: 'Jaldapara National Park' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dooars_tea_garden.jpg', alt: 'Tea garden landscape in the Dooars', caption: 'Dooars tea gardens' },
@@ -416,7 +416,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Katra_Mosque_Murshidabad.jpg', alt: 'Katra Mosque in Murshidabad', caption: 'Katra Mosque' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nizamat_Imambara_Murshidabad.jpg', alt: 'Nizamat Imambara in Murshidabad', caption: 'Nizamat Imambara' },
   ],
-  mayapur: [
+  'mayapur / nabadwip': [
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/ISKCON_Mayapur.jpg', alt: 'ISKCON temple complex in Mayapur', caption: 'ISKCON Mayapur' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mayapur_Chandrodaya_Temple.jpg', alt: 'Chandrodaya Temple in Mayapur', caption: 'Chandrodaya Temple' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nabadwip_Ganga_ghat.jpg', alt: 'Ganga riverfront at Nabadwip', caption: 'Nabadwip riverfront' },
