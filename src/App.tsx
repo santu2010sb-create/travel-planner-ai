@@ -2044,11 +2044,21 @@ function App() {
   const costError = costResult && 'error' in costResult ? costResult : null
   const destinationAgencies = getAgenciesServingDestination(trip.destination)
   const canonicalDestination = canonicalDestinationName(trip.destination)
+  const destinationPlace = places.find(
+    (place) =>
+      canonicalDestinationName(place.name) === canonicalDestination ||
+      (canonicalDestination === 'Andaman' && place.name === 'Andaman Islands'),
+  )
   const samplePlan = destinationSamplePlans[canonicalDestination] || {
     image:
-      'https://luxevista.in/wp-content/uploads/2025/02/Darjeeling-Himalayan-Railway-Darjeeling-1024x683.png',
-    alt: 'Himalayan mountain landscape',
-    caption: 'The Himalayas, India',
+      destinationPlace?.image ||
+      'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85',
+    alt: destinationPlace
+      ? `${destinationPlace.name} destination photograph`
+      : 'Travel landscape',
+    caption: destinationPlace
+      ? `${destinationPlace.name}, ${destinationPlace.country}`
+      : 'Destination landscape',
     days: {
       en: [
         { title: t.day1, description: t.day1text },
