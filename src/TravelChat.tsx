@@ -395,7 +395,7 @@ const destinationPdfPhotos: Record<string, PdfPhoto[]> = {
       alt: 'Ocean waves',
       caption: 'Island seascape',
     },
-  ],,
+  ],
   'shantiniketan / bolpur': [
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/INSIDE%20VIEW%20UPASANA%20GRIHA%20SANTINIKETAN%20VISVA%20BHARATI.jpg', alt: 'Upasana Griha at Santiniketan', caption: 'Upasana Griha, Santiniketan' },
     { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sonajhuri_Haat.jpg', alt: 'Sonajhuri Haat in Santiniketan', caption: 'Sonajhuri Haat' },
